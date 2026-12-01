@@ -1,0 +1,90 @@
+# flugplaner
+
+Persoenlicher Planer fuer Familien-Fernreisen mit mehrtaegigen Zwischenstopps. Die Webanwendung speichert einen `Reiseplan` (Startort, Reisezeitraum, Personenzahl, Zielkandidaten, Stopover-Regeln) und schlaegt fuer jeden Zielkandidaten Drehkreuze ungefaehr auf halber Strecke zur Freigabe vor.
+
+<!-- givn:begin:coverage-badge -->
+[![Line Coverage: n/a](https://img.shields.io/badge/line%20coverage-n--a-brightgreen)](coverage/cobertura-coverage.xml)
+[![Branch Coverage: n/a](https://img.shields.io/badge/branch%20coverage-n--a-brightgreen)](coverage/cobertura-coverage.xml)
+<!-- givn:end:coverage-badge -->
+
+## Quick start
+
+```sh
+docker compose up --build
+```
+
+Then open <http://localhost:8080> and create the first travel plan.
+
+Without Docker:
+
+```sh
+npm ci
+npm run build
+DATA_DIR=./data PORT=8080 node dist/main.js
+```
+
+<!-- givn:begin:run -->
+`run.command` starts the built server: `node dist/main.js` (server, port from `PORT`, readiness at `/healthz`).
+<!-- givn:end:run -->
+
+## Prerequisites
+
+| Tool | Version | Purpose |
+|---|---|---|
+| Node.js | 22 LTS (`node --version` = v22.20.0 on 2026-12-01) | Application runtime and test runner |
+| npm | 10 or newer | Dependency installation |
+| Docker with Compose | optional | One-command local run |
+| Playwright Chromium | installed per setup | Browser E2E tests |
+
+```sh
+npm ci
+cd e2e && npm ci && npx playwright install chromium && cd ..
+```
+
+## Usage
+
+The application has five screens:
+
+| Screen | Route |
+|---|---|
+| Plan list | `/` |
+| New plan | `/plans/new` |
+| Plan detail | `/plans/:id` |
+| Edit plan | `/plans/:id/edit` |
+| Stopover selection | `/plans/:id/stopovers/:candidate` |
+
+Create a plan with name, origin, date range, family size and destination candidates. The plan detail then links to the halfway stopover proposals for each candidate, showing great-circle share, detour and both leg distances. Approve or deselect cities; manual additions outside the configured corridor are marked.
+
+Validation messages are returned with HTTP 422 and leave the stored plan unchanged. Saved plans survive a restart.
+
+## Development
+
+| Command | Purpose |
+|---|---|
+| `npm run build` | Compile TypeScript to `dist/` |
+| `npm run test:non-e2e` | Run component Gherkin scenarios (`cucumber-js`, strict mode) |
+| `npm run test:e2e` | Run `@e2e` scenarios in Chromium through Playwright |
+| `./measure-coverage.sh` | Write separate non-E2E and E2E Cobertura reports |
+| `./merge-coverages.sh` | Merge both reports into `coverage/cobertura-coverage.xml` |
+
+Both test levels execute the same `.feature` files selected by `GIVN_FEATURES`; the commands select their level with `--tags "not @e2e"` and `--tags "@e2e"`. A zero-scenario or skipped run fails.
+
+The Gherkin scenarios are the executable specification. Permanent scenarios live under `givn/specs/`; the change delta lives under `givn/changes/<id>/specs/`.
+
+## Configuration
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `PORT` | `8080` | HTTP port |
+| `DATA_DIR` | `./data` | Directory containing `travel-plans.json` |
+| `AIRPORTS_FILE` | `./data/airports.json` | Airport and hub reference data |
+
+`data/travel-plans.json` is written atomically and is not committed. `data/airports.json` is curated reference data and is committed.
+
+## Contributing
+
+This project uses the givn lifecycle: proposal, specifications, design, design review, tasks, implementation, review, archive. Run `givn instructions` as the first action of a session and work one coherent behaviour batch at a time. Scenario tasks are ticked only after their batch commit; commit messages carry the release note as their subject. Do not remove `@e2e` tags to bypass a gate.
+
+## License
+
+Proprietary. All rights reserved; no license is granted.

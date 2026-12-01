@@ -1,0 +1,52 @@
+# 5. Building Block View
+
+## Level 1: Gesamtsystem
+
+```mermaid
+flowchart TB
+    subgraph app["Flugplaner"]
+        Web["WebApp adapter<br/>Express, HTML-Rendering"]
+        Planner["TravelPlanner<br/>Reiseplan-Regeln"]
+        Selector["StopoverSelector<br/>Halbweg-Berechnung"]
+        Store["FileTravelPlanStore<br/>atomare JSON-Persistenz"]
+        Hubs["StaticHubDirectory<br/>validierte Referenzdaten"]
+        Main["main.ts<br/>Composition Root"]
+    end
+    Browser["Browser"] --> Web
+    Web --> Planner
+    Web --> Selector
+    Planner --> Store
+    Selector --> Store
+    Selector --> Hubs
+    Main -.->|verdrahtet| Web
+    Main -.->|verdrahtet| Planner
+    Main -.->|verdrahtet| Selector
+```
+
+## Level 2: Bausteine
+
+| Baustein | Verantwortung | Schnittstelle |
+|---|---|---|
+| `TravelPlanner` | Reiseplan anlegen/aendern, Kandidaten pflegen, Kaskadenregel | `TravelPlanEditing` |
+| `StopoverSelector` | Vorschlaege berechnen, Auswahl speichern, Hinweise erzeugen | `StopoverSelection` |
+| `FileTravelPlanStore` | Plaene laden und atomar speichern | `TravelPlanStore` |
+| `StaticHubDirectory` | Flughaefen und Hubs aus validierter JSON-Datei liefern | `HubDirectory` |
+| `WebApp` | Routen, Formulare, HTML, Fehlerseiten, Healthcheck | Produktoberflaeche (HTTP) |
+| `main.ts` | Konfiguration lesen, Implementierungen verdrahten, Server starten | Prozesseinstieg |
+
+## Source layout
+
+```
+src/
+  domain/       travel-plan.ts, stopover.ts, errors.ts
+  app/          travel-planner.ts, stopover-selector.ts
+  adapters/     file-travel-plan-store.ts, static-hub-directory.ts
+  web/          app.ts, pages.ts, html.ts
+  main.ts
+features/steps/ configure-travel-plan.steps.js, select-halfway-stopovers.steps.js
+e2e/            runner, cucumber config, steps, support
+scripts/        run-gherkin.mjs, measure-coverage.sh, merge-coverages.sh
+data/           airports.json
+```
+
+Die Component interfaces liegen jeweils neben ihrer ersten Implementierung: `src/app/` fuer die Domain-Schnittstellen, `src/adapters/` fuer Persistenz und Referenzdaten.

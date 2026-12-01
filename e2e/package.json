@@ -1,0 +1,10 @@
+{
+  "name": "flugplaner-e2e",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@cucumber/cucumber": "13.3.0",
+    "@playwright/test": "1.65.2"
+  }
+}

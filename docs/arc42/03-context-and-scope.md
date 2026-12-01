@@ -1,0 +1,41 @@
+# 3. Context and Scope
+
+## Business context
+
+Der Familien-Stopover-Planer plant eine Fernreise mit mehrtaegigen Zwischenstopps. Die Anwendung speichert den `Reiseplan`, berechnet Halbweg-Drehkreuze und gibt Stopover-Staedte frei. Externe Flugdaten und Buchung sind noch nicht angebunden; sie erscheinen in spaeteren Changes.
+
+```mermaid
+flowchart LR
+    Planner["Familien-Stopover-Planer"] -->|legt Reiseplan an, waehlt Stopovers| App["Flugplaner"]
+    Family["Mitreisende Familie"] -.->|liest und bewertet Ergebnisse| App
+    App -->|liest Flughafen- und Drehkreuzdaten| Airports["Flughafen-Verzeichnis (Referenzdatei)"]
+    App -.->|spaeter: Flugangebote und Preise| Provider["Externe Flugdaten-Quelle"]
+    App -.->|spaeter: externe Buchung| Booking["Airline / Buchungsportal"]
+```
+
+| Partner / User | Input to system | Output from system |
+|---|---|---|
+| Familien-Stopover-Planer | Reisekriterien, Zielkandidaten, Stopover-Auswahl | Gespeicherter `Reiseplan`, Stopover-Vorschlaege, freigegebene Staedte |
+| Mitreisende Familie | Keine direkte Eingabe | Lesbare Route-/Stopover-Zusammenstellung |
+| Flughafen-Verzeichnis | IATA-Code, Stadt, Land, Koordinaten, Hub-Kennzeichen | Grundlage fuer Distanz- und Korridorberechnung |
+| Externe Flugdaten-Quelle (spaeter) | Datierte Fluege und Preise | `Flugsegment`e, `Preis-Snapshot`s |
+| Airline / Buchungsportal (spaeter) | Externe Buchungsbestaetigung | Buchungsstatus je Segment |
+
+## Technical context
+
+```mermaid
+flowchart LR
+    Browser["Browser des Planers"] -->|HTTP GET/POST, Formulare| Web["WebApp (Express, Port 8080)"]
+    Web -->|Dateizugriff| Store["travel-plans.json im Datenverzeichnis"]
+    Web -->|Dateizugriff| Airports["airports.json"]
+    E2E["Playwright-E2E"] -->|HTTP und DOM| Web
+    Test["cucumber-js Komponententests"] -->|direkte Component interfaces| Domain["Domain Components"]
+```
+
+| Interface | Technology / Protocol | Direction |
+|---|---|---|
+| Browser-Oberflaeche | HTTP, `application/x-www-form-urlencoded`, server-gerendertes HTML | eingehend und ausgehend |
+| Persistenz | JSON-Datei im lokalen Datenverzeichnis, atomarer Rename | lesend und schreibend |
+| Referenzdaten | JSON-Datei `data/airports.json`, beim Start validiert | lesend |
+| Healthcheck | HTTP GET `/healthz` | eingehend |
+| Flugdaten-Quelle | noch nicht angebunden (spaeterer Change) | spaeter ausgehend |

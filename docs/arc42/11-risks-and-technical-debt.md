@@ -1,0 +1,10 @@
+# 11. Risks and Technical Debt
+
+| Risiko / Schuld | Ort | Konsequenz | Umgang |
+|---|---|---|---|
+| Ein einziger JSON-Schreiber | `src/adapters/file-travel-plan-store.ts` | Parallele Prozesse oder mehrere Instanzen koennen sich gegenseitig ueberschreiben. | Ein Prozess pro Datenverzeichnis ist Voraussetzung; ein Datenbankwechsel ist ueber ADR-0001 als migrierbarer Schritt notiert. |
+| Keine Authentifizierung | `src/web/app.ts` | Eine oeffentliche Bereitstellung wuerde Reiseplaene fuer jeden erreichbar machen. | Nur im eigenen Netz betreiben; oeffentlicher Betrieb waere ein eigener Change mit Konten und Zugriffsschutz. |
+| Kuratierte Flughafendaten | `data/airports.json` | Fehlende Drehkreuze oder falsche Koordinaten verfaelschen Vorschlaege. | Schema-Validierung beim Start; Erweiterung der Datei ist ein Datenpflege-Schritt mit Testfall. |
+| Playwright-Browserabhaengigkeit | `e2e/` | Ohne installierten Chromium laeuft die E2E-Ebene nicht. | Setup-Task installiert Chromium; der E2E-Befehl meldet den fehlenden Browser konkret. |
+| Keine Nebenlaeufigkeitspruefung im Dateischreiben | `FileTravelPlanStore` | Zwei gleichzeitige Requests koennten trotz Promise-Kette bei Prozessneustart konkurrieren. | Fuer den Einzelnutzerbetrieb akzeptiert; bei Mehrbenutzerbedarf Datenbank und Sperre. |
+| Stopover-Korridor ist eine Heuristik | `src/domain/stopover.ts` | Ein geographisch plausibler Zwischenstopp kann ausserhalb des Korridors liegen. | Manuelle Ergaenzung mit sichtbarer Kennzeichnung; der Planer entscheidet. |

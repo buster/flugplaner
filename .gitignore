@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/raw/
+coverage/non-e2e-raw/
+coverage/e2e-raw/
+coverage/merged/
+coverage/result.json
+data/travel-plans.json
+data/.travel-plans-*.tmp
+reports/
+coverage/non-e2e-cobertura.xml
+coverage/e2e-cobertura.xml

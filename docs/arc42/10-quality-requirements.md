@@ -1,0 +1,22 @@
+# 10. Quality Requirements
+
+## Quality tree
+
+| Goal | Attribute | Scenario |
+|---|---|---|
+| Korrektheit | Funktionale Eignung | Ein Reiseplan mit Enddatum vor Startdatum wird abgelehnt; kein Plan wird gespeichert. |
+| Korrektheit | Funktionale Eignung | Fuer Berlin nach Bangkok erscheinen Doha mit 45 Prozent und Dubai mit 48 Prozent Streckenanteil; Istanbul erscheint nicht. |
+| Nachvollziehbarkeit | Benutzbarkeit | Jede Stopover-Zeile zeigt Streckenanteil, Umweg und beide Teilstrecken-Distanzen. |
+| Dauerhaftigkeit | Zuverlaessigkeit | Nach einem Neustart zeigt die Anwendung denselben gespeicherten `Reiseplan` mit allen Freigaben. |
+| Bedienbarkeit | Benutzbarkeit | Die vier Nutzeraktionen sind mit Tastatur und sichtbarem Fokus ohne clientseitiges JavaScript ausfuehrbar. |
+| Bedienbarkeit | Barrierefreiheit | Bei 360x780 und 1920x1080 ist jedes Bedienelement beschriftet, die Seite hat genau eine `h1`, und der Text ist deutsch. |
+| Testbarkeit | Wartbarkeit | `verify.command` und `verify.e2e_command` melden null fehlgeschlagene und null uebersprungene Szenarien; ein leerer Lauf schlaegt fehl. |
+| Betrieb | Effizienz | Eine Planseite wird lokal in unter 300 ms ausgeliefert; die Anwendung startet ohne externen Dienst. |
+
+## Quality scenarios
+
+1. **Regelverstoss:** Der Planer gibt eine Personenzahl von 0 ein. Die Antwort ist HTTP 422 mit `Die Personenzahl muss mindestens 1 sein`, und der Bestand bleibt unveraendert.
+2. **Distanztransparenz:** Der Planer oeffnet die Stopover-Vorschlaege fuer Bangkok und sieht Doha mit 45 Prozent und Dubai mit 48 Prozent; die Werte stammen aus der Grosskreisberechnung.
+3. **Neustart:** Ein Plan wird angelegt, der Server beendet und neu gestartet; der Plan ist weiterhin sichtbar.
+4. **Barrierefreiheit:** Ein E2E-Szenario prueft Titel, eine `h1`, sichtbare Labels, deutsche Sprache und reduzierte Bewegung bei beiden Viewports.
+5. **Leerer Testlauf:** Ein Aufruf ohne Szenarien liefert einen Exitcode ungleich 0 und eine Ergebnisdatei mit `total: 0`.

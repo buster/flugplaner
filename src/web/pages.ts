@@ -1,0 +1,418 @@
+import type { Airport, TravelPlan } from '../domain/types.js';
+import type { StopoverProposal } from '../domain/stopover.js';
+import type { StopoverView } from '../app/stopover-selector.js';
+import { html, raw } from './html.js';
+
+export interface PlanFormValues {
+  name: string;
+  originIata: string;
+  earliestDeparture: string;
+  latestReturn: string;
+  minTripDays: string;
+  maxTripDays: string;
+  travelers: string;
+  maxStopoversPerDirection: string;
+  stopoverMinHours: string;
+  stopoverMaxHours: string;
+  distinctReturnStopover: boolean;
+  corridorMinShare: string;
+  corridorMaxShare: string;
+  maxDetourPercent: string;
+  nightFlightMinHours: string;
+  candidateIatas: string[];
+}
+
+const STYLES = `
+  :root{
+    --color-bg:#f7f7f5;--color-surface:#fff;--color-text:#1c1c1a;--color-muted:#5f5f59;
+    --color-border:#d6d6d0;--color-accent:#1f5f8b;--color-accent-strong:#154666;
+    --color-warning-bg:#fff4d6;--color-warning-border:#8a6100;
+    --color-error-bg:#fdecec;--color-error-border:#a11b1b;
+    --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;
+    --radius-sm:4px;--radius-md:12px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--color-bg);color:var(--color-text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;line-height:1.5}
+  header,main,footer{max-width:960px;margin:0 auto;padding:0 var(--space-4)}
+  header{padding-top:var(--space-6);padding-bottom:var(--space-4)}
+  nav a{color:var(--color-accent);font-weight:600;text-decoration:none}
+  h1{font-size:28px;line-height:36px;margin:var(--space-4) 0 var(--space-2)}
+  h2{font-size:20px;line-height:28px;margin:var(--space-8) 0 var(--space-3)}
+  .lead{color:var(--color-muted);margin:0 0 var(--space-6)}
+  form,.card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);
+    padding:var(--space-6);box-shadow:0 1px 2px rgb(0 0 0 / .08)}
+  fieldset{border:0;padding:0;margin:0 0 var(--space-8)}
+  legend{font-size:20px;line-height:28px;font-weight:700;margin-bottom:var(--space-3)}
+  .field{display:grid;gap:var(--space-1);margin-bottom:var(--space-4)}
+  label{font-weight:600}
+  .check{display:flex;gap:var(--space-2);align-items:center;font-weight:400}
+  .help{color:var(--color-muted);font-size:14px;line-height:20px}
+  input,select{min-height:40px;border:1px solid var(--color-border);border-radius:var(--radius-sm);
+    background:var(--color-surface);color:var(--color-text);padding:var(--space-2) var(--space-3);
+    font:inherit;width:100%}
+  input[type="checkbox"]{width:auto;min-height:0}
+  input:hover,select:hover{border-color:#9a9a93}
+  input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{
+    outline:2px solid var(--color-accent);outline-offset:2px}
+  .row{display:grid;gap:var(--space-4);grid-template-columns:repeat(2,minmax(0,1fr))}
+  button{min-height:40px;border-radius:var(--radius-sm);font:inherit;font-weight:600;padding:var(--space-2) var(--space-4);
+    cursor:pointer;transition:background-color 120ms ease,color 120ms ease,border-color 120ms ease}
+  .primary{background:var(--color-accent);border:1px solid var(--color-accent);color:#fff}
+  .primary:hover{background:var(--color-accent-strong);border-color:var(--color-accent-strong)}
+  .actions{display:flex;gap:var(--space-3);flex-wrap:wrap;margin-top:var(--space-6)}
+  .notice{border-left:4px solid var(--color-warning-border);background:var(--color-warning-bg);
+    padding:var(--space-3) var(--space-4);border-radius:var(--radius-sm);margin:0 0 var(--space-6)}
+  .notice.error{border-left-color:var(--color-error-border);background:var(--color-error-bg)}
+  .notice ul{margin:var(--space-2) 0 0;padding-left:var(--space-6)}
+  table{width:100%;border-collapse:collapse;background:var(--color-surface);margin:0 0 var(--space-6)}
+  caption{text-align:left;font-weight:700;padding:var(--space-2) 0}
+  th,td{text-align:left;padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--color-border);vertical-align:top}
+  th{font-weight:700}
+  .muted{color:var(--color-muted)}
+  .tag{display:inline-block;background:var(--color-warning-bg);border:1px solid var(--color-warning-border);
+    border-radius:var(--radius-sm);padding:0 var(--space-2);font-size:14px}
+  ul.plain{list-style:none;padding:0;margin:0}
+  ul.plain li{margin-bottom:var(--space-3)}
+  footer{padding:var(--space-12) var(--space-4);color:var(--color-muted);font-size:14px}
+  @media (max-width:719px){.row{grid-template-columns:1fr}form,.card{padding:var(--space-4)}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+`;
+
+function layout(title: string, body: string): string {
+  return html`<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title} - Flugplaner</title>
+<style>${raw(STYLES)}</style>
+</head>
+<body>
+<header><nav><a href="/">Flugplaner</a></nav></header>
+<main>
+${raw(body)}
+</main>
+<footer>Flugplaner - persoenliche Familien-Reiseplanung</footer>
+</body>
+</html>`;
+}
+
+export function formatDate(iso: string): string {
+  const [year, month, day] = iso.split('-');
+  if (!year || !month || !day) {
+    return iso;
+  }
+  return `${day}.${month}.${year}`;
+}
+
+export function defaultFormValues(airports: Airport[]): PlanFormValues {
+  const fallbackOrigin = airports.find((airport) => airport.iata === 'BER')?.iata ?? airports[0]?.iata ?? '';
+  return {
+    name: '',
+    originIata: fallbackOrigin,
+    earliestDeparture: '',
+    latestReturn: '',
+    minTripDays: '',
+    maxTripDays: '',
+    travelers: '2',
+    maxStopoversPerDirection: '1',
+    stopoverMinHours: '24',
+    stopoverMaxHours: '72',
+    distinctReturnStopover: true,
+    corridorMinShare: '30',
+    corridorMaxShare: '70',
+    maxDetourPercent: '25',
+    nightFlightMinHours: '6',
+    candidateIatas: [],
+  };
+}
+
+export function formValuesFromPlan(plan: TravelPlan): PlanFormValues {
+  return {
+    name: plan.name,
+    originIata: plan.origin.iata,
+    earliestDeparture: plan.earliestDeparture,
+    latestReturn: plan.latestReturn,
+    minTripDays: plan.minTripDays === null ? '' : String(plan.minTripDays),
+    maxTripDays: plan.maxTripDays === null ? '' : String(plan.maxTripDays),
+    travelers: String(plan.travelers),
+    maxStopoversPerDirection: String(plan.maxStopoversPerDirection),
+    stopoverMinHours: String(plan.stopoverMinHours),
+    stopoverMaxHours: String(plan.stopoverMaxHours),
+    distinctReturnStopover: plan.distinctReturnStopover,
+    corridorMinShare: String(plan.corridorMinShare),
+    corridorMaxShare: String(plan.corridorMaxShare),
+    maxDetourPercent: String(plan.maxDetourPercent),
+    nightFlightMinHours: String(plan.nightFlightMinHours),
+    candidateIatas: plan.candidates.map((candidate) => candidate.iata),
+  };
+}
+
+function airportOptions(airports: Airport[], selected: string[]): string {
+  return airports
+    .map(
+      (airport) =>
+        html`<option value="${airport.iata}" ${selected.includes(airport.iata) ? raw('selected') : raw('')}>${airport.city} (${airport.iata})</option>`,
+    )
+    .join('');
+}
+
+export function planListPage(plans: TravelPlan[]): string {
+  const content =
+    plans.length === 0
+      ? html`<h1>Reiseplaene</h1>
+  <p class="lead">Noch kein Reiseplan. Lege den ersten Familien-Reiseplan an.</p>
+  <p><a href="/plans/new">Ersten Reiseplan anlegen</a></p>`
+      : html`<h1>Reiseplaene</h1>
+  <p class="lead">Alle Familien-Reiseplaene und ihre Zielkandidaten.</p>
+  <table>
+    <caption>Gespeicherte Reiseplaene</caption>
+    <thead><tr><th scope="col">Name</th><th scope="col">Startort</th><th scope="col">Reisezeitraum</th><th scope="col">Personen</th><th scope="col">Ziele</th></tr></thead>
+    <tbody>
+      ${raw(plans.map(
+        (plan) => html`<tr>
+        <td><a href="/plans/${plan.id}">${plan.name}</a></td>
+        <td>${plan.origin.city}</td>
+        <td>${formatDate(plan.earliestDeparture)} bis ${formatDate(plan.latestReturn)}</td>
+        <td>${plan.travelers}</td>
+        <td>${plan.candidates.map((candidate) => candidate.city).join(', ')}</td>
+      </tr>`,
+      ).join(''))}
+    </tbody>
+  </table>
+  <p><a href="/plans/new">Weiteren Reiseplan anlegen</a></p>`;
+  return layout('Reiseplaene', content);
+}
+
+export function planFormPage(params: {
+  mode: 'create' | 'edit';
+  planId?: string;
+  airports: Airport[];
+  values: PlanFormValues;
+  error?: string;
+}): string {
+  const { mode, planId, airports, values, error } = params;
+  const title = mode === 'create' ? 'Reiseplan anlegen' : 'Reiseplan bearbeiten';
+  const action = mode === 'create' ? '/plans' : `/plans/${planId}`;
+  const errorNotice = error
+    ? html`<div class="notice error" role="alert"><strong>Fehler:</strong> ${error}</div>`
+    : '';
+  const content = html`<h1>${title}</h1>
+  <p class="lead">Startort, Reisezeitraum und die Ziele der Familienreise. Stopover-Regeln gelten fuer Hin- und Rueckflug.</p>
+  ${raw(errorNotice)}
+  <form method="post" action="${action}">
+    <fieldset>
+      <legend>Reise</legend>
+      <div class="field"><label for="name">Name des Reiseplans</label>
+        <input id="name" name="name" value="${values.name}" required></div>
+      <div class="field"><label for="origin">Startort</label>
+        <select id="origin" name="origin">${raw(airportOptions(airports, [values.originIata]))}</select></div>
+      <div class="row">
+        <div class="field"><label for="earliestDeparture">Frueheste Hinreise</label>
+          <input id="earliestDeparture" name="earliestDeparture" type="date" value="${values.earliestDeparture}" required></div>
+        <div class="field"><label for="latestReturn">Spaeteste Rueckkehr</label>
+          <input id="latestReturn" name="latestReturn" type="date" value="${values.latestReturn}" required></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="minTripDays">Mindest-Reisedauer in Tagen</label>
+          <input id="minTripDays" name="minTripDays" type="number" min="0" value="${values.minTripDays}"></div>
+        <div class="field"><label for="maxTripDays">Hoechst-Reisedauer in Tagen</label>
+          <input id="maxTripDays" name="maxTripDays" type="number" min="0" value="${values.maxTripDays}"></div>
+      </div>
+      <div class="field"><label for="travelers">Personenzahl</label>
+        <input id="travelers" name="travelers" type="number" min="1" value="${values.travelers}" required>
+        <span class="help">Der Gesamtpreis wird spaeter fuer diese Personenzahl berechnet.</span></div>
+    </fieldset>
+    <fieldset>
+      <legend>Zielkandidaten</legend>
+      <div class="field"><label for="candidates">Zielkandidaten</label>
+        <select id="candidates" name="candidates" multiple size="8">${raw(airportOptions(airports, values.candidateIatas))}</select>
+        <span class="help">Mindestens ein Ziel. Der Startort kann nicht Ziel sein.</span></div>
+    </fieldset>
+    <fieldset>
+      <legend>Stopover-Regeln</legend>
+      <div class="row">
+        <div class="field"><label for="maxStopoversPerDirection">Stopover je Richtung</label>
+          <input id="maxStopoversPerDirection" name="maxStopoversPerDirection" type="number" min="0" value="${values.maxStopoversPerDirection}"></div>
+        <div class="field"><label for="distinctReturnStopover">Abweichender Rueckflug-Stopover</label>
+          <span class="check"><input id="distinctReturnStopover" name="distinctReturnStopover" type="checkbox" ${values.distinctReturnStopover ? raw('checked') : raw('')}> erforderlich</span></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="stopoverMinHours">Minimaler Aufenthalt in Stunden</label>
+          <input id="stopoverMinHours" name="stopoverMinHours" type="number" min="0" value="${values.stopoverMinHours}"></div>
+        <div class="field"><label for="stopoverMaxHours">Maximaler Aufenthalt in Stunden</label>
+          <input id="stopoverMaxHours" name="stopoverMaxHours" type="number" min="0" value="${values.stopoverMaxHours}"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="corridorMinShare">Korridor ab Prozent der Direktdistanz</label>
+          <input id="corridorMinShare" name="corridorMinShare" type="number" min="0" max="100" value="${values.corridorMinShare}"></div>
+        <div class="field"><label for="corridorMaxShare">Korridor bis Prozent der Direktdistanz</label>
+          <input id="corridorMaxShare" name="corridorMaxShare" type="number" min="0" max="100" value="${values.corridorMaxShare}"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="maxDetourPercent">Hoechster Umweg in Prozent</label>
+          <input id="maxDetourPercent" name="maxDetourPercent" type="number" min="0" max="100" value="${values.maxDetourPercent}"></div>
+        <div class="field"><label for="nightFlightMinHours">Nachtflug ab Stunden Flugdauer</label>
+          <input id="nightFlightMinHours" name="nightFlightMinHours" type="number" min="0" value="${values.nightFlightMinHours}"></div>
+      </div>
+    </fieldset>
+    <div class="actions">
+      <button class="primary" type="submit">Reiseplan speichern</button>
+      <a href="${mode === 'create' ? '/' : `/plans/${planId}`}">Abbrechen</a>
+    </div>
+  </form>`;
+  return layout(title, content);
+}
+
+export function planDetailPage(plan: TravelPlan, warning?: string): string {
+  const warningNotice = warning
+    ? html`<div class="notice" role="status"><strong>Hinweis:</strong> ${warning}</div>`
+    : '';
+  const candidates = plan.candidates
+    .map((candidate) => {
+      const approvals =
+        candidate.approvedStopovers.length === 0
+          ? html`<p class="muted">Noch keine Stopover-Stadt freigegeben.</p>`
+          : html`<ul class="plain">${raw(candidate.approvedStopovers.map(
+              (stopover) => html`<li>${stopover.city} (${stopover.iata})${stopover.outsideCorridor ? raw(' <span class="tag">ausserhalb des Streckenmitte-Korridors</span>') : raw('')}</li>`,
+            ).join(''))}</ul>`;
+      return html`<div class="card">
+        <h2>${candidate.city} (${candidate.iata})</h2>
+        ${raw(approvals)}
+        <p><a href="/plans/${plan.id}/stopovers/${candidate.iata}">Stopovers waehlen</a></p>
+      </div>`;
+    })
+    .join('');
+  const content = html`<h1>${plan.name}</h1>
+  ${raw(warningNotice)}
+  <table>
+    <caption>Reisekriterien</caption>
+    <tbody>
+      <tr><th scope="row">Startort</th><td>${plan.origin.city} (${plan.origin.iata})</td></tr>
+      <tr><th scope="row">Reisezeitraum</th><td>${formatDate(plan.earliestDeparture)} bis ${formatDate(plan.latestReturn)}</td></tr>
+      <tr><th scope="row">Personenzahl</th><td>${plan.travelers} Personen</td></tr>
+      <tr><th scope="row">Stopover je Richtung</th><td>${plan.maxStopoversPerDirection}</td></tr>
+      <tr><th scope="row">Stopover-Aufenthalt</th><td>${plan.stopoverMinHours} bis ${plan.stopoverMaxHours} Stunden</td></tr>
+      <tr><th scope="row">Abweichender Rueckflug-Stopover</th><td>${plan.distinctReturnStopover ? 'erforderlich' : 'nicht erforderlich'}</td></tr>
+      <tr><th scope="row">Streckenmitte-Korridor</th><td>${plan.corridorMinShare} bis ${plan.corridorMaxShare} Prozent, Umweg hoechstens ${plan.maxDetourPercent} Prozent</td></tr>
+      <tr><th scope="row">Nachtflug ab</th><td>${plan.nightFlightMinHours} Stunden Flugdauer</td></tr>
+      <tr><th scope="row">Zielkandidaten</th><td>${plan.candidates.map((candidate) => `${candidate.city} (${candidate.iata})`).join(', ')}</td></tr>
+    </tbody>
+  </table>
+  <p><a href="/plans/${plan.id}/edit">Bearbeiten</a></p>
+  <h2>Stopover-Staedte</h2>
+  ${raw(candidates)}`;
+  return layout(plan.name, content);
+}
+
+function proposalRows(proposals: StopoverProposal[]): string {
+  return proposals
+    .map(
+      (proposal) => html`<tr>
+      <td>${proposal.hub.city} (${proposal.hub.iata})</td>
+      <td>${proposal.sharePercent} Prozent</td>
+      <td>${proposal.detourPercent} Prozent</td>
+      <td>${proposal.firstLegKm.toFixed(0)} km / ${proposal.secondLegKm.toFixed(0)} km</td>
+    </tr>`,
+    )
+    .join('');
+}
+
+export function stopoverPage(params: {
+  view: StopoverView;
+  airports: Airport[];
+  selected: string[];
+  manualIata: string;
+  error?: string;
+}): string {
+  const { view, airports, selected, manualIata, error } = params;
+  const { plan, candidate } = view;
+  const errorNotice = error
+    ? html`<div class="notice error" role="alert"><strong>Fehler:</strong> ${error}</div>`
+    : '';
+  const messageNotice = view.message
+    ? html`<div class="notice" role="status"><strong>Hinweis:</strong> ${view.message}</div>`
+    : '';
+  const approvalByCode = new Map(candidate.approvedStopovers.map((stopover) => [stopover.iata, stopover]));
+  const proposalCodes = new Set(view.proposals.map((proposal) => proposal.hub.iata));
+  const outsideApprovals = candidate.approvedStopovers.filter((stopover) => !proposalCodes.has(stopover.iata));
+  const proposalSection =
+    view.proposals.length > 0
+      ? html`<table>
+    <caption>Halbweg-Vorschlaege fuer ${candidate.city}</caption>
+    <thead><tr><th scope="col">Auswahl</th><th scope="col">Drehkreuz</th><th scope="col">Streckenanteil</th><th scope="col">Umweg</th><th scope="col">Teilstrecken</th></tr></thead>
+    <tbody>
+      ${raw(view.proposals.map(
+        (proposal) => html`<tr>
+        <td><label><input type="checkbox" name="approved" value="${proposal.hub.iata}" ${selected.includes(proposal.hub.iata) ? raw('checked') : raw('')}> ${proposal.hub.city} (${proposal.hub.iata})</label></td>
+        <td>${proposal.hub.iata}</td>
+        <td>${proposal.sharePercent} Prozent</td>
+        <td>${proposal.detourPercent} Prozent</td>
+        <td>${proposal.firstLegKm.toFixed(0)} km / ${proposal.secondLegKm.toFixed(0)} km</td>
+      </tr>`,
+      ).join(''))}
+    </tbody>
+  </table>`
+      : '';
+  const fallbackSection =
+    view.fallback.length > 0
+      ? html`<table>
+    <caption>Naechstgelegene Drehkreuze ausserhalb des Korridors</caption>
+    <thead><tr><th scope="col">Drehkreuz</th><th scope="col">Streckenanteil</th><th scope="col">Umweg</th><th scope="col">Teilstrecken</th></tr></thead>
+    <tbody>${raw(proposalRows(view.fallback))}</tbody>
+  </table>`
+      : '';
+  const outsideSection =
+    outsideApprovals.length > 0
+      ? html`<table>
+    <caption>Bereits freigegebene Staedte ausserhalb des Korridors</caption>
+    <thead><tr><th scope="col">Auswahl</th><th scope="col">Stadt</th><th scope="col">Kennzeichnung</th></tr></thead>
+    <tbody>
+      ${raw(outsideApprovals.map(
+        (stopover) => html`<tr>
+        <td><label><input type="checkbox" name="approved" value="${stopover.iata}" ${selected.includes(stopover.iata) ? raw('checked') : raw('')}> ${stopover.city} (${stopover.iata})</label></td>
+        <td>${stopover.city} (${stopover.iata})</td>
+        <td><span class="tag">ausserhalb des Streckenmitte-Korridors</span></td>
+      </tr>`,
+      ).join(''))}
+    </tbody>
+  </table>`
+      : '';
+  const manualOptions = airports
+    .filter((airport) => airport.iata !== plan.origin.iata && airport.iata !== candidate.iata)
+    .filter((airport) => !proposalCodes.has(airport.iata) && !approvalByCode.has(airport.iata))
+    .map(
+      (airport) =>
+        html`<option value="${airport.iata}" ${manualIata === airport.iata ? raw('selected') : raw('')}>${airport.city} (${airport.iata})</option>`,
+    )
+    .join('');
+  const content = html`<h1>Stopovers fuer ${candidate.city}</h1>
+  <p class="lead">Reiseplan ${plan.name}, Startort ${plan.origin.city}. Streckenmitte-Korridor ${plan.corridorMinShare} bis ${plan.corridorMaxShare} Prozent, Umweg hoechstens ${plan.maxDetourPercent} Prozent.</p>
+  ${raw(errorNotice)}
+  ${raw(messageNotice)}
+  <form method="post" action="/plans/${plan.id}/stopovers/${candidate.iata}">
+    ${raw(proposalSection)}
+    ${raw(fallbackSection)}
+    ${raw(outsideSection)}
+    <h2>Eigene Stadt ergaenzen</h2>
+    <div class="field"><label for="manual">Weitere Stopover-Stadt</label>
+      <select id="manual" name="manual"><option value="">Keine weitere Stadt</option>${raw(manualOptions)}</select>
+      <span class="help">Staedte ausserhalb des Korridors werden als manuelle Ergaenzung gekennzeichnet.</span></div>
+    <div class="actions">
+      <button class="primary" type="submit">Stopover speichern</button>
+      <a href="/plans/${plan.id}">Zurueck zum Reiseplan</a>
+    </div>
+  </form>`;
+  return layout(`Stopovers fuer ${candidate.city}`, content);
+}
+
+export function errorPage(title: string, message: string, backHref: string, backLabel: string): string {
+  return layout(
+    title,
+    html`<h1>${title}</h1>
+  <div class="notice error" role="alert"><strong>Fehler:</strong> ${message}</div>
+  <p><a href="${backHref}">${backLabel}</a></p>`,
+  );
+}

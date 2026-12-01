@@ -1,0 +1,30 @@
+# 1. Introduction and Goals
+
+## Requirements overview
+
+1. **Reiseplan festhalten:** Der Familien-Urlaubsplaner legt Startort, Reisezeitraum, Personenzahl, Zielkandidaten und Stopover-Regeln dauerhaft an und aendert sie.
+2. **Halbweg-Stopovers finden:** Die Anwendung berechnet fuer jeden Zielkandidaten Drehkreuze ungefaehr auf halber Strecke und zeigt Streckenanteil, Umweg und Distanzen.
+3. **Stopovers freigeben:** Vorgeschlagene Staedte werden freigegeben oder abgewaehlt; manuelle Ergaenzungen ausserhalb des Korridors werden gekennzeichnet.
+4. **Planbarkeit sichern:** Ungueltige Eingaben werden mit konkretem Hinweis abgelehnt; gueltige Plaene bleiben ueber Neustarts erhalten.
+5. **Spaetere Flugrecherche vorbereiten:** Der `Reiseplan` und seine freigegebenen `Stopover`-Staedte sind der Bezugspunkt fuer Flugsegmente, Routenvergleich und Buchungsuebersicht.
+
+Die ausfuehrbare Spezifikation ist `givn/specs/`; fuehrend sind `givn/specs/configure-travel-plan/usecase.md` und `givn/specs/select-halfway-stopovers/usecase.md`.
+
+## Quality goals
+
+| Priority | Quality attribute | Motivation |
+|---|---|---|
+| 1 | Korrektheit der Regeln | Eine fehlerhafte Plan- oder Stopover-Regel fuehrt zu falschen Reiseentscheidungen. Jede Regel besitzt mindestens ein Gherkin-Szenario. |
+| 2 | Nachvollziehbarkeit | Der Planer muss Streckenanteil, Umweg und Korridor-Abweichung sehen, nicht nur ein Ergebnis. Die Oberflaeche zeigt alle Rechenwerte. |
+| 3 | Dauerhaftigkeit | Ein einmal gespeicherter `Reiseplan` darf durch Neustart oder fehlerhafte Eingabe nicht verloren gehen. Schreibvorgaenge sind atomar. |
+| 4 | Bedienbarkeit | Server-gerenderte Formulare, deutsche Beschriftungen, sichtbare Labels, keine clientseitige JavaScript-Abhaengigkeit. |
+| 5 | Testbarkeit | Jede Regel ist durch Gherkin-Szenarien ausfuehrbar; die vier Nutzeraktionen laufen als Browser-E2E. |
+
+## Stakeholders
+
+| Role | Expectation |
+|---|---|
+| Familien-Stopover-Planer | Schnelle, verstaendliche Planung mit korrektem Familienbezug; keine versteckten Regeln. |
+| Mitreisende Familie | Nachvollziehbare Stopover-Dauer und Streckenlage, auch ohne die Anwendung selbst zu bedienen. |
+| Selbstbetreiber | Geringe Betriebskosten, lokale Ausfuehrbarkeit, keine externen Dienste im ersten Schritt. |
+| Externe Flugdaten-Anbieter (spaeter) | Keine Abfragen in diesem Change; Schnittstellen kommen mit der automatischen Flugsuche. |

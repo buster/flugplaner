@@ -1,0 +1,28 @@
+# 2. Architecture Constraints
+
+## Technical constraints
+
+| Constraint | Motivation |
+|---|---|
+| Node.js 22 LTS auf dem Host, Container auf der Node-22-LTS-Linie | Host-Runtime `v22.20.0` (2026-12-01); LTS statt kurzlebiger Hauptversion. |
+| Server-gerendertes HTML ohne clientseitiges JavaScript | Die vier Nutzeraktionen sind Formularuebermittlungen; Playwright bedient echte Formulare. |
+| Gherkin ist die ausfuehrbare Spezifikation | `verify.command` und `verify.e2e_command` fuehren `.feature`-Dateien ueber cucumber-js aus. |
+| Browser-E2E mit Playwright | Vorgegebener Standardtreiber; eine echte Browsergrenze fuer jede Nutzeraktion. |
+| Persistenz ohne Datenbankdienst im ersten Schritt | Persoenliches Werkzeug mit einem Schreiber; kein zusaetzlicher Dienst fuer wenige Plaene. |
+| Keine externen Dienste in diesem Change | Nur die gebuendelte Flughafen-Referenzdatei; Flugdaten-APIs kommen spaeter. |
+
+## Organisational constraints
+
+| Constraint | Motivation |
+|---|---|
+| Givn-Lebenszyklus mit Proposal, Specs, Design, Tasks, Review, Archive | Nachvollziehbare Entscheidungen und ausfuehrbare Spezifikation. |
+| Ein atomarer Commit pro kohaerenter Verhaltenscharge | Rueckverfolgbarkeit von Szenario zu Implementierung. |
+| Coverage-Gate mit getrennten non-E2E- und E2E-Berichten | Beide Testebenen werden belegt, nicht nur eine. |
+
+## Conventions
+
+| Convention | Motivation |
+|---|---|
+| Deutsch als Domaenensprache in Spezifikation und Oberflaeche | Der Planer denkt in diesen Begriffen; `docs/glossary.md` ist fuehrend. |
+| Eine Schrittdefinitionsdatei pro Capability | Archiv-Integritaet und klare Zuordnung. |
+| Validierungsfehler als Regelverstoss mit exaktem Text | Szenarien pruefen konkrete Hinweise, nicht nur HTTP-Status. |

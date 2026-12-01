@@ -1,0 +1,146 @@
+import { NotFoundError, ValidationError } from '../domain/errors.js';
+import {
+  nearestFallback,
+  proposalsFor,
+  type StopoverProposal,
+} from '../domain/stopover.js';
+import type {
+  Candidate,
+  HubDirectory,
+  StopoverApproval,
+  TravelPlan,
+  TravelPlanStore,
+} from '../domain/types.js';
+
+export interface StopoverView {
+  plan: TravelPlan;
+  candidate: Candidate;
+  proposals: StopoverProposal[];
+  message?: string;
+  fallback: StopoverProposal[];
+}
+
+export interface StopoverSelectionResult {
+  plan: TravelPlan;
+  candidate: Candidate;
+  warning?: string;
+}
+
+export interface StopoverSelection {
+  view(planId: string, candidateIata: string): Promise<StopoverView>;
+  save(
+    planId: string,
+    candidateIata: string,
+    approvedIatas: string[],
+    manualIata?: string,
+  ): Promise<StopoverSelectionResult>;
+}
+
+export const ONE_CITY_WARNING =
+  'Fuer einen abweichenden Rueckflug-Stopover sind mindestens zwei Stopover-Staedte erforderlich';
+export const NO_HALFWAY_HUB_MESSAGE = 'Kein bekanntes Drehkreuz liegt im Streckenmitte-Korridor';
+
+export class StopoverSelector implements StopoverSelection {
+  constructor(
+    private readonly store: TravelPlanStore,
+    private readonly directory: HubDirectory,
+  ) {}
+
+  private async requirePlan(planId: string): Promise<TravelPlan> {
+    const plan = await this.store.find(planId);
+    if (!plan) {
+      throw new NotFoundError(`Reiseplan ${planId} wurde nicht gefunden`);
+    }
+    return plan;
+  }
+
+  private requireCandidate(plan: TravelPlan, candidateIata: string): Candidate {
+    const candidate = plan.candidates.find((entry) => entry.iata === candidateIata.toUpperCase());
+    if (!candidate) {
+      throw new NotFoundError(`Zielkandidat ${candidateIata} wurde nicht gefunden`);
+    }
+    return candidate;
+  }
+
+  async view(planId: string, candidateIata: string): Promise<StopoverView> {
+    const plan = await this.requirePlan(planId);
+    const candidate = this.requireCandidate(plan, candidateIata);
+    const corridor = {
+      minShare: plan.corridorMinShare,
+      maxShare: plan.corridorMaxShare,
+      maxDetourPercent: plan.maxDetourPercent,
+    };
+    const proposals = proposalsFor(plan.origin, candidate, this.directory.hubs(), corridor);
+    const fallback = proposals.length === 0 ? nearestFallback(plan.origin, candidate, this.directory.hubs()) : [];
+    return {
+      plan,
+      candidate,
+      proposals,
+      fallback,
+      ...(proposals.length === 0 ? { message: NO_HALFWAY_HUB_MESSAGE } : {}),
+    };
+  }
+
+  async save(
+    planId: string,
+    candidateIata: string,
+    approvedIatas: string[],
+    manualIata?: string,
+  ): Promise<StopoverSelectionResult> {
+    const plan = await this.requirePlan(planId);
+    const candidate = this.requireCandidate(plan, candidateIata);
+
+    const requested = approvedIatas.map((code) => code.trim().toUpperCase()).filter((code) => code.length > 0);
+    if (manualIata && manualIata.trim().length > 0) {
+      requested.push(manualIata.trim().toUpperCase());
+    }
+    const uniqueCodes = [...new Set(requested)];
+    const corridor = {
+      minShare: plan.corridorMinShare,
+      maxShare: plan.corridorMaxShare,
+      maxDetourPercent: plan.maxDetourPercent,
+    };
+
+    const approvals: StopoverApproval[] = uniqueCodes.map((code) => {
+      const airport = this.directory.find(code);
+      if (!airport) {
+        throw new ValidationError('unknown-airport', `Unbekannter Flughafen: ${code}`);
+      }
+      if (airport.iata === plan.origin.iata) {
+        throw new ValidationError('stopover-is-origin', 'Eine Stopover-Stadt darf nicht der Startort sein');
+      }
+      if (airport.iata === candidate.iata) {
+        throw new ValidationError(
+          'stopover-is-candidate',
+          'Eine Stopover-Stadt darf nicht der Zielkandidat sein',
+        );
+      }
+      const proposal = proposalsFor(plan.origin, candidate, [airport], corridor)[0];
+      return {
+        iata: airport.iata,
+        city: airport.city,
+        lat: airport.lat,
+        lon: airport.lon,
+        outsideCorridor: proposal === undefined,
+      };
+    });
+
+    const updatedPlan: TravelPlan = {
+      ...plan,
+      candidates: plan.candidates.map((entry) =>
+        entry.iata === candidate.iata ? { ...entry, approvedStopovers: approvals } : entry,
+      ),
+    };
+    await this.store.save(updatedPlan);
+
+    const savedCandidate = updatedPlan.candidates.find((entry) => entry.iata === candidate.iata);
+    if (!savedCandidate) {
+      throw new NotFoundError(`Zielkandidat ${candidateIata} wurde nicht gefunden`);
+    }
+    const warning =
+      updatedPlan.distinctReturnStopover && savedCandidate.approvedStopovers.length < 2
+        ? ONE_CITY_WARNING
+        : undefined;
+    return { plan: updatedPlan, candidate: savedCandidate, ...(warning ? { warning } : {}) };
+  }
+}

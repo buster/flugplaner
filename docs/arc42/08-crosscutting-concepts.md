@@ -1,0 +1,37 @@
+# 8. Cross-cutting Concepts
+
+## Validierung und Fehlerbehandlung
+
+- Domain-Validierung liefert `ValidationError` mit stabilem Regelcode und exaktem deutschen Text. Die Oberflaeche zeigt eine Fehlerzusammenfassung mit Ankern zu den Feldern und HTTP 422.
+- Referenzdatenfehler beim Start beenden den Prozess mit klarer Meldung; es wird kein Teilzustand serviert.
+- Persistenzfehler beim Schreiben lassen die vorherige Datei unveraendert (Temp-Datei plus Rename) und liefern eine Fehlerseite mit Rueckweg.
+
+## Sicherheit
+
+- Alle dynamischen HTML-Werte werden ueber den `html`-Tag escapt; Formulardaten werden nie ungefiltert ausgegeben.
+- Es gibt keine Authentifizierung, weil der bestaetigte Scope ein persoenliches Werkzeug im eigenen Netz ist. Eine oeffentliche Bereitstellung ist nicht vorgesehen und waere ein eigener Change.
+- Keine Secrets im Repository; Konfiguration ueber Umgebungsvariablen `PORT`, `DATA_DIR`, `AIRPORTS_FILE`.
+
+## Konfiguration
+
+| Variable | Default | Zweck |
+|---|---|---|
+| `PORT` | `8080` | HTTP-Port |
+| `DATA_DIR` | `./data` | Verzeichnis fuer `travel-plans.json` |
+| `AIRPORTS_FILE` | `./data/airports.json` | Referenzdatei mit Flughaefen und Hubs |
+
+## Persistenz
+
+Ein JSON-Dokument mit `version: 1`. Schreibvorgaenge laufen serialisiert ueber eine Promise-Kette, schreiben zuerst in eine Temp-Datei im gleichen Verzeichnis, rufen `fsync` und benennen sie anschliessend um. Ein fehlendes Dokument initialisiert einen leeren Bestand; ein korruptes oder unbekannt versioniertes Dokument verhindert den Start.
+
+## Barrierefreiheit
+
+Sichtbare Labels, eine `h1` pro Seite, Landmarks, sichtbarer Fokus, `lang="de"`, Kontrast mindestens 4.5:1 und reduzierte Bewegung. Die visuellen Baseline-Pruefungen laufen in jedem `@e2e`-Szenario.
+
+## Testbarkeit
+
+Die Domaene wird ueber Component interfaces getestet; die Oberflaeche ueber Playwright. Beide Ebenen laufen ueber dieselben `.feature`-Dateien. `strict: true` und die Ergebnisdatei-Pruefung verhindern stilles Bestehen.
+
+## Logging
+
+Ein Zeilen-Log auf stdout fuer Start, Referenzdatenfehler und Schreibfehler. Keine personenbezogenen Reisedaten im Log.
