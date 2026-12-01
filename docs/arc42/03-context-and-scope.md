@@ -15,7 +15,7 @@ flowchart LR
 
 | Partner / User | Input to system | Output from system |
 |---|---|---|
-| Familien-Stopover-Planer | Reisekriterien, Zielkandidaten, Stopover-Auswahl, Wochenflugplaene, Flugsegmente | Gespeicherter `Reiseplan`, Stopover-Vorschlaege, freigegebene Staedte, sortierter `Routenvergleich` |
+| Familien-Stopover-Planer | Reisekriterien, Zielkandidaten, Stopover-Auswahl, Wochenflugplaene, Flugsegmente, Routenauswahl, Buchungsstatus | Gespeicherter `Reiseplan`, Stopover-Vorschlaege, sortierter `Routenvergleich`, gespeicherte `Flugroute`n mit Buchungsstand |
 | Mitreisende Familie | Keine direkte Eingabe | Lesbare Route-/Stopover-Zusammenstellung |
 | Flughafen-Verzeichnis | IATA-Code, Stadt, Land, Koordinaten, Hub-Kennzeichen | Grundlage fuer Distanz- und Korridorberechnung |
 | Externe Flugdaten-Quelle (spaeter) | Datierte Fluege und Preise | `Flugsegment`e, `Preis-Snapshot`s |
@@ -39,4 +39,5 @@ flowchart LR
 | Referenzdaten | JSON-Datei `data/airports.json`, beim Start validiert | lesend |
 | Healthcheck | HTTP GET `/healthz` | eingehend |
 | Flugbestand | JSON-Datei `flight-inventory.json`, atomar geschrieben | lesend und schreibend |
+| Routenbestand | JSON-Datei `saved-routes.json`, atomar geschrieben | lesend und schreibend |
 | Flugdaten-Quelle | noch nicht angebunden (spaeterer Change) | spaeter ausgehend |

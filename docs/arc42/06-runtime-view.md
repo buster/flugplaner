@@ -105,3 +105,24 @@ sequenceDiagram
     C-->>W: Routen oder Grund
     W-->>U: HTML-Tabelle mit Preisen und Nachtflug-Anteil
 ```
+
+## Route speichern und Buchung erfassen
+
+```mermaid
+sequenceDiagram
+    actor U as Urlaubsplaner
+    participant W as WebApp
+    participant O as SavedRouteOrganizer
+    participant S as SavedRouteStore
+
+    U->>W: POST /plans/:id/routes (Segment-IDs)
+    W->>O: save(planId, draft)
+    O->>O: Duplikat pruefen, Segmente snappen, Preis berechnen
+    O->>S: save(route)
+    W-->>U: 303 auf Routendetail
+    U->>W: POST .../segments/:index (PNR, Betrag)
+    W->>O: markBooked(...)
+    O->>O: Betrag pruefen, Status ableiten
+    O->>S: save(route)
+    W-->>U: 303 mit neuem Status
+```

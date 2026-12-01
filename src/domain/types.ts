@@ -158,3 +158,61 @@ export interface FlightInventoryStore {
   findSegment(id: string): Promise<FlightSegment | undefined>;
   saveSegment(segment: FlightSegment): Promise<void>;
 }
+
+export interface SegmentBooking {
+  status: 'open' | 'booked';
+  pnr?: string;
+  platform?: string;
+  paidAmount?: number;
+}
+
+export interface SavedRouteSegment {
+  segmentId: string;
+  airline: string;
+  flightNumber: string;
+  origin: PlanPoint;
+  destination: PlanPoint;
+  departureDate: string;
+  departureTime: string;
+  arrivalDate: string;
+  arrivalTime: string;
+  durationMinutes: number;
+  nightFlight: boolean;
+  priceAmount: number;
+  currency: string;
+  priceBasis: PriceBasis;
+  priceCapturedAt: string;
+  booking: SegmentBooking;
+}
+
+export interface SavedRoute {
+  id: string;
+  planId: string;
+  planName: string;
+  candidateIata: string;
+  candidateCity: string;
+  outboundStopover: string | null;
+  returnStopover: string | null;
+  segments: SavedRouteSegment[];
+  totalPrice: number;
+  currency: string;
+  nightSharePercent: number;
+  note: string;
+  favorite: boolean;
+  discarded: boolean;
+  createdAt: string;
+}
+
+export interface SavedRouteDraft {
+  candidateIata: string;
+  outboundStopover: string | null;
+  returnStopover: string | null;
+  outboundSegmentIds: string[];
+  returnSegmentIds: string[];
+}
+
+export interface SavedRouteStore {
+  list(): Promise<SavedRoute[]>;
+  find(id: string): Promise<SavedRoute | undefined>;
+  save(route: SavedRoute): Promise<void>;
+}

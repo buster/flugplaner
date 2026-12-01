@@ -11,6 +11,8 @@
 6. **Wochenflugplaene pflegen:** Wiederkehrende Airline-Flugtage als Merk- und Suchhilfe erfassen und archivieren.
 7. **Flugsegmente pflegen:** Datierte Direktfluege mit Preis-Snapshot, Waehrung und Notiz erfassen; Preisaenderungen erhalten die Notiz.
 8. **Routen vergleichen:** Gueltige Hin- und Rueckrouten aus aktiven Segmenten bilden und nach Familienpreis oder Gesamtbewertung sortieren.
+9. **Flugrouten organisieren:** Eine Vergleichsroute als Favorit speichern, kommentieren und verwerfen.
+10. **Buchung nachhalten:** Den externen Buchungsstatus je Segment bis zur vollstaendig gebuchten Flugroute fortschreiben.
 
 Die ausfuehrbare Spezifikation ist `givn/specs/`; fuehrend sind `configure-travel-plan`, `select-halfway-stopovers`, `maintain-weekly-flight-schedule`, `record-flight-segment` und `compare-stopover-routes`.
 

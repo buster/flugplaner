@@ -4,6 +4,7 @@ import type { Airport, HubDirectory, PriceBasis, TravelPlanDraft } from '../doma
 import type { TravelPlanEditing } from '../app/travel-planner.js';
 import type { FlightSegmentEditing, WeeklyScheduleEditing } from '../app/flight-inventory-services.js';
 import type { RouteComparison, RouteSort } from '../domain/route-comparison.js';
+import type { BookingTracking, SavedRouteEditing } from '../app/saved-route-organizer.js';
 import { ONE_CITY_WARNING, type StopoverSelection } from '../app/stopover-selector.js';
 import {
   defaultFormValues,
@@ -22,6 +23,7 @@ import {
   defaultSegmentValues,
   segmentValuesFromSegment,
   comparePage,
+  savedRoutePage,
   type PlanFormValues,
 } from './pages.js';
 
@@ -31,6 +33,7 @@ export interface AppDependencies {
   weekly: WeeklyScheduleEditing;
   segments: FlightSegmentEditing;
   comparer: RouteComparison;
+  savedRoutes: SavedRouteEditing & BookingTracking;
   directory: HubDirectory;
 }
 
@@ -196,7 +199,7 @@ function segmentValuesFromBody(body: FormBody, airports: Airport[]) {
 }
 
 export function createApp(dependencies: AppDependencies): Express {
-  const { editing, selection, weekly, segments, comparer, directory } = dependencies;
+  const { editing, selection, weekly, segments, comparer, savedRoutes, directory } = dependencies;
   const airports = directory.all();
   const app = express();
   app.use(express.urlencoded({ extended: true }));
@@ -554,6 +557,112 @@ export function createApp(dependencies: AppDependencies): Express {
         }
         if (error instanceof NotFoundError) {
           response.status(404).type('html').send(errorPage('Flugsegment nicht gefunden', error.message, '/segments', 'Zur Liste'));
+          return;
+        }
+        throw error;
+      }
+    }),
+  );
+
+
+  app.post(
+    '/plans/:id/routes',
+    handle(async (request, response) => {
+      const body = request.body as FormBody;
+      const planId = pathParam(request, 'id');
+      const draft = {
+        candidateIata: single(body.candidate),
+        outboundStopover: single(body.outboundStopover) || null,
+        returnStopover: single(body.returnStopover) || null,
+        outboundSegmentIds: single(body.outboundIds).split(',').filter(Boolean),
+        returnSegmentIds: single(body.returnIds).split(',').filter(Boolean),
+      };
+      try {
+        const route = await savedRoutes.save(planId, draft);
+        response.redirect(303, `/plans/${planId}/routes/${route.id}`);
+      } catch (error) {
+        if (error instanceof ValidationError) {
+          const plan = await editing.get(planId);
+          const routes = await savedRoutes.list(plan.id);
+          response.status(422).type('html').send(planDetailPage(plan, error.message, routes));
+          return;
+        }
+        throw error;
+      }
+    }),
+  );
+
+  app.get(
+    '/plans/:planId/routes/:routeId',
+    handle(async (request, response) => {
+      try {
+        const route = await savedRoutes.find(pathParam(request, 'routeId'));
+        response.type('html').send(savedRoutePage(route));
+      } catch (error) {
+        if (error instanceof NotFoundError) {
+          response.status(404).type('html').send(errorPage('Flugroute nicht gefunden', error.message, '/', 'Zur Startseite'));
+          return;
+        }
+        throw error;
+      }
+    }),
+  );
+
+  app.post(
+    '/plans/:planId/routes/:routeId',
+    handle(async (request, response) => {
+      const body = request.body as FormBody;
+      const routeId = pathParam(request, 'routeId');
+      try {
+        await savedRoutes.updateMeta(routeId, {
+          favorite: body.favorite === 'on',
+          note: single(body.note),
+          discarded: body.discarded === 'on',
+          confirm: body.confirm === 'on',
+        });
+        response.redirect(303, `/plans/${pathParam(request, 'planId')}/routes/${routeId}`);
+      } catch (error) {
+        if (error instanceof ValidationError) {
+          const route = await savedRoutes.find(routeId);
+          response.status(422).type('html').send(savedRoutePage(route, error.message));
+          return;
+        }
+        if (error instanceof NotFoundError) {
+          response.status(404).type('html').send(errorPage('Flugroute nicht gefunden', error.message, '/', 'Zur Startseite'));
+          return;
+        }
+        throw error;
+      }
+    }),
+  );
+
+  app.post(
+    '/plans/:planId/routes/:routeId/segments/:index',
+    handle(async (request, response) => {
+      const body = request.body as FormBody;
+      const routeId = pathParam(request, 'routeId');
+      const index = Number.parseInt(pathParam(request, 'index'), 10);
+      try {
+        if (single(body.action) === 'reset') {
+          await savedRoutes.reset(routeId, index);
+        } else {
+          await savedRoutes.markBooked(
+            routeId,
+            index,
+            single(body.pnr),
+            single(body.platform),
+            numberOrNaN(body.paidAmount),
+          );
+        }
+        response.redirect(303, `/plans/${pathParam(request, 'planId')}/routes/${routeId}`);
+      } catch (error) {
+        if (error instanceof ValidationError) {
+          const route = await savedRoutes.find(routeId);
+          response.status(422).type('html').send(savedRoutePage(route, error.message));
+          return;
+        }
+        if (error instanceof NotFoundError) {
+          response.status(404).type('html').send(errorPage('Flugroute nicht gefunden', error.message, '/', 'Zur Startseite'));
           return;
         }
         throw error;

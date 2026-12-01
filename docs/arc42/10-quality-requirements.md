@@ -26,3 +26,9 @@
 6. **Vergleichsfilter:** Eine Route mit Stopover-Dauer ausserhalb des Fensters erscheint nicht; der Vergleich meldet `Keine gueltige Route gefunden: Stopover-Aufenthalt ausserhalb des Fensters`.
 7. **Sortierwechsel:** Bei acht Segmenten fuehrt die Preissortierung die guenstigere Route (6000 EUR), die Bewertungssortierung die Route mit 100 Prozent Nachtflug-Anteil.
 8. **Preisaktualisierung:** Ein Preisupdate aendert Betrag und Snapshot-Zeitpunkt, nicht die Notiz.
+
+## Zusaetzliche Szenarien (Routen und Buchung)
+
+9. **Duplikatschutz:** Erneutes Speichern derselben Segmentkette erzeugt keinen zweiten Eintrag.
+10. **Buchungsstatus:** Nach der ersten von vier Buchungen lautet der Status `teilweise gebucht (1 von 4)`; nach der letzten `vollstaendig gebucht (4 von 4)`; ein Reset stutzt auf 3 von 4.
+11. **Verwerfen:** Eine teilgebuchte Route wird ohne Bestaetigung nicht verworfen.

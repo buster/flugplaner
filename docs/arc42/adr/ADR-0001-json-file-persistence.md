@@ -62,7 +62,7 @@ Der Persistenztest im nicht-E2E-Katalog schreibt einen Plan, bricht den Schreibv
 
 ## Amendment 2026-12-01
 
-Der Change `manual-flight-inventory-and-route-comparison` erweitert dieselbe Entscheidung auf `flight-inventory.json` (Wochenflugplaene und Flugsegmente). Beide Dokumente folgen demselben atomaren Schreibmuster und derselben Ein-Schreiber-Annahme; die Migration zu einer Datenbank erfasst beide Dateien gemeinsam.
+Die Changes `manual-flight-inventory-and-route-comparison` und `saved-routes-and-external-booking` erweitern dieselbe Entscheidung auf `flight-inventory.json` (Wochenflugplaene und Flugsegmente) und `saved-routes.json` (gespeicherte Routen und Buchungsstatus). Alle drei Dokumente folgen demselben atomaren Schreibmuster und derselben Ein-Schreiber-Annahme; eine Migration zu einer Datenbank erfasst sie gemeinsam.
 
 ## More Information
 

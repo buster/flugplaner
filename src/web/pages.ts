@@ -2,10 +2,12 @@ import type {
   Airport,
   FlightSegment,
   FlightSegmentDraft,
+  SavedRoute,
   TravelPlan,
   WeeklySchedule,
   WeeklyScheduleDraft,
 } from '../domain/types.js';
+import { bookingStatus, paidAndOpen } from '../domain/saved-routes.js';
 import type { StopoverProposal } from '../domain/stopover.js';
 import type { StopoverView } from '../app/stopover-selector.js';
 import { html, raw } from './html.js';
@@ -281,7 +283,7 @@ export function planFormPage(params: {
   return layout(title, content);
 }
 
-export function planDetailPage(plan: TravelPlan, warning?: string): string {
+export function planDetailPage(plan: TravelPlan, warning?: string, routes: SavedRoute[] = []): string {
   const warningNotice = warning
     ? html`<div class="notice" role="status"><strong>Hinweis:</strong> ${warning}</div>`
     : '';
@@ -318,7 +320,8 @@ export function planDetailPage(plan: TravelPlan, warning?: string): string {
   </table>
   <p><a href="/plans/${plan.id}/edit">Bearbeiten</a> | <a href="/plans/${plan.id}/compare">Routen vergleichen</a></p>
   <h2>Stopover-Staedte</h2>
-  ${raw(candidates)}`;
+  ${raw(candidates)}
+  ${raw(savedRoutesSection(plan, routes))}`;
   return layout(plan.name, content);
 }
 
@@ -771,6 +774,16 @@ export function comparePage(
         <td data-label="Nachtflug-Anteil">${route.nightSharePercent} Prozent</td>
         <td data-label="Korridor-Abweichungen">${route.outsideCorridorCount}</td>
         <td data-label="Aeltester Preis-Snapshot">${oldest ? oldest.slice(0, 10) : 'unbekannt'}</td>
+        <td data-label="Speichern">
+          <form method="post" action="/plans/${plan.id}/routes">
+            <input type="hidden" name="candidate" value="${route.candidateIata}">
+            <input type="hidden" name="outboundStopover" value="${route.outboundStopover ?? ''}">
+            <input type="hidden" name="returnStopover" value="${route.returnStopover ?? ''}">
+            <input type="hidden" name="outboundIds" value="${route.outboundSegments.map((segment) => segment.id).join(',')}">
+            <input type="hidden" name="returnIds" value="${route.returnSegments.map((segment) => segment.id).join(',')}">
+            <button class="primary" type="submit">Route speichern</button>
+          </form>
+        </td>
       </tr>`;
     })
     .join('');
@@ -779,7 +792,7 @@ export function comparePage(
       ? html`<p class="muted">Keine Route fuer diesen Reiseplan.</p>`
       : html`<table>
     <caption>Gueltige Routen</caption>
-    <thead><tr><th scope="col">Ziel</th><th scope="col">Hin-Stopover</th><th scope="col">Rueck-Stopover</th><th scope="col">Abreise</th><th scope="col">Rueckkehr</th><th scope="col">Tage</th><th scope="col">Familienpreis</th><th scope="col">Nachtflug-Anteil</th><th scope="col">Korridor-Abweichungen</th><th scope="col">Aeltester Preis-Snapshot</th></tr></thead>
+    <thead><tr><th scope="col">Ziel</th><th scope="col">Hin-Stopover</th><th scope="col">Rueck-Stopover</th><th scope="col">Abreise</th><th scope="col">Rueckkehr</th><th scope="col">Tage</th><th scope="col">Familienpreis</th><th scope="col">Nachtflug-Anteil</th><th scope="col">Korridor-Abweichungen</th><th scope="col">Aeltester Preis-Snapshot</th><th scope="col">Speichern</th></tr></thead>
     <tbody>${raw(rows)}</tbody>
   </table>`;
   return layout(
@@ -789,5 +802,85 @@ export function comparePage(
   <p><a href="/plans/${plan.id}/compare?sort=price">Nach Familienpreis sortieren</a> | <a href="/plans/${plan.id}/compare?sort=score">Nach Gesamtbewertung sortieren</a></p>
   ${raw(message)}
   ${raw(table)}`,
+  );
+}
+
+function savedRoutesSection(plan: TravelPlan, routes: SavedRoute[]): string {
+  if (routes.length === 0) {
+    return html`<h2>Gespeicherte Flugrouten</h2><p class="muted">Noch keine Flugroute gespeichert.</p>`;
+  }
+  const rows = routes
+    .map((route) => {
+      const status = bookingStatus(route);
+      return html`<tr>
+        <td data-label="Ziel">${route.candidateCity}</td>
+        <td data-label="Hin-Stopover">${route.outboundStopover ?? 'direkt'}</td>
+        <td data-label="Rueck-Stopover">${route.returnStopover ?? 'direkt'}</td>
+        <td data-label="Familienpreis">${route.totalPrice} ${route.currency}</td>
+        <td data-label="Status">${status.label} (${status.booked} von ${status.total})</td>
+        <td data-label="Favorit">${route.favorite ? 'ja' : 'nein'}</td>
+        <td data-label="Oeffnen"><a href="/plans/${plan.id}/routes/${route.id}">Oeffnen</a></td>
+      </tr>`;
+    })
+    .join('');
+  return html`<h2>Gespeicherte Flugrouten</h2>
+  <table>
+    <caption>Favoriten und Buchungsstand</caption>
+    <thead><tr><th scope="col">Ziel</th><th scope="col">Hin-Stopover</th><th scope="col">Rueck-Stopover</th><th scope="col">Familienpreis</th><th scope="col">Status</th><th scope="col">Favorit</th><th scope="col"></th></tr></thead>
+    <tbody>${raw(rows)}</tbody>
+  </table>`;
+}
+
+export function savedRoutePage(route: SavedRoute, error?: string): string {
+  const status = bookingStatus(route);
+  const sums = paidAndOpen(route);
+  const errorNotice = error
+    ? html`<div class="notice error" role="alert"><strong>Fehler:</strong> ${error}</div>`
+    : '';
+  const segmentRows = route.segments
+    .map((segment, index) => {
+      const booking = segment.booking;
+      const bookingCell =
+        booking.status === 'booked'
+          ? html`<div><strong>Extern gebucht</strong><br>PNR ${booking.pnr ?? '-'}<br>Plattform ${booking.platform ?? '-'}<br>Gezahlt ${booking.paidAmount ?? 0} ${segment.currency}</div>
+            <form method="post" action="/plans/${route.planId}/routes/${route.id}/segments/${index}">
+              <input type="hidden" name="action" value="reset">
+              <button class="secondary" type="submit">Buchung zuruecksetzen</button>
+            </form>`
+          : html`<form method="post" action="/plans/${route.planId}/routes/${route.id}/segments/${index}">
+              <input type="hidden" name="action" value="book">
+              <div class="field"><label for="pnr-${index}">PNR</label><input id="pnr-${index}" name="pnr"></div>
+              <div class="field"><label for="platform-${index}">Plattform</label><input id="platform-${index}" name="platform"></div>
+              <div class="field"><label for="paid-${index}">Gezahlter Betrag</label><input id="paid-${index}" name="paidAmount" type="number" min="0" step="0.01"></div>
+              <button class="primary" type="submit">Als extern gebucht markieren</button>
+            </form>`;
+      return html`<tr>
+        <td data-label="Segment">${segment.airline} ${segment.flightNumber}<br>${segment.origin.city} (${segment.origin.iata}) nach ${segment.destination.city} (${segment.destination.iata})</td>
+        <td data-label="Abflug">${formatDate(segment.departureDate)} ${segment.departureTime}</td>
+        <td data-label="Ankunft">${formatDate(segment.arrivalDate)} ${segment.arrivalTime}</td>
+        <td data-label="Preis-Snapshot">${segment.priceAmount} ${segment.currency} ${segment.priceBasis === 'person' ? 'pro Person' : 'fuer Familie'}<br><span class="muted">${segment.priceCapturedAt.slice(0, 10)}</span></td>
+        <td data-label="Buchung">${raw(bookingCell)}</td>
+      </tr>`;
+    })
+    .join('');
+  return layout(
+    `Flugroute ${route.candidateCity}`,
+    html`<h1>Flugroute ${route.candidateCity} (${route.candidateIata})</h1>
+  <p class="lead">Reiseplan ${route.planName}. Status: ${status.label} (${status.booked} von ${status.total}). Familienpreis ${route.totalPrice} ${route.currency}, gezahlt ${sums.paid} ${route.currency}, offen ${sums.open} ${route.currency}.</p>
+  ${raw(errorNotice)}
+  <p><a href="/plans/${route.planId}">Zurueck zum Reiseplan</a></p>
+  <table>
+    <caption>Segmente und Buchungsstand</caption>
+    <thead><tr><th scope="col">Segment</th><th scope="col">Abflug</th><th scope="col">Ankunft</th><th scope="col">Preis-Snapshot</th><th scope="col">Buchung</th></tr></thead>
+    <tbody>${raw(segmentRows)}</tbody>
+  </table>
+  <h2>Route organisieren</h2>
+  <form method="post" action="/plans/${route.planId}/routes/${route.id}">
+    <div class="field"><span class="check"><input id="favorite" name="favorite" type="checkbox" ${route.favorite ? raw('checked') : raw('')}> <label for="favorite">Favorit</label></span></div>
+    <div class="field"><label for="note">Notiz</label><input id="note" name="note" value="${route.note}"></div>
+    <div class="field"><span class="check"><input id="discarded" name="discarded" type="checkbox" ${route.discarded ? raw('checked') : raw('')}> <label for="discarded">Route verwerfen</label></span></div>
+    <div class="field"><span class="check"><input id="confirm" name="confirm" type="checkbox"> <label for="confirm">Verwerfen bestaetigen</label></span></div>
+    <div class="actions"><button class="primary" type="submit">Flugroute speichern</button></div>
+  </form>`,
   );
 }

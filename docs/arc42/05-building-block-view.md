@@ -36,15 +36,17 @@ flowchart TB
 | `FlightSegmentRecorder` | Datierte Segmente und Preis-Snapshots pflegen | `FlightSegmentEditing` |
 | `RouteComparer` | Hin- und Rueckketten filtern, bewerten und sortieren | `RouteComparison` |
 | `FileFlightInventoryStore` | Flugbestand atomar laden und speichern | `FlightInventoryStore` |
+| `SavedRouteOrganizer` | Routen speichern, favorisieren, verwerfen, Buchungen erfassen | `SavedRouteEditing`, `BookingTracking` |
+| `FileSavedRouteStore` | Routenbestand atomar laden und speichern | `SavedRouteStore` |
 | `main.ts` | Konfiguration lesen, Implementierungen verdrahten, Server starten | Prozesseinstieg |
 
 ## Source layout
 
 ```
 src/
-  domain/       travel-plan.ts, stopover.ts, flight-inventory.ts, route-comparison.ts, errors.ts
+  domain/       travel-plan.ts, stopover.ts, flight-inventory.ts, route-comparison.ts, saved-routes.ts, errors.ts
   app/          travel-planner.ts, stopover-selector.ts, flight-inventory-services.ts
-  adapters/     file-travel-plan-store.ts, file-flight-inventory-store.ts, static-hub-directory.ts
+  adapters/     file-travel-plan-store.ts, file-flight-inventory-store.ts, file-saved-route-store.ts, static-hub-directory.ts
   web/          app.ts, pages.ts, html.ts
   main.ts
 features/steps/ configure-travel-plan.steps.js, select-halfway-stopovers.steps.js

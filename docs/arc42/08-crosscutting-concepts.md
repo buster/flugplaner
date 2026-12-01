@@ -46,3 +46,7 @@ Ein Zeilen-Log auf stdout fuer Start, Referenzdatenfehler und Schreibfehler. Kei
 ## Flugbestand
 
 `flight-inventory.json` folgt demselben atomaren Schreibmuster wie `travel-plans.json`: Temp-Datei, `fsync`, Rename, serialisierte Schreibvorgaenge. Ein fehlendes Dokument startet leer; ein korruptes oder unbekannt versioniertes Dokument verhindert den Start.
+
+## Buchungsstatus und Summen
+
+Jede Segmentbuchung traegt Status, PNR, Plattform und gezahlten Betrag. Der Routenstatus wird abgeleitet; bezahlte Summe und offener Betrag werden bei jeder Anzeige neu berechnet. Ein negativer Betrag wird vor jedem Schreibvorgang abgelehnt.

@@ -3,9 +3,11 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FileFlightInventoryStore } from '../../dist/adapters/file-flight-inventory-store.js';
+import { FileSavedRouteStore } from '../../dist/adapters/file-saved-route-store.js';
 import { FileTravelPlanStore } from '../../dist/adapters/file-travel-plan-store.js';
 import { StaticHubDirectory } from '../../dist/adapters/static-hub-directory.js';
 import { FlightSegmentRecorder, WeeklySchedulePlanner } from '../../dist/app/flight-inventory-services.js';
+import { SavedRouteOrganizer } from '../../dist/app/saved-route-organizer.js';
 import { StopoverSelector } from '../../dist/app/stopover-selector.js';
 import { RouteComparer } from '../../dist/domain/route-comparison.js';
 import { TravelPlanner } from '../../dist/app/travel-planner.js';
@@ -73,6 +75,30 @@ export class FlugplanerWorld {
     this.weekly = new WeeklySchedulePlanner(inventory, this.directory);
     this.segments = new FlightSegmentRecorder(inventory, this.directory);
     this.comparer = new RouteComparer(store, inventory);
+    const savedRouteStore = new FileSavedRouteStore(this.dataDir);
+    await savedRouteStore.init();
+    this.savedRoutes = new SavedRouteOrganizer(savedRouteStore, store, inventory);
+  }
+
+  routeDraft(route) {
+    return {
+      candidateIata: route.candidateIata,
+      outboundStopover: route.outboundStopover,
+      returnStopover: route.returnStopover,
+      outboundSegmentIds: route.outboundSegments.map((segment) => segment.id),
+      returnSegmentIds: route.returnSegments.map((segment) => segment.id),
+    };
+  }
+
+  async seedSavedRoute() {
+    await this.seedComparison();
+    const comparison = await this.comparer.compare(this.comparisonPlan.id, 'price');
+    this.comparisonRoute = comparison.routes[0];
+    this.currentSavedRoute = await this.savedRoutes.save(
+      this.comparisonPlan.id,
+      this.routeDraft(this.comparisonRoute),
+    );
+    return this.currentSavedRoute;
   }
 
   weeklyDraft(overrides = {}) {

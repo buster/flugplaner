@@ -12,3 +12,6 @@
 - **Manueller Flugbestand:** `Wochenflugplan` und `Flugsegment` werden in einem zweiten JSON-Dokument gespeichert; dieselbe atomare Schreibstrategie wie der Planbestand.
 - **Filter vor Bewertung:** Der `Routenvergleich` schliesst zeitlich oder strukturell unmoegliche Ketten hart aus und bewertet erst danach Nachtflug-Anteil und Korridor-Abweichungen. Damit sind gueltige und guenstige Routen nicht durch Komfortkriterien verdeckt.
 - **Nachvollziehbare Preise:** Jedes Segment traegt Waehrung, Bezugsbasis und Snapshot-Zeitpunkt; gemischte Waehrungen werden nicht stillschweigend addiert.
+
+- **Snapshot statt Referenz:** Eine gespeicherte `Flugroute` kopiert die Segmentdaten und Preise. Ein spaeter archiviertes Segment bleibt in der Route lesbar; der Vergleich arbeitet weiter nur mit aktiven Segmenten.
+- **Abgeleiteter Buchungsstatus:** Der Status `gespeichert` / `teilweise gebucht` / `vollstaendig gebucht` wird aus den Segmentbuchungen berechnet, nie separat gespeichert.

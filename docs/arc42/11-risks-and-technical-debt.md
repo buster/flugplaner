@@ -8,3 +8,5 @@
 | Playwright-Browserabhaengigkeit | `e2e/` | Ohne installierten Chromium laeuft die E2E-Ebene nicht. | Setup-Task installiert Chromium; der E2E-Befehl meldet den fehlenden Browser konkret. |
 | Keine Nebenlaeufigkeitspruefung im Dateischreiben | `FileTravelPlanStore` | Zwei gleichzeitige Requests koennten trotz Promise-Kette bei Prozessneustart konkurrieren. | Fuer den Einzelnutzerbetrieb akzeptiert; bei Mehrbenutzerbedarf Datenbank und Sperre. |
 | Stopover-Korridor ist eine Heuristik | `src/domain/stopover.ts` | Ein geographisch plausibler Zwischenstopp kann ausserhalb des Korridors liegen. | Manuelle Ergaenzung mit sichtbarer Kennzeichnung; der Planer entscheidet. |
+
+| Externe Buchung ohne Preisgarantie | `saved-routes.json`, Routendetail | Der gespeicherte Snapshot kann vom tatsaechlichen Ticketpreis abweichen. | Das Routendetail zeigt Snapshot-Datum, getrennte Tickets und den tatsaechlich gezahlten Betrag getrennt; die Anwendung bucht nicht. |
