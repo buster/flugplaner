@@ -9,7 +9,8 @@ Batch evidence uses one shared revision for the first implementation slice; ever
   - Strict mode is pinned in `cucumber.js` and `e2e/cucumber.js` (`strict: true`); the wrapper rejects zero-scenario, failed and skipped runs.
   - Strict-mode proof (undefined step): `GIVN_FEATURES=/tmp/opencode/probe GIVN_RESULT_FILE=/tmp/opencode/probe-result.json node scripts/run-gherkin.mjs non-e2e` -> exit 1, result `{"failed":1,"passed":0,"skipped":0,"total":1}`.
   - Zero-scenario proof: same command with an empty corpus -> exit 1, result `{"failed":0,"passed":0,"skipped":0,"total":0}`.
-  - Startup-guard fault injection: a corrupt `airports.json` makes `node dist/main.js` exit 1 with `Flughafen-Verzeichnis ... ist ungueltig: Eintrag DOH hat eine ungueltige Breite`.
+  - Startup-guard fault injection (reference data): a corrupt `airports.json` makes `node dist/main.js` exit 1 with `Flughafen-Verzeichnis ... ist ungueltig: Eintrag DOH hat eine ungueltige Breite`.
+  - Startup-guard fault injection (plan store): a truncated `travel-plans.json` makes `node dist/main.js` exit 1 with `Der Planbestand ... ist beschaedigt: kein gueltiges JSON`.
   - Browser install: `cd e2e && npm ci && npx playwright install chromium`.
   - [x] COMMIT: 2b9c745 -- Batch: setup
 
@@ -32,6 +33,10 @@ Owning use case for every scenario in this batch: `givn/specs/configure-travel-p
 - [x] **Startort ausserhalb des Flughafen-Verzeichnisses ablehnen**
   - Design constraints: `HubDirectory.find` returns undefined; `requireAirport` raises `Unbekannter Flughafen: XYZ (Startort)`.
   - [x] COMMIT: 2b9c745 -- Batch: plan-and-stopover-slice
+
+- [x] **Unmoegliches Startdatum ablehnen**
+  - Design constraints: `parseIsoDate` round-trips the ISO date through `Date` and rejects a normalized mismatch with `Ungueltiges Datum: Frueheste Hinreise`; no write on refusal.
+  - [x] COMMIT: 9c09761 -- Batch: plan-and-stopover-slice
 
 - [x] **Reiseplan mit bereits vergebenem Namen ablehnen**
   - Design constraints: name uniqueness via case-insensitive normalized comparison in `buildPlan`; message `Ein Reiseplan mit diesem Namen existiert bereits`.
@@ -103,6 +108,6 @@ Owning use cases: `givn/specs/configure-travel-plan/usecase.md` and `givn/specs/
 
 ## Result
 
-- `verify.command`: 15 scenarios, 15 passed, 0 failed, 0 skipped.
-- `verify.e2e_command`: 4 scenarios, 4 passed, 0 failed, 0 skipped.
+- `verify.command`: 16 scenarios, 16 passed, 0 failed, 0 skipped.
+- `verify.e2e_command`: 4 scenarios, 4 passed, 0 failed, 0 skipped (20 scenarios total).
 - Coverage: `coverage/non-e2e-cobertura.xml` and `coverage/e2e-cobertura.xml` produced; merged report includes every `src/` module.
