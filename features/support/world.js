@@ -4,10 +4,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FileFlightInventoryStore } from '../../dist/adapters/file-flight-inventory-store.js';
 import { FileSavedRouteStore } from '../../dist/adapters/file-saved-route-store.js';
+import { FileSearchStateStore } from '../../dist/adapters/file-search-state-store.js';
+import { DeterministicFlightDataProvider, FailingFlightDataProvider } from '../../dist/adapters/deterministic-flight-data-provider.js';
 import { FileTravelPlanStore } from '../../dist/adapters/file-travel-plan-store.js';
 import { StaticHubDirectory } from '../../dist/adapters/static-hub-directory.js';
 import { FlightSegmentRecorder, WeeklySchedulePlanner } from '../../dist/app/flight-inventory-services.js';
 import { SavedRouteOrganizer } from '../../dist/app/saved-route-organizer.js';
+import { FlightSearchService } from '../../dist/app/flight-search-service.js';
 import { StopoverSelector } from '../../dist/app/stopover-selector.js';
 import { RouteComparer } from '../../dist/domain/route-comparison.js';
 import { TravelPlanner } from '../../dist/app/travel-planner.js';
@@ -78,6 +81,23 @@ export class FlugplanerWorld {
     const savedRouteStore = new FileSavedRouteStore(this.dataDir);
     await savedRouteStore.init();
     this.savedRoutes = new SavedRouteOrganizer(savedRouteStore, store, inventory);
+    const searchStateStore = new FileSearchStateStore(this.dataDir);
+    await searchStateStore.init();
+    this.searchState = searchStateStore;
+    this.search = new FlightSearchService(
+      searchStateStore,
+      inventory,
+      store,
+      this.directory,
+      new DeterministicFlightDataProvider(),
+    );
+    this.failingSearch = new FlightSearchService(
+      searchStateStore,
+      inventory,
+      store,
+      this.directory,
+      new FailingFlightDataProvider(),
+    );
   }
 
   routeDraft(route) {

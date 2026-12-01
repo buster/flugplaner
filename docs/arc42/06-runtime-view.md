@@ -126,3 +126,31 @@ sequenceDiagram
     O->>S: save(route)
     W-->>U: 303 mit neuem Status
 ```
+
+## Automatische Suche mit Kontingent
+
+```mermaid
+sequenceDiagram
+    actor U as Urlaubsplaner
+    participant W as WebApp
+    participant F as FlightSearchService
+    participant S as FileSearchStateStore
+    participant P as FlightDataProvider
+    participant I as FlightInventoryStore
+
+    U->>W: POST /plans/:id/search
+    W->>F: search(planId, request)
+    F->>S: load quota
+    alt Restkontingent zu klein
+        F->>S: save blocked run
+        F-->>W: Abfragekontingent erschoepft
+    else genug
+        F->>S: used erhoehen
+        F->>P: search(days)
+        alt Anbieterfehler
+            F->>S: save failed run
+        else Angebote
+            F->>I: Segmente anlegen oder Preis aktualisieren
+            F->>S: save completed run
+        end
+    end

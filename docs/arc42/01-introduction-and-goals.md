@@ -13,6 +13,8 @@
 8. **Routen vergleichen:** Gueltige Hin- und Rueckrouten aus aktiven Segmenten bilden und nach Familienpreis oder Gesamtbewertung sortieren.
 9. **Flugrouten organisieren:** Eine Vergleichsroute als Favorit speichern, kommentieren und verwerfen.
 10. **Buchung nachhalten:** Den externen Buchungsstatus je Segment bis zur vollstaendig gebuchten Flugroute fortschreiben.
+11. **Abfragekontingent:** Ein monatliches Limit fuer externe Flugdaten-Anfragen festlegen; 0 pausiert.
+12. **Automatische Suche:** Direktfluege fuer eine Teilstrecke unter Kontingentkontrolle uebernehmen.
 
 Die ausfuehrbare Spezifikation ist `givn/specs/`; fuehrend sind `configure-travel-plan`, `select-halfway-stopovers`, `maintain-weekly-flight-schedule`, `record-flight-segment` und `compare-stopover-routes`.
 

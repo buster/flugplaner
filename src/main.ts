@@ -1,9 +1,12 @@
 import { FileFlightInventoryStore } from './adapters/file-flight-inventory-store.js';
 import { FileSavedRouteStore } from './adapters/file-saved-route-store.js';
+import { FileSearchStateStore } from './adapters/file-search-state-store.js';
+import { DeterministicFlightDataProvider } from './adapters/deterministic-flight-data-provider.js';
 import { FileTravelPlanStore } from './adapters/file-travel-plan-store.js';
 import { StaticHubDirectory } from './adapters/static-hub-directory.js';
 import { FlightSegmentRecorder, WeeklySchedulePlanner } from './app/flight-inventory-services.js';
 import { SavedRouteOrganizer } from './app/saved-route-organizer.js';
+import { FlightSearchService } from './app/flight-search-service.js';
 import { StopoverSelector } from './app/stopover-selector.js';
 import { RouteComparer } from './domain/route-comparison.js';
 import { TravelPlanner } from './app/travel-planner.js';
@@ -21,6 +24,8 @@ async function main(): Promise<void> {
   await inventory.init();
   const savedRouteStore = new FileSavedRouteStore(dataDir);
   await savedRouteStore.init();
+  const searchStateStore = new FileSearchStateStore(dataDir);
+  await searchStateStore.init();
 
   const editing = new TravelPlanner(store, directory);
   const selection = new StopoverSelector(store, directory);
@@ -28,7 +33,14 @@ async function main(): Promise<void> {
   const segments = new FlightSegmentRecorder(inventory, directory);
   const comparer = new RouteComparer(store, inventory);
   const savedRoutes = new SavedRouteOrganizer(savedRouteStore, store, inventory);
-  const app = createApp({ editing, selection, weekly, segments, comparer, savedRoutes, directory });
+  const search = new FlightSearchService(
+    searchStateStore,
+    inventory,
+    store,
+    directory,
+    new DeterministicFlightDataProvider(),
+  );
+  const app = createApp({ editing, selection, weekly, segments, comparer, savedRoutes, search, directory });
 
   const server = app.listen(port, () => {
     console.log(`flugplaner listening on http://127.0.0.1:${port}`);

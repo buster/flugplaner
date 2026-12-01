@@ -15,3 +15,6 @@
 
 - **Snapshot statt Referenz:** Eine gespeicherte `Flugroute` kopiert die Segmentdaten und Preise. Ein spaeter archiviertes Segment bleibt in der Route lesbar; der Vergleich arbeitet weiter nur mit aktiven Segmenten.
 - **Abgeleiteter Buchungsstatus:** Der Status `gespeichert` / `teilweise gebucht` / `vollstaendig gebucht` wird aus den Segmentbuchungen berechnet, nie separat gespeichert.
+
+- **Kontingent vor dem Aufruf:** Die Anfragezahl wird aus dem Datumsfenster (optional nach Wochenflugplan gefiltert) berechnet und vor dem Anbieteraufruf gegen das Monatslimit geprueft; der Verbrauch wird vor dem Aufruf erhoeht, damit auch Fehler kostenwirksam sind.
+- **Anbieter-Zwilling:** Die externe Quelle ist eine Component interface; der deterministische lokale Anbieter bildet sie in Tests und lokalem Betrieb ab. Ein echter HTTP-Anbieter ersetzt nur den Adapter.

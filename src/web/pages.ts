@@ -107,7 +107,7 @@ function layout(title: string, body: string): string {
 <style>${raw(STYLES)}</style>
 </head>
 <body>
-<header><nav><a href="/">Flugplaner</a> <a href="/weekly-schedules">Wochenflugplaene</a> <a href="/segments">Flugsegmente</a></nav></header>
+<header><nav><a href="/">Flugplaner</a> <a href="/weekly-schedules">Wochenflugplaene</a> <a href="/segments">Flugsegmente</a> <a href="/settings/quota">Kontingent</a></nav></header>
 <main>
 ${raw(body)}
 </main>
@@ -318,7 +318,7 @@ export function planDetailPage(plan: TravelPlan, warning?: string, routes: Saved
       <tr><th scope="row">Zielkandidaten</th><td>${plan.candidates.map((candidate) => `${candidate.city} (${candidate.iata})`).join(', ')}</td></tr>
     </tbody>
   </table>
-  <p><a href="/plans/${plan.id}/edit">Bearbeiten</a> | <a href="/plans/${plan.id}/compare">Routen vergleichen</a></p>
+  <p><a href="/plans/${plan.id}/edit">Bearbeiten</a> | <a href="/plans/${plan.id}/compare">Routen vergleichen</a> | <a href="/plans/${plan.id}/search">Flugsegmente suchen</a></p>
   <h2>Stopover-Staedte</h2>
   ${raw(candidates)}
   ${raw(savedRoutesSection(plan, routes))}`;
@@ -882,5 +882,80 @@ export function savedRoutePage(route: SavedRoute, error?: string): string {
     <div class="field"><span class="check"><input id="confirm" name="confirm" type="checkbox"> <label for="confirm">Verwerfen bestaetigen</label></span></div>
     <div class="actions"><button class="primary" type="submit">Flugroute speichern</button></div>
   </form>`,
+  );
+}
+
+export function quotaPage(
+  status: { maxPerPeriod: number; used: number; remaining: number; periodStart: string },
+  error?: string,
+): string {
+  const errorNotice = error
+    ? html`<div class="notice error" role="alert"><strong>Fehler:</strong> ${error}</div>`
+    : '';
+  return layout(
+    'Abfragekontingent',
+    html`<h1>Abfragekontingent</h1>
+  <p class="lead">${status.used} von ${status.maxPerPeriod} Anfragen im laufenden Monat, ${status.remaining} verfuegbar. Reset am ${status.periodStart}.</p>
+  ${raw(errorNotice)}
+  <form method="post" action="/settings/quota">
+    <div class="field"><label for="maxPerPeriod">Monatliches Abfragekontingent</label>
+      <input id="maxPerPeriod" name="maxPerPeriod" type="number" min="0" value="${status.maxPerPeriod}" required>
+      <span class="help">0 pausiert alle neuen Suchen.</span></div>
+    <div class="actions"><button class="primary" type="submit">Kontingent speichern</button></div>
+  </form>`,
+  );
+}
+
+export interface SearchFormValues {
+  candidateIata: string;
+  from: string;
+  to: string;
+  weeklyFilter: boolean;
+}
+
+export function searchPage(
+  plan: TravelPlan,
+  values: SearchFormValues,
+  result?: {
+    status: 'completed' | 'blocked' | 'failed';
+    requested: number;
+    created: number;
+    updated: number;
+    used: number;
+    max: number;
+    message?: string;
+  },
+  error?: string,
+): string {
+  const errorNotice = error
+    ? html`<div class="notice error" role="alert"><strong>Fehler:</strong> ${error}</div>`
+    : '';
+  const resultNotice = result
+    ? result.status === 'completed'
+      ? html`<div class="notice" role="status"><strong>Suchlauf abgeschlossen:</strong> ${result.created} neue Segmente, ${result.updated} aktualisiert. ${result.used} von ${result.max} Anfragen verbraucht.</div>`
+      : html`<div class="notice" role="status"><strong>${result.message ?? 'Suchlauf nicht abgeschlossen'}:</strong> ${result.requested} Anfragen angefragt, ${result.used} von ${result.max} verbraucht.</div>`
+    : '';
+  const options = plan.candidates
+    .map(
+      (candidate) =>
+        html`<option value="${candidate.iata}" ${values.candidateIata === candidate.iata ? raw('selected') : raw('')}>${candidate.city} (${candidate.iata})</option>`,
+    )
+    .join('');
+  return layout(
+    `Flugsegmente suchen ${plan.name}`,
+    html`<h1>Flugsegmente suchen: ${plan.name}</h1>
+  <p class="lead">Startort ${plan.origin.city}. Direktfluege werden als externe Segmente mit Preis-Snapshot uebernommen.</p>
+  ${raw(errorNotice)}
+  ${raw(resultNotice)}
+  <form method="post" action="/plans/${plan.id}/search">
+    <div class="field"><label for="destination">Zielkandidat</label><select id="destination" name="destination">${raw(options)}</select></div>
+    <div class="row">
+      <div class="field"><label for="from">Von</label><input id="from" name="from" type="date" value="${values.from}" required></div>
+      <div class="field"><label for="to">Bis</label><input id="to" name="to" type="date" value="${values.to}" required></div>
+    </div>
+    <div class="field"><span class="check"><input id="weeklyFilter" name="weeklyFilter" type="checkbox" ${values.weeklyFilter ? raw('checked') : raw('')}> <label for="weeklyFilter">Nur Wochenflugplan-Tage</label></span></div>
+    <div class="actions"><button class="primary" type="submit">Segmente suchen</button></div>
+  </form>
+  <p><a href="/segments">Zum Segmentbestand</a></p>`,
   );
 }

@@ -5,6 +5,7 @@ import type { TravelPlanEditing } from '../app/travel-planner.js';
 import type { FlightSegmentEditing, WeeklyScheduleEditing } from '../app/flight-inventory-services.js';
 import type { RouteComparison, RouteSort } from '../domain/route-comparison.js';
 import type { BookingTracking, SavedRouteEditing } from '../app/saved-route-organizer.js';
+import type { FlightSegmentSearch, QueryQuotaEditing } from '../app/flight-search-service.js';
 import { ONE_CITY_WARNING, type StopoverSelection } from '../app/stopover-selector.js';
 import {
   defaultFormValues,
@@ -24,6 +25,8 @@ import {
   segmentValuesFromSegment,
   comparePage,
   savedRoutePage,
+  quotaPage,
+  searchPage,
   type PlanFormValues,
 } from './pages.js';
 
@@ -34,6 +37,7 @@ export interface AppDependencies {
   segments: FlightSegmentEditing;
   comparer: RouteComparison;
   savedRoutes: SavedRouteEditing & BookingTracking;
+  search: QueryQuotaEditing & FlightSegmentSearch;
   directory: HubDirectory;
 }
 
@@ -199,7 +203,7 @@ function segmentValuesFromBody(body: FormBody, airports: Airport[]) {
 }
 
 export function createApp(dependencies: AppDependencies): Express {
-  const { editing, selection, weekly, segments, comparer, savedRoutes, directory } = dependencies;
+  const { editing, selection, weekly, segments, comparer, savedRoutes, search, directory } = dependencies;
   const airports = directory.all();
   const app = express();
   app.use(express.urlencoded({ extended: true }));
@@ -679,6 +683,92 @@ export function createApp(dependencies: AppDependencies): Express {
         const result = await comparer.compare(plan.id, sort);
         response.type('html').send(comparePage(plan, result, sort));
       } catch (error) {
+        if (error instanceof NotFoundError) {
+          response.status(404).type('html').send(errorPage('Reiseplan nicht gefunden', error.message, '/', 'Zur Startseite'));
+          return;
+        }
+        throw error;
+      }
+    }),
+  );
+
+
+  app.get(
+    '/settings/quota',
+    handle(async (_request, response) => {
+      const status = await search.quota();
+      response.type('html').send(quotaPage(status));
+    }),
+  );
+
+  app.post(
+    '/settings/quota',
+    handle(async (request, response) => {
+      const body = request.body as FormBody;
+      try {
+        await search.configure(numberOrNaN(body.maxPerPeriod));
+        response.redirect(303, '/settings/quota');
+      } catch (error) {
+        if (error instanceof ValidationError) {
+          const status = await search.quota();
+          response.status(422).type('html').send(quotaPage(status, error.message));
+          return;
+        }
+        throw error;
+      }
+    }),
+  );
+
+  app.get(
+    '/plans/:id/search',
+    handle(async (request, response) => {
+      try {
+        const plan = await editing.get(pathParam(request, 'id'));
+        response.type('html').send(
+          searchPage(plan, {
+            candidateIata: plan.candidates[0]?.iata ?? '',
+            from: '',
+            to: '',
+            weeklyFilter: false,
+          }),
+        );
+      } catch (error) {
+        if (error instanceof NotFoundError) {
+          response.status(404).type('html').send(errorPage('Reiseplan nicht gefunden', error.message, '/', 'Zur Startseite'));
+          return;
+        }
+        throw error;
+      }
+    }),
+  );
+
+  app.post(
+    '/plans/:id/search',
+    handle(async (request, response) => {
+      const body = request.body as FormBody;
+      const planId = pathParam(request, 'id');
+      const values = {
+        candidateIata: single(body.destination),
+        from: single(body.from),
+        to: single(body.to),
+        weeklyFilter: body.weeklyFilter === 'on',
+      };
+      try {
+        const plan = await editing.get(planId);
+        const result = await search.search(plan.id, {
+          originIata: plan.origin.iata,
+          destinationIata: values.candidateIata,
+          from: values.from,
+          to: values.to,
+          weeklyFilter: values.weeklyFilter,
+        });
+        response.type('html').send(searchPage(plan, values, result));
+      } catch (error) {
+        if (error instanceof ValidationError) {
+          const plan = await editing.get(planId);
+          response.status(422).type('html').send(searchPage(plan, values, undefined, error.message));
+          return;
+        }
         if (error instanceof NotFoundError) {
           response.status(404).type('html').send(errorPage('Reiseplan nicht gefunden', error.message, '/', 'Zur Startseite'));
           return;

@@ -40,4 +40,6 @@ flowchart LR
 | Healthcheck | HTTP GET `/healthz` | eingehend |
 | Flugbestand | JSON-Datei `flight-inventory.json`, atomar geschrieben | lesend und schreibend |
 | Routenbestand | JSON-Datei `saved-routes.json`, atomar geschrieben | lesend und schreibend |
+| Suchzustand | JSON-Datei `search-state.json` (Kontingent, Laeufe) | lesend und schreibend |
+| Flugdaten-Anbieter | `FlightDataProvider` mit lokalem deterministischem Zwilling | ausgehend |
 | Flugdaten-Quelle | noch nicht angebunden (spaeterer Change) | spaeter ausgehend |

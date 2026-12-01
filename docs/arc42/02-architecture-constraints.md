@@ -9,7 +9,8 @@
 | Gherkin ist die ausfuehrbare Spezifikation | `verify.command` und `verify.e2e_command` fuehren `.feature`-Dateien ueber cucumber-js aus. |
 | Browser-E2E mit Playwright | Vorgegebener Standardtreiber; eine echte Browsergrenze fuer jede Nutzeraktion. |
 | Persistenz ohne Datenbankdienst im ersten Schritt | Persoenliches Werkzeug mit einem Schreiber; kein zusaetzlicher Dienst fuer wenige Plaene. |
-| Keine externen Dienste in diesem Change | Nur die gebuendelte Flughafen-Referenzdatei; Flugdaten-APIs kommen spaeter. |
+| Keine externen Dienste im Betrieb | Flugdaten kommen ueber einen gekapselten Anbieter mit lokalem deterministischem Zwilling; kein Netzwerkaufruf. |
+| Kontingent vor jedem externen Abruf | Keine Anfrage ohne geprueftes Restkontingent; 0 pausiert. |
 
 ## Organisational constraints
 

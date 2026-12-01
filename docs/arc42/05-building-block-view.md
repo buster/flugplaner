@@ -38,15 +38,18 @@ flowchart TB
 | `FileFlightInventoryStore` | Flugbestand atomar laden und speichern | `FlightInventoryStore` |
 | `SavedRouteOrganizer` | Routen speichern, favorisieren, verwerfen, Buchungen erfassen | `SavedRouteEditing`, `BookingTracking` |
 | `FileSavedRouteStore` | Routenbestand atomar laden und speichern | `SavedRouteStore` |
+| `FlightSearchService` | Kontingent verwalten, Suchen ausfuehren, Segmente uebernehmen | `QueryQuotaEditing`, `FlightSegmentSearch` |
+| `FileSearchStateStore` | Kontingent und Suchlaeufe atomar speichern | `SearchStateStore` |
+| `DeterministicFlightDataProvider` | Lokaler Zwilling der Flugdaten-Quelle | `FlightDataProvider` |
 | `main.ts` | Konfiguration lesen, Implementierungen verdrahten, Server starten | Prozesseinstieg |
 
 ## Source layout
 
 ```
 src/
-  domain/       travel-plan.ts, stopover.ts, flight-inventory.ts, route-comparison.ts, saved-routes.ts, errors.ts
+  domain/       travel-plan.ts, stopover.ts, flight-inventory.ts, route-comparison.ts, saved-routes.ts, flight-search.ts, errors.ts
   app/          travel-planner.ts, stopover-selector.ts, flight-inventory-services.ts
-  adapters/     file-travel-plan-store.ts, file-flight-inventory-store.ts, file-saved-route-store.ts, static-hub-directory.ts
+  adapters/     file-travel-plan-store.ts, file-flight-inventory-store.ts, file-saved-route-store.ts, file-search-state-store.ts, deterministic-flight-data-provider.ts, static-hub-directory.ts
   web/          app.ts, pages.ts, html.ts
   main.ts
 features/steps/ configure-travel-plan.steps.js, select-halfway-stopovers.steps.js

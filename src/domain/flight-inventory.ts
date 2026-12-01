@@ -109,6 +109,7 @@ export function buildFlightSegment(
   id: string,
   capturedAt: string,
   archived = false,
+  source: 'manual' | 'external' = 'manual',
 ): FlightSegment {
   const airline = draft.airline.trim();
   if (airline.length === 0) {
@@ -152,7 +153,7 @@ export function buildFlightSegment(
     currency,
     priceBasis: basis,
     priceCapturedAt: capturedAt,
-    source: 'manual',
+    source,
     note: draft.note.trim(),
     archived,
   };

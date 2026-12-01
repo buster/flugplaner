@@ -32,3 +32,9 @@
 9. **Duplikatschutz:** Erneutes Speichern derselben Segmentkette erzeugt keinen zweiten Eintrag.
 10. **Buchungsstatus:** Nach der ersten von vier Buchungen lautet der Status `teilweise gebucht (1 von 4)`; nach der letzten `vollstaendig gebucht (4 von 4)`; ein Reset stutzt auf 3 von 4.
 11. **Verwerfen:** Eine teilgebuchte Route wird ohne Bestaetigung nicht verworfen.
+
+## Zusaetzliche Szenarien (Kontingent und Suche)
+
+12. **Kontingentblockade:** Bei Limit 2 und Bedarf 3 wird kein externer Aufruf gesendet; der Lauf ist blockiert und der Segmentbestand unveraendert.
+13. **Anbieterfehler:** Ein fehlschlagender Anbieter laesst das manuelle Segment unveraendert und protokolliert den Lauf als fehlgeschlagen.
+14. **Wochenfilter:** Berlin-Bangkok Di/Do/Sa im Fenster 01.04. bis 07.04.2027 verbraucht 3 Anfragen.

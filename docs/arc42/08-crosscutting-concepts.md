@@ -50,3 +50,7 @@ Ein Zeilen-Log auf stdout fuer Start, Referenzdatenfehler und Schreibfehler. Kei
 ## Buchungsstatus und Summen
 
 Jede Segmentbuchung traegt Status, PNR, Plattform und gezahlten Betrag. Der Routenstatus wird abgeleitet; bezahlte Summe und offener Betrag werden bei jeder Anzeige neu berechnet. Ein negativer Betrag wird vor jedem Schreibvorgang abgelehnt.
+
+## Kontingent und Suchlaeufe
+
+Das Monatskontingent wird bei Monatswechsel zurueckgesetzt. Der Verbrauch wird vor dem Anbieteraufruf erhoeht; blockierte Laeufe senden keine Anfrage. Jeder Lauf traegt Route, Fenster, Anfragezahl, Status und erzeugte/aktualisierte Segmente. Externe Segmente tragen Herkunft `extern` und einen Preis-Snapshot.

@@ -10,3 +10,6 @@
 | Stopover-Korridor ist eine Heuristik | `src/domain/stopover.ts` | Ein geographisch plausibler Zwischenstopp kann ausserhalb des Korridors liegen. | Manuelle Ergaenzung mit sichtbarer Kennzeichnung; der Planer entscheidet. |
 
 | Externe Buchung ohne Preisgarantie | `saved-routes.json`, Routendetail | Der gespeicherte Snapshot kann vom tatsaechlichen Ticketpreis abweichen. | Das Routendetail zeigt Snapshot-Datum, getrennte Tickets und den tatsaechlich gezahlten Betrag getrennt; die Anwendung bucht nicht. |
+
+| Nur lokaler Anbieter-Zwilling | `deterministic-flight-data-provider.ts` | RealeVerfuegbarkeit und Tarifvielfalt sind nicht geprueft. | Der Zwilling ist explizit als Test- und Lokaladapter deklariert; ein echter Anbieter ist ein eigener Change mit eigener Twin-Konfiguration. |
+| Kontingent umgehbar durch neuen Prozess | `search-state.json` | Ein zweiter Prozess mit anderem Datenverzeichnis hat ein eigenes Kontingent. | Ein Datenverzeichnis pro Instanz; ein Mehrinstanzbetrieb braucht zentrale Kontingentfuehrung. |
