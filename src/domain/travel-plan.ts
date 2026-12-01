@@ -12,7 +12,9 @@ function requireAirport(directory: HubDirectory, iata: string, label: string): A
 }
 
 function parseIsoDate(value: string, label: string): string {
-  if (!ISO_DATE.test(value) || Number.isNaN(Date.parse(`${value}T00:00:00Z`))) {
+  const parsed = new Date(`${value}T00:00:00Z`);
+  const normalized = Number.isNaN(parsed.getTime()) ? '' : parsed.toISOString().slice(0, 10);
+  if (!ISO_DATE.test(value) || normalized !== value) {
     throw new ValidationError('invalid-date', `Ungueltiges Datum: ${label}`);
   }
   return value;

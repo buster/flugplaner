@@ -42,6 +42,13 @@ Feature: Familien-Reiseplan festlegen
     And existiert kein Reiseplan mit dem Namen "Unbekannter Startort"
 
   @givn.added
+  Scenario: Unmoegliches Startdatum ablehnen
+    Given kein Reiseplan mit dem Namen "Unmoegliches Datum" existiert
+    When der Urlaubsplaner einen Reiseplan "Unmoegliches Datum" mit Startdatum 31.02.2027 und Enddatum 25.04.2027 anlegen will
+    Then lehnt die Anwendung den Reiseplan mit dem Hinweis "Ungueltiges Datum: Frueheste Hinreise" ab
+    And existiert kein Reiseplan mit dem Namen "Unmoegliches Datum"
+
+  @givn.added
   Scenario: Reiseplan mit bereits vergebenem Namen ablehnen
     Given ein Reiseplan "Fruehjahr 2027" existiert
     When der Urlaubsplaner einen zweiten Reiseplan "Fruehjahr 2027" anlegen will
