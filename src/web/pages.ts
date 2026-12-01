@@ -76,7 +76,15 @@ const STYLES = `
   ul.plain{list-style:none;padding:0;margin:0}
   ul.plain li{margin-bottom:var(--space-3)}
   footer{padding:var(--space-12) var(--space-4);color:var(--color-muted);font-size:14px}
-  @media (max-width:719px){.row{grid-template-columns:1fr}form,.card{padding:var(--space-4)}}
+  @media (max-width:719px){
+    .row{grid-template-columns:1fr}
+    form,.card{padding:var(--space-4)}
+    table,thead,tbody,tr,th,td{display:block}
+    thead{display:none}
+    tr{border-bottom:1px solid var(--color-border);padding:var(--space-3) 0}
+    th,td{border:0;padding:var(--space-1) 0}
+    td[data-label]::before{content:attr(data-label) ": ";font-weight:700}
+  }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 `;
 
@@ -173,11 +181,11 @@ export function planListPage(plans: TravelPlan[]): string {
     <tbody>
       ${raw(plans.map(
         (plan) => html`<tr>
-        <td><a href="/plans/${plan.id}">${plan.name}</a></td>
-        <td>${plan.origin.city}</td>
-        <td>${formatDate(plan.earliestDeparture)} bis ${formatDate(plan.latestReturn)}</td>
-        <td>${plan.travelers}</td>
-        <td>${plan.candidates.map((candidate) => candidate.city).join(', ')}</td>
+        <td data-label="Name"><a href="/plans/${plan.id}">${plan.name}</a></td>
+        <td data-label="Startort">${plan.origin.city}</td>
+        <td data-label="Reisezeitraum">${formatDate(plan.earliestDeparture)} bis ${formatDate(plan.latestReturn)}</td>
+        <td data-label="Personen">${plan.travelers}</td>
+        <td data-label="Ziele">${plan.candidates.map((candidate) => candidate.city).join(', ')}</td>
       </tr>`,
       ).join(''))}
     </tbody>
@@ -311,10 +319,10 @@ function proposalRows(proposals: StopoverProposal[]): string {
   return proposals
     .map(
       (proposal) => html`<tr>
-      <td>${proposal.hub.city} (${proposal.hub.iata})</td>
-      <td>${proposal.sharePercent} Prozent</td>
-      <td>${proposal.detourPercent} Prozent</td>
-      <td>${proposal.firstLegKm.toFixed(0)} km / ${proposal.secondLegKm.toFixed(0)} km</td>
+      <td data-label="Drehkreuz">${proposal.hub.city} (${proposal.hub.iata})</td>
+      <td data-label="Streckenanteil">${proposal.sharePercent} Prozent</td>
+      <td data-label="Umweg">${proposal.detourPercent} Prozent</td>
+      <td data-label="Teilstrecken">${proposal.firstLegKm.toFixed(0)} km / ${proposal.secondLegKm.toFixed(0)} km</td>
     </tr>`,
     )
     .join('');
@@ -347,10 +355,10 @@ export function stopoverPage(params: {
       ${raw(view.proposals.map(
         (proposal) => html`<tr>
         <td><label><input type="checkbox" name="approved" value="${proposal.hub.iata}" ${selected.includes(proposal.hub.iata) ? raw('checked') : raw('')}> ${proposal.hub.city} (${proposal.hub.iata})</label></td>
-        <td>${proposal.hub.iata}</td>
-        <td>${proposal.sharePercent} Prozent</td>
-        <td>${proposal.detourPercent} Prozent</td>
-        <td>${proposal.firstLegKm.toFixed(0)} km / ${proposal.secondLegKm.toFixed(0)} km</td>
+        <td data-label="Drehkreuz">${proposal.hub.iata}</td>
+        <td data-label="Streckenanteil">${proposal.sharePercent} Prozent</td>
+        <td data-label="Umweg">${proposal.detourPercent} Prozent</td>
+        <td data-label="Teilstrecken">${proposal.firstLegKm.toFixed(0)} km / ${proposal.secondLegKm.toFixed(0)} km</td>
       </tr>`,
       ).join(''))}
     </tbody>
@@ -373,8 +381,8 @@ export function stopoverPage(params: {
       ${raw(outsideApprovals.map(
         (stopover) => html`<tr>
         <td><label><input type="checkbox" name="approved" value="${stopover.iata}" ${selected.includes(stopover.iata) ? raw('checked') : raw('')}> ${stopover.city} (${stopover.iata})</label></td>
-        <td>${stopover.city} (${stopover.iata})</td>
-        <td><span class="tag">ausserhalb des Streckenmitte-Korridors</span></td>
+        <td data-label="Stadt">${stopover.city} (${stopover.iata})</td>
+        <td data-label="Kennzeichnung"><span class="tag">ausserhalb des Streckenmitte-Korridors</span></td>
       </tr>`,
       ).join(''))}
     </tbody>
