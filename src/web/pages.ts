@@ -1,4 +1,11 @@
-import type { Airport, TravelPlan } from '../domain/types.js';
+import type {
+  Airport,
+  FlightSegment,
+  FlightSegmentDraft,
+  TravelPlan,
+  WeeklySchedule,
+  WeeklyScheduleDraft,
+} from '../domain/types.js';
 import type { StopoverProposal } from '../domain/stopover.js';
 import type { StopoverView } from '../app/stopover-selector.js';
 import { html, raw } from './html.js';
@@ -98,7 +105,7 @@ function layout(title: string, body: string): string {
 <style>${raw(STYLES)}</style>
 </head>
 <body>
-<header><nav><a href="/">Flugplaner</a></nav></header>
+<header><nav><a href="/">Flugplaner</a> <a href="/weekly-schedules">Wochenflugplaene</a> <a href="/segments">Flugsegmente</a></nav></header>
 <main>
 ${raw(body)}
 </main>
@@ -309,7 +316,7 @@ export function planDetailPage(plan: TravelPlan, warning?: string): string {
       <tr><th scope="row">Zielkandidaten</th><td>${plan.candidates.map((candidate) => `${candidate.city} (${candidate.iata})`).join(', ')}</td></tr>
     </tbody>
   </table>
-  <p><a href="/plans/${plan.id}/edit">Bearbeiten</a></p>
+  <p><a href="/plans/${plan.id}/edit">Bearbeiten</a> | <a href="/plans/${plan.id}/compare">Routen vergleichen</a></p>
   <h2>Stopover-Staedte</h2>
   ${raw(candidates)}`;
   return layout(plan.name, content);
@@ -422,5 +429,365 @@ export function errorPage(title: string, message: string, backHref: string, back
     html`<h1>${title}</h1>
   <div class="notice error" role="alert"><strong>Fehler:</strong> ${message}</div>
   <p><a href="${backHref}">${backLabel}</a></p>`,
+  );
+}
+
+const WEEKDAY_LABELS: Record<string, string> = {
+  MO: 'Montag',
+  DI: 'Dienstag',
+  MI: 'Mittwoch',
+  DO: 'Donnerstag',
+  FR: 'Freitag',
+  SA: 'Samstag',
+  SO: 'Sonntag',
+};
+
+const WEEKDAY_ORDER = ['MO', 'DI', 'MI', 'DO', 'FR', 'SA', 'SO'];
+
+export interface WeeklyFormValues {
+  airline: string;
+  originIata: string;
+  destinationIata: string;
+  weekdays: string[];
+  departureTime: string;
+  arrivalTime: string;
+  arrivalDayOffset: string;
+  durationMinutes: string;
+  nightFlight: boolean;
+  note: string;
+  archived: boolean;
+}
+
+export function defaultWeeklyValues(airports: Airport[]): WeeklyFormValues {
+  return {
+    airline: '',
+    originIata: airports.find((airport) => airport.iata === 'BER')?.iata ?? airports[0]?.iata ?? '',
+    destinationIata: '',
+    weekdays: [],
+    departureTime: '',
+    arrivalTime: '',
+    arrivalDayOffset: '0',
+    durationMinutes: '',
+    nightFlight: false,
+    note: '',
+    archived: false,
+  };
+}
+
+export function weeklyValuesFromSchedule(schedule: WeeklySchedule): WeeklyFormValues {
+  return {
+    airline: schedule.airline,
+    originIata: schedule.origin.iata,
+    destinationIata: schedule.destination.iata,
+    weekdays: schedule.weekdays,
+    departureTime: schedule.departureTime,
+    arrivalTime: schedule.arrivalTime,
+    arrivalDayOffset: String(schedule.arrivalDayOffset),
+    durationMinutes: String(schedule.durationMinutes),
+    nightFlight: schedule.nightFlight,
+    note: schedule.note,
+    archived: schedule.archived,
+  };
+}
+
+function weeklyForm(values: WeeklyFormValues, airports: Airport[], action: string, mode: 'create' | 'edit', error?: string): string {
+  const errorNotice = error
+    ? html`<div class="notice error" role="alert"><strong>Fehler:</strong> ${error}</div>`
+    : '';
+  const weekdayBoxes = WEEKDAY_ORDER.map(
+    (day) => html`<label class="check"><input type="checkbox" name="weekdays" value="${day}" ${values.weekdays.includes(day) ? raw('checked') : raw('')}> ${WEEKDAY_LABELS[day]}</label>`,
+  ).join('');
+  return html`${raw(errorNotice)}
+  <form method="post" action="${action}">
+    <fieldset>
+      <legend>Airline und Strecke</legend>
+      <div class="field"><label for="airline">Airline</label>
+        <input id="airline" name="airline" value="${values.airline}" required></div>
+      <div class="row">
+        <div class="field"><label for="origin">Startort</label>
+          <select id="origin" name="origin">${raw(airportOptions(airports, [values.originIata]))}</select></div>
+        <div class="field"><label for="destination">Zielflughafen</label>
+          <select id="destination" name="destination">${raw(airportOptions(airports, [values.destinationIata]))}</select></div>
+      </div>
+      <div class="field"><span>Wochentage</span><div class="row">${raw(weekdayBoxes)}</div></div>
+    </fieldset>
+    <fieldset>
+      <legend>Zeiten</legend>
+      <div class="row">
+        <div class="field"><label for="departureTime">Abflugzeit</label>
+          <input id="departureTime" name="departureTime" type="time" value="${values.departureTime}" required></div>
+        <div class="field"><label for="arrivalTime">Ankunftszeit</label>
+          <input id="arrivalTime" name="arrivalTime" type="time" value="${values.arrivalTime}" required></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="arrivalDayOffset">Ankunft am Folgetag</label>
+          <input id="arrivalDayOffset" name="arrivalDayOffset" type="number" min="0" max="2" value="${values.arrivalDayOffset}"></div>
+        <div class="field"><label for="durationMinutes">Flugdauer in Minuten</label>
+          <input id="durationMinutes" name="durationMinutes" type="number" min="1" value="${values.durationMinutes}" required></div>
+      </div>
+      <div class="field"><span class="check"><input id="nightFlight" name="nightFlight" type="checkbox" ${values.nightFlight ? raw('checked') : raw('')}> <label for="nightFlight">Nachtflug</label></span></div>
+      <div class="field"><label for="note">Notiz</label>
+        <input id="note" name="note" value="${values.note}"></div>
+      ${mode === 'edit' ? html`<div class="field"><span class="check"><input id="archived" name="archived" type="checkbox" ${values.archived ? raw('checked') : raw('')}> <label for="archived">Archiviert</label></span></div>` : raw('')}
+    </fieldset>
+    <div class="actions">
+      <button class="primary" type="submit">Wochenflugplan speichern</button>
+      <a href="/weekly-schedules">Abbrechen</a>
+    </div>
+  </form>`;
+}
+
+export function weeklySchedulesPage(params: {
+  schedules: WeeklySchedule[];
+  airports: Airport[];
+  values: WeeklyFormValues;
+  error?: string;
+}): string {
+  const rows = params.schedules
+    .map(
+      (schedule) => html`<tr>
+      <td data-label="Airline">${schedule.airline}</td>
+      <td data-label="Strecke">${schedule.origin.city} (${schedule.origin.iata}) nach ${schedule.destination.city} (${schedule.destination.iata})</td>
+      <td data-label="Wochentage">${schedule.weekdays.map((day) => WEEKDAY_LABELS[day] ?? day).join(', ')}</td>
+      <td data-label="Zeiten">${schedule.departureTime} bis ${schedule.arrivalTime}${schedule.arrivalDayOffset > 0 ? ` (+${schedule.arrivalDayOffset})` : ''}</td>
+      <td data-label="Dauer">${schedule.durationMinutes} Minuten</td>
+      <td data-label="Nachtflug">${schedule.nightFlight ? 'ja' : 'nein'}</td>
+      <td data-label="Bearbeiten"><a href="/weekly-schedules/${schedule.id}/edit">Bearbeiten</a></td>
+    </tr>`,
+    )
+    .join('');
+  const list =
+    params.schedules.length === 0
+      ? html`<p class="muted">Noch kein aktiver Wochenflugplan.</p>`
+      : html`<table>
+    <caption>Aktive Wochenflugplaene</caption>
+    <thead><tr><th scope="col">Airline</th><th scope="col">Strecke</th><th scope="col">Wochentage</th><th scope="col">Zeiten</th><th scope="col">Dauer</th><th scope="col">Nachtflug</th><th scope="col"></th></tr></thead>
+    <tbody>${raw(rows)}</tbody>
+  </table>`;
+  return layout(
+    'Wochenflugplaene',
+    html`<h1>Wochenflugplaene</h1>
+  <p class="lead">Wiederkehrende Flugtage als Merk- und Suchhilfe.</p>
+  ${raw(list)}
+  <h2>Wochenflugplan anlegen</h2>
+  ${raw(weeklyForm(params.values, params.airports, '/weekly-schedules', 'create', params.error))}`,
+  );
+}
+
+export function weeklyScheduleEditPage(params: {
+  schedule: WeeklySchedule;
+  airports: Airport[];
+  values: WeeklyFormValues;
+  error?: string;
+}): string {
+  return layout(
+    'Wochenflugplan bearbeiten',
+    html`<h1>Wochenflugplan bearbeiten</h1>
+  ${raw(weeklyForm(params.values, params.airports, `/weekly-schedules/${params.schedule.id}`, 'edit', params.error))}`,
+  );
+}
+
+export interface SegmentFormValues {
+  airline: string;
+  flightNumber: string;
+  originIata: string;
+  destinationIata: string;
+  departureDate: string;
+  departureTime: string;
+  arrivalDate: string;
+  arrivalTime: string;
+  priceAmount: string;
+  currency: string;
+  priceBasis: string;
+  note: string;
+  archived: boolean;
+}
+
+export function defaultSegmentValues(airports: Airport[]): SegmentFormValues {
+  return {
+    airline: '',
+    flightNumber: '',
+    originIata: airports.find((airport) => airport.iata === 'BER')?.iata ?? airports[0]?.iata ?? '',
+    destinationIata: '',
+    departureDate: '',
+    departureTime: '',
+    arrivalDate: '',
+    arrivalTime: '',
+    priceAmount: '',
+    currency: 'EUR',
+    priceBasis: 'person',
+    note: '',
+    archived: false,
+  };
+}
+
+export function segmentValuesFromSegment(segment: FlightSegment): SegmentFormValues {
+  return {
+    airline: segment.airline,
+    flightNumber: segment.flightNumber,
+    originIata: segment.origin.iata,
+    destinationIata: segment.destination.iata,
+    departureDate: segment.departureDate,
+    departureTime: segment.departureTime,
+    arrivalDate: segment.arrivalDate,
+    arrivalTime: segment.arrivalTime,
+    priceAmount: String(segment.priceAmount),
+    currency: segment.currency,
+    priceBasis: segment.priceBasis,
+    note: segment.note,
+    archived: segment.archived,
+  };
+}
+
+function segmentForm(values: SegmentFormValues, airports: Airport[], action: string, mode: 'create' | 'edit', error?: string): string {
+  const errorNotice = error
+    ? html`<div class="notice error" role="alert"><strong>Fehler:</strong> ${error}</div>`
+    : '';
+  return html`${raw(errorNotice)}
+  <form method="post" action="${action}">
+    <fieldset>
+      <legend>Flug</legend>
+      <div class="row">
+        <div class="field"><label for="airline">Airline</label>
+          <input id="airline" name="airline" value="${values.airline}" required></div>
+        <div class="field"><label for="flightNumber">Flugnummer</label>
+          <input id="flightNumber" name="flightNumber" value="${values.flightNumber}"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="origin">Startort</label>
+          <select id="origin" name="origin">${raw(airportOptions(airports, [values.originIata]))}</select></div>
+        <div class="field"><label for="destination">Zielflughafen</label>
+          <select id="destination" name="destination">${raw(airportOptions(airports, [values.destinationIata]))}</select></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="departureDate">Abflugdatum</label>
+          <input id="departureDate" name="departureDate" type="date" value="${values.departureDate}" required></div>
+        <div class="field"><label for="departureTime">Abflugzeit</label>
+          <input id="departureTime" name="departureTime" type="time" value="${values.departureTime}" required></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="arrivalDate">Ankunftsdatum</label>
+          <input id="arrivalDate" name="arrivalDate" type="date" value="${values.arrivalDate}" required></div>
+        <div class="field"><label for="arrivalTime">Ankunftszeit</label>
+          <input id="arrivalTime" name="arrivalTime" type="time" value="${values.arrivalTime}" required></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Preis-Snapshot</legend>
+      <div class="row">
+        <div class="field"><label for="priceAmount">Preis</label>
+          <input id="priceAmount" name="priceAmount" type="number" min="0" step="0.01" value="${values.priceAmount}" required></div>
+        <div class="field"><label for="currency">Waehrung</label>
+          <input id="currency" name="currency" value="${values.currency}" required></div>
+      </div>
+      <div class="field"><label for="priceBasis">Bezugsbasis</label>
+        <select id="priceBasis" name="priceBasis">
+          <option value="person" ${values.priceBasis === 'person' ? raw('selected') : raw('')}>pro Person</option>
+          <option value="family" ${values.priceBasis === 'family' ? raw('selected') : raw('')}>fuer Familie</option>
+        </select></div>
+      <div class="field"><label for="note">Notiz</label>
+        <input id="note" name="note" value="${values.note}"></div>
+      ${mode === 'edit' ? html`<div class="field"><span class="check"><input id="archived" name="archived" type="checkbox" ${values.archived ? raw('checked') : raw('')}> <label for="archived">Archiviert</label></span></div>` : raw('')}
+    </fieldset>
+    <div class="actions">
+      <button class="primary" type="submit">Flugsegment speichern</button>
+      <a href="/segments">Abbrechen</a>
+    </div>
+  </form>`;
+}
+
+export function segmentsPage(params: {
+  segments: FlightSegment[];
+  airports: Airport[];
+  values: SegmentFormValues;
+  error?: string;
+}): string {
+  const rows = params.segments
+    .map(
+      (segment) => html`<tr>
+      <td data-label="Airline">${segment.airline} ${segment.flightNumber}</td>
+      <td data-label="Strecke">${segment.origin.city} (${segment.origin.iata}) nach ${segment.destination.city} (${segment.destination.iata})</td>
+      <td data-label="Abflug">${formatDate(segment.departureDate)} ${segment.departureTime}</td>
+      <td data-label="Ankunft">${formatDate(segment.arrivalDate)} ${segment.arrivalTime}</td>
+      <td data-label="Preis">${segment.priceAmount} ${segment.currency} ${segment.priceBasis === 'person' ? 'pro Person' : 'fuer Familie'}</td>
+      <td data-label="Snapshot">${segment.priceCapturedAt.slice(0, 10)}</td>
+      <td data-label="Nachtflug">${segment.nightFlight ? 'ja' : 'nein'}</td>
+      <td data-label="Bearbeiten"><a href="/segments/${segment.id}/edit">Bearbeiten</a></td>
+    </tr>`,
+    )
+    .join('');
+  const list =
+    params.segments.length === 0
+      ? html`<p class="muted">Noch kein aktives Flugsegment.</p>`
+      : html`<table>
+    <caption>Aktive Flugsegmente</caption>
+    <thead><tr><th scope="col">Airline</th><th scope="col">Strecke</th><th scope="col">Abflug</th><th scope="col">Ankunft</th><th scope="col">Preis</th><th scope="col">Snapshot</th><th scope="col">Nachtflug</th><th scope="col"></th></tr></thead>
+    <tbody>${raw(rows)}</tbody>
+  </table>`;
+  return layout(
+    'Flugsegmente',
+    html`<h1>Flugsegmente</h1>
+  <p class="lead">Datierte Direktfluege mit Preis-Snapshot.</p>
+  ${raw(list)}
+  <h2>Flugsegment anlegen</h2>
+  ${raw(segmentForm(params.values, params.airports, '/segments', 'create', params.error))}`,
+  );
+}
+
+export function segmentEditPage(params: {
+  segment: FlightSegment;
+  airports: Airport[];
+  values: SegmentFormValues;
+  error?: string;
+}): string {
+  return layout(
+    'Flugsegment bearbeiten',
+    html`<h1>Flugsegment bearbeiten</h1>
+  ${raw(segmentForm(params.values, params.airports, `/segments/${params.segment.id}`, 'edit', params.error))}`,
+  );
+}
+
+export function comparePage(
+  plan: TravelPlan,
+  result: { routes: import('../domain/route-comparison.js').RouteCombination[]; message?: string },
+  sort: 'price' | 'score',
+): string {
+  const message = result.message
+    ? html`<div class="notice" role="status"><strong>Hinweis:</strong> ${result.message}</div>`
+    : '';
+  const rows = result.routes
+    .map((route) => {
+      const oldest = [...route.outboundSegments, ...route.returnSegments]
+        .map((segment) => segment.priceCapturedAt)
+        .sort()[0];
+      return html`<tr>
+        <td data-label="Ziel">${route.candidateCity} (${route.candidateIata})</td>
+        <td data-label="Hin-Stopover">${route.outboundStopover ?? 'direkt'}</td>
+        <td data-label="Rueck-Stopover">${route.returnStopover ?? 'direkt'}</td>
+        <td data-label="Abreise">${formatDate(route.departureDate)}</td>
+        <td data-label="Rueckkehr">${formatDate(route.returnDate)}</td>
+        <td data-label="Tage">${route.tripDays}</td>
+        <td data-label="Familienpreis">${route.totalPrice} ${route.currency}</td>
+        <td data-label="Nachtflug-Anteil">${route.nightSharePercent} Prozent</td>
+        <td data-label="Korridor-Abweichungen">${route.outsideCorridorCount}</td>
+        <td data-label="Aeltester Preis-Snapshot">${oldest ? oldest.slice(0, 10) : 'unbekannt'}</td>
+      </tr>`;
+    })
+    .join('');
+  const table =
+    result.routes.length === 0
+      ? html`<p class="muted">Keine Route fuer diesen Reiseplan.</p>`
+      : html`<table>
+    <caption>Gueltige Routen</caption>
+    <thead><tr><th scope="col">Ziel</th><th scope="col">Hin-Stopover</th><th scope="col">Rueck-Stopover</th><th scope="col">Abreise</th><th scope="col">Rueckkehr</th><th scope="col">Tage</th><th scope="col">Familienpreis</th><th scope="col">Nachtflug-Anteil</th><th scope="col">Korridor-Abweichungen</th><th scope="col">Aeltester Preis-Snapshot</th></tr></thead>
+    <tbody>${raw(rows)}</tbody>
+  </table>`;
+  return layout(
+    `Routenvergleich ${plan.name}`,
+    html`<h1>Routenvergleich: ${plan.name}</h1>
+  <p class="lead">Startort ${plan.origin.city}, ${plan.travelers} Personen. ${sort === 'price' ? 'Sortierung nach Familienpreis.' : 'Sortierung nach Gesamtbewertung.'}</p>
+  <p><a href="/plans/${plan.id}/compare?sort=price">Nach Familienpreis sortieren</a> | <a href="/plans/${plan.id}/compare?sort=score">Nach Gesamtbewertung sortieren</a></p>
+  ${raw(message)}
+  ${raw(table)}`,
   );
 }

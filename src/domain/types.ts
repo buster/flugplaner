@@ -81,3 +81,80 @@ export interface HubDirectory {
   hubs(): Airport[];
   find(iata: string): Airport | undefined;
 }
+
+export type Weekday = 'MO' | 'DI' | 'MI' | 'DO' | 'FR' | 'SA' | 'SO';
+
+export interface WeeklySchedule {
+  id: string;
+  airline: string;
+  origin: PlanPoint;
+  destination: PlanPoint;
+  weekdays: Weekday[];
+  departureTime: string;
+  arrivalTime: string;
+  arrivalDayOffset: number;
+  durationMinutes: number;
+  nightFlight: boolean;
+  note: string;
+  archived: boolean;
+}
+
+export interface WeeklyScheduleDraft {
+  airline: string;
+  originIata: string;
+  destinationIata: string;
+  weekdays: string[];
+  departureTime: string;
+  arrivalTime: string;
+  arrivalDayOffset: number;
+  durationMinutes: number;
+  nightFlight: boolean;
+  note: string;
+}
+
+export type PriceBasis = 'person' | 'family';
+
+export interface FlightSegment {
+  id: string;
+  airline: string;
+  flightNumber: string;
+  origin: PlanPoint;
+  destination: PlanPoint;
+  departureDate: string;
+  departureTime: string;
+  arrivalDate: string;
+  arrivalTime: string;
+  durationMinutes: number;
+  nightFlight: boolean;
+  priceAmount: number;
+  currency: string;
+  priceBasis: PriceBasis;
+  priceCapturedAt: string;
+  source: 'manual' | 'external';
+  note: string;
+  archived: boolean;
+}
+
+export interface FlightSegmentDraft {
+  airline: string;
+  flightNumber: string;
+  originIata: string;
+  destinationIata: string;
+  departureDate: string;
+  departureTime: string;
+  arrivalDate: string;
+  arrivalTime: string;
+  priceAmount: number;
+  currency: string;
+  priceBasis: PriceBasis;
+  note: string;
+}
+
+export interface FlightInventoryStore {
+  listWeeklySchedules(): Promise<WeeklySchedule[]>;
+  findWeeklySchedule(id: string): Promise<WeeklySchedule | undefined>;
+  saveWeeklySchedule(schedule: WeeklySchedule): Promise<void>;
+  listSegments(): Promise<FlightSegment[]>;
+  findSegment(id: string): Promise<FlightSegment | undefined>;
+  saveSegment(segment: FlightSegment): Promise<void>;
+}

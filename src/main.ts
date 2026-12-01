@@ -1,6 +1,9 @@
+import { FileFlightInventoryStore } from './adapters/file-flight-inventory-store.js';
 import { FileTravelPlanStore } from './adapters/file-travel-plan-store.js';
 import { StaticHubDirectory } from './adapters/static-hub-directory.js';
+import { FlightSegmentRecorder, WeeklySchedulePlanner } from './app/flight-inventory-services.js';
 import { StopoverSelector } from './app/stopover-selector.js';
+import { RouteComparer } from './domain/route-comparison.js';
 import { TravelPlanner } from './app/travel-planner.js';
 import { createApp } from './web/app.js';
 
@@ -12,10 +15,15 @@ async function main(): Promise<void> {
   const directory = await StaticHubDirectory.load(airportsFile);
   const store = new FileTravelPlanStore(dataDir);
   await store.init();
+  const inventory = new FileFlightInventoryStore(dataDir);
+  await inventory.init();
 
   const editing = new TravelPlanner(store, directory);
   const selection = new StopoverSelector(store, directory);
-  const app = createApp({ editing, selection, directory });
+  const weekly = new WeeklySchedulePlanner(inventory, directory);
+  const segments = new FlightSegmentRecorder(inventory, directory);
+  const comparer = new RouteComparer(store, inventory);
+  const app = createApp({ editing, selection, weekly, segments, comparer, directory });
 
   const server = app.listen(port, () => {
     console.log(`flugplaner listening on http://127.0.0.1:${port}`);

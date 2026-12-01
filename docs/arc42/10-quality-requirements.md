@@ -20,3 +20,9 @@
 3. **Neustart:** Ein Plan wird angelegt, der Server beendet und neu gestartet; der Plan ist weiterhin sichtbar.
 4. **Barrierefreiheit:** Ein E2E-Szenario prueft Titel, eine `h1`, sichtbare Labels, deutsche Sprache und reduzierte Bewegung bei beiden Viewports.
 5. **Leerer Testlauf:** Ein Aufruf ohne Szenarien liefert einen Exitcode ungleich 0 und eine Ergebnisdatei mit `total: 0`.
+
+## Zusaetzliche Szenarien (Flugbestand und Vergleich)
+
+6. **Vergleichsfilter:** Eine Route mit Stopover-Dauer ausserhalb des Fensters erscheint nicht; der Vergleich meldet `Keine gueltige Route gefunden: Stopover-Aufenthalt ausserhalb des Fensters`.
+7. **Sortierwechsel:** Bei acht Segmenten fuehrt die Preissortierung die guenstigere Route (6000 EUR), die Bewertungssortierung die Route mit 100 Prozent Nachtflug-Anteil.
+8. **Preisaktualisierung:** Ein Preisupdate aendert Betrag und Snapshot-Zeitpunkt, nicht die Notiz.

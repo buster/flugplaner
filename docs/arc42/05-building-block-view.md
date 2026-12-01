@@ -32,15 +32,19 @@ flowchart TB
 | `FileTravelPlanStore` | Plaene laden und atomar speichern | `TravelPlanStore` |
 | `StaticHubDirectory` | Flughaefen und Hubs aus validierter JSON-Datei liefern | `HubDirectory` |
 | `WebApp` | Routen, Formulare, HTML, Fehlerseiten, Healthcheck | Produktoberflaeche (HTTP) |
+| `WeeklySchedulePlanner` | Wochenflugplaene anlegen und archivieren | `WeeklyScheduleEditing` |
+| `FlightSegmentRecorder` | Datierte Segmente und Preis-Snapshots pflegen | `FlightSegmentEditing` |
+| `RouteComparer` | Hin- und Rueckketten filtern, bewerten und sortieren | `RouteComparison` |
+| `FileFlightInventoryStore` | Flugbestand atomar laden und speichern | `FlightInventoryStore` |
 | `main.ts` | Konfiguration lesen, Implementierungen verdrahten, Server starten | Prozesseinstieg |
 
 ## Source layout
 
 ```
 src/
-  domain/       travel-plan.ts, stopover.ts, errors.ts
-  app/          travel-planner.ts, stopover-selector.ts
-  adapters/     file-travel-plan-store.ts, static-hub-directory.ts
+  domain/       travel-plan.ts, stopover.ts, flight-inventory.ts, route-comparison.ts, errors.ts
+  app/          travel-planner.ts, stopover-selector.ts, flight-inventory-services.ts
+  adapters/     file-travel-plan-store.ts, file-flight-inventory-store.ts, static-hub-directory.ts
   web/          app.ts, pages.ts, html.ts
   main.ts
 features/steps/ configure-travel-plan.steps.js, select-halfway-stopovers.steps.js

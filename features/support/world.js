@@ -2,9 +2,12 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { FileFlightInventoryStore } from '../../dist/adapters/file-flight-inventory-store.js';
 import { FileTravelPlanStore } from '../../dist/adapters/file-travel-plan-store.js';
 import { StaticHubDirectory } from '../../dist/adapters/static-hub-directory.js';
+import { FlightSegmentRecorder, WeeklySchedulePlanner } from '../../dist/app/flight-inventory-services.js';
 import { StopoverSelector } from '../../dist/app/stopover-selector.js';
+import { RouteComparer } from '../../dist/domain/route-comparison.js';
 import { TravelPlanner } from '../../dist/app/travel-planner.js';
 
 export const DEFAULT_AIRPORTS_FILE = fileURLToPath(new URL('../../data/airports.json', import.meta.url));
@@ -64,6 +67,97 @@ export class FlugplanerWorld {
     this.store = store;
     this.editing = new TravelPlanner(store, this.directory);
     this.selection = new StopoverSelector(store, this.directory);
+    const inventory = new FileFlightInventoryStore(this.dataDir);
+    await inventory.init();
+    this.inventory = inventory;
+    this.weekly = new WeeklySchedulePlanner(inventory, this.directory);
+    this.segments = new FlightSegmentRecorder(inventory, this.directory);
+    this.comparer = new RouteComparer(store, inventory);
+  }
+
+  weeklyDraft(overrides = {}) {
+    return {
+      airline: 'Qatar Airways',
+      originIata: 'BER',
+      destinationIata: 'DOH',
+      weekdays: ['DI', 'DO', 'SA'],
+      departureTime: '21:40',
+      arrivalTime: '04:55',
+      arrivalDayOffset: 1,
+      durationMinutes: 375,
+      nightFlight: true,
+      note: '',
+      ...overrides,
+    };
+  }
+
+  segmentDraft(overrides = {}) {
+    return {
+      airline: 'Qatar Airways',
+      flightNumber: 'QR82',
+      originIata: 'BER',
+      destinationIata: 'DOH',
+      departureDate: '2027-04-06',
+      departureTime: '21:40',
+      arrivalDate: '2027-04-07',
+      arrivalTime: '04:55',
+      priceAmount: 430,
+      currency: 'EUR',
+      priceBasis: 'person',
+      note: '',
+      ...overrides,
+    };
+  }
+
+  async attemptCreateWeekly(overrides = {}) {
+    this.lastError = null;
+    try {
+      return await this.weekly.create(this.weeklyDraft(overrides));
+    } catch (error) {
+      this.lastError = error;
+      return null;
+    }
+  }
+
+  async attemptCreateSegment(overrides = {}) {
+    this.lastError = null;
+    try {
+      return await this.segments.create(this.segmentDraft(overrides));
+    } catch (error) {
+      this.lastError = error;
+      return null;
+    }
+  }
+
+  async seedComparison(options = {}) {
+    const plan = await this.createPlan({
+      candidateIatas: ['BKK'],
+      latestReturn: '2027-04-28',
+      stopoverMaxHours: options.maxStopoverHours ?? 72,
+    });
+    await this.selection.save(plan.id, 'BKK', ['DOH', 'DXB']);
+    const definitions = {
+      s1: { flightNumber: 'QR82', originIata: 'BER', destinationIata: 'DOH', departureDate: '2027-04-06', departureTime: '21:40', arrivalDate: '2027-04-07', arrivalTime: '04:55', priceAmount: 430 },
+      s2: { flightNumber: 'QR84', originIata: 'DOH', destinationIata: 'BKK', departureDate: options.breakDohaConnection ? '2027-04-07' : '2027-04-09', departureTime: options.breakDohaConnection ? '04:00' : '10:00', arrivalDate: '2027-04-09', arrivalTime: '20:40', priceAmount: 390 },
+      s3: { flightNumber: 'EK48', originIata: 'BER', destinationIata: 'DXB', departureDate: '2027-04-06', departureTime: '22:00', arrivalDate: '2027-04-07', arrivalTime: '06:00', priceAmount: 520 },
+      s4: { flightNumber: 'EK372', originIata: 'DXB', destinationIata: 'BKK', departureDate: '2027-04-08', departureTime: '22:00', arrivalDate: '2027-04-09', arrivalTime: '07:00', priceAmount: 470 },
+      s5: { flightNumber: 'QR831', originIata: 'BKK', destinationIata: 'DOH', departureDate: '2027-04-23', departureTime: '19:00', arrivalDate: '2027-04-23', arrivalTime: '22:00', priceAmount: 300 },
+      s6: { flightNumber: 'QR80', originIata: 'DOH', destinationIata: 'BER', departureDate: '2027-04-26', departureTime: '02:00', arrivalDate: '2027-04-26', arrivalTime: '07:30', priceAmount: 350 },
+      s7: { flightNumber: 'EK375', originIata: 'BKK', destinationIata: 'DXB', departureDate: '2027-04-23', departureTime: '18:00', arrivalDate: '2027-04-23', arrivalTime: '23:30', priceAmount: 320 },
+      s8: { flightNumber: 'EK47', originIata: 'DXB', destinationIata: 'BER', departureDate: '2027-04-26', departureTime: '02:00', arrivalDate: '2027-04-26', arrivalTime: '07:00', priceAmount: 360 },
+    };
+    const keys = options.onlyOutbound
+      ? ['s1', 's2', 's3', 's4']
+      : options.returnOnlyDoha
+        ? ['s1', 's2', 's3', 's4', 's5', 's6']
+        : ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'];
+    this.segmentsByKey = {};
+    for (const key of keys) {
+      const segment = await this.segments.create(this.segmentDraft(definitions[key]));
+      this.segmentsByKey[key] = segment;
+    }
+    this.comparisonPlan = plan;
+    return plan;
   }
 
   draft(overrides = {}) {

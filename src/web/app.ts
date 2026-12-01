@@ -1,7 +1,9 @@
 import express, { type Express, type NextFunction, type Request, type Response } from 'express';
 import { NotFoundError, ValidationError } from '../domain/errors.js';
-import type { Airport, HubDirectory, TravelPlanDraft } from '../domain/types.js';
+import type { Airport, HubDirectory, PriceBasis, TravelPlanDraft } from '../domain/types.js';
 import type { TravelPlanEditing } from '../app/travel-planner.js';
+import type { FlightSegmentEditing, WeeklyScheduleEditing } from '../app/flight-inventory-services.js';
+import type { RouteComparison, RouteSort } from '../domain/route-comparison.js';
 import { ONE_CITY_WARNING, type StopoverSelection } from '../app/stopover-selector.js';
 import {
   defaultFormValues,
@@ -11,12 +13,24 @@ import {
   planFormPage,
   planListPage,
   stopoverPage,
+  weeklySchedulesPage,
+  weeklyScheduleEditPage,
+  defaultWeeklyValues,
+  weeklyValuesFromSchedule,
+  segmentsPage,
+  segmentEditPage,
+  defaultSegmentValues,
+  segmentValuesFromSegment,
+  comparePage,
   type PlanFormValues,
 } from './pages.js';
 
 export interface AppDependencies {
   editing: TravelPlanEditing;
   selection: StopoverSelection;
+  weekly: WeeklyScheduleEditing;
+  segments: FlightSegmentEditing;
+  comparer: RouteComparison;
   directory: HubDirectory;
 }
 
@@ -112,8 +126,77 @@ function handle(handler: AsyncHandler) {
   };
 }
 
+
+function parseWeeklyDraft(body: FormBody): import('../domain/types.js').WeeklyScheduleDraft {
+  return {
+    airline: single(body.airline),
+    originIata: single(body.origin),
+    destinationIata: single(body.destination),
+    weekdays: many(body.weekdays),
+    departureTime: single(body.departureTime),
+    arrivalTime: single(body.arrivalTime),
+    arrivalDayOffset: numberOrNaN(body.arrivalDayOffset),
+    durationMinutes: numberOrNaN(body.durationMinutes),
+    nightFlight: body.nightFlight === 'on',
+    note: single(body.note),
+  };
+}
+
+function weeklyValuesFromBody(body: FormBody, airports: Airport[]) {
+  const defaults = defaultWeeklyValues(airports);
+  return {
+    airline: single(body.airline),
+    originIata: single(body.origin) || defaults.originIata,
+    destinationIata: single(body.destination),
+    weekdays: many(body.weekdays),
+    departureTime: single(body.departureTime),
+    arrivalTime: single(body.arrivalTime),
+    arrivalDayOffset: single(body.arrivalDayOffset) || '0',
+    durationMinutes: single(body.durationMinutes),
+    nightFlight: body.nightFlight === 'on',
+    note: single(body.note),
+    archived: body.archived === 'on',
+  };
+}
+
+function parseSegmentDraft(body: FormBody): import('../domain/types.js').FlightSegmentDraft {
+  return {
+    airline: single(body.airline),
+    flightNumber: single(body.flightNumber),
+    originIata: single(body.origin),
+    destinationIata: single(body.destination),
+    departureDate: single(body.departureDate),
+    departureTime: single(body.departureTime),
+    arrivalDate: single(body.arrivalDate),
+    arrivalTime: single(body.arrivalTime),
+    priceAmount: numberOrNaN(body.priceAmount),
+    currency: single(body.currency),
+    priceBasis: (single(body.priceBasis) === 'family' ? 'family' : 'person') as PriceBasis,
+    note: single(body.note),
+  };
+}
+
+function segmentValuesFromBody(body: FormBody, airports: Airport[]) {
+  const defaults = defaultSegmentValues(airports);
+  return {
+    airline: single(body.airline),
+    flightNumber: single(body.flightNumber),
+    originIata: single(body.origin) || defaults.originIata,
+    destinationIata: single(body.destination),
+    departureDate: single(body.departureDate),
+    departureTime: single(body.departureTime),
+    arrivalDate: single(body.arrivalDate),
+    arrivalTime: single(body.arrivalTime),
+    priceAmount: single(body.priceAmount),
+    currency: single(body.currency) || defaults.currency,
+    priceBasis: single(body.priceBasis) === 'family' ? 'family' : 'person',
+    note: single(body.note),
+    archived: body.archived === 'on',
+  };
+}
+
 export function createApp(dependencies: AppDependencies): Express {
-  const { editing, selection, directory } = dependencies;
+  const { editing, selection, weekly, segments, comparer, directory } = dependencies;
   const airports = directory.all();
   const app = express();
   app.use(express.urlencoded({ extended: true }));
@@ -300,6 +383,195 @@ export function createApp(dependencies: AppDependencies): Express {
             .status(404)
             .type('html')
             .send(errorPage('Reiseplan nicht gefunden', error.message, '/', 'Zur Startseite'));
+          return;
+        }
+        throw error;
+      }
+    }),
+  );
+
+
+  app.get(
+    '/weekly-schedules',
+    handle(async (_request, response) => {
+      const schedules = await weekly.list();
+      response.type('html').send(
+        weeklySchedulesPage({ schedules, airports, values: defaultWeeklyValues(airports) }),
+      );
+    }),
+  );
+
+  app.post(
+    '/weekly-schedules',
+    handle(async (request, response) => {
+      const draft = parseWeeklyDraft(request.body as FormBody);
+      try {
+        await weekly.create(draft);
+        response.redirect(303, '/weekly-schedules');
+      } catch (error) {
+        if (error instanceof ValidationError) {
+          const schedules = await weekly.list();
+          response.status(422).type('html').send(
+            weeklySchedulesPage({
+              schedules,
+              airports,
+              values: weeklyValuesFromBody(request.body as FormBody, airports),
+              error: error.message,
+            }),
+          );
+          return;
+        }
+        throw error;
+      }
+    }),
+  );
+
+  app.get(
+    '/weekly-schedules/:id/edit',
+    handle(async (request, response) => {
+      try {
+        const schedule = await weekly.find(pathParam(request, 'id'));
+        response.type('html').send(
+          weeklyScheduleEditPage({
+            schedule,
+            airports,
+            values: weeklyValuesFromSchedule(schedule),
+          }),
+        );
+      } catch (error) {
+        if (error instanceof NotFoundError) {
+          response.status(404).type('html').send(errorPage('Wochenflugplan nicht gefunden', error.message, '/weekly-schedules', 'Zur Liste'));
+          return;
+        }
+        throw error;
+      }
+    }),
+  );
+
+  app.post(
+    '/weekly-schedules/:id',
+    handle(async (request, response) => {
+      const id = pathParam(request, 'id');
+      const draft = parseWeeklyDraft(request.body as FormBody);
+      try {
+        await weekly.update(id, draft, (request.body as FormBody).archived === 'on');
+        response.redirect(303, '/weekly-schedules');
+      } catch (error) {
+        if (error instanceof ValidationError) {
+          const schedule = await weekly.find(id);
+          response.status(422).type('html').send(
+            weeklyScheduleEditPage({
+              schedule,
+              airports,
+              values: weeklyValuesFromBody(request.body as FormBody, airports),
+              error: error.message,
+            }),
+          );
+          return;
+        }
+        if (error instanceof NotFoundError) {
+          response.status(404).type('html').send(errorPage('Wochenflugplan nicht gefunden', error.message, '/weekly-schedules', 'Zur Liste'));
+          return;
+        }
+        throw error;
+      }
+    }),
+  );
+
+  app.get(
+    '/segments',
+    handle(async (_request, response) => {
+      const list = await segments.list();
+      response.type('html').send(
+        segmentsPage({ segments: list, airports, values: defaultSegmentValues(airports) }),
+      );
+    }),
+  );
+
+  app.post(
+    '/segments',
+    handle(async (request, response) => {
+      const draft = parseSegmentDraft(request.body as FormBody);
+      try {
+        await segments.create(draft);
+        response.redirect(303, '/segments');
+      } catch (error) {
+        if (error instanceof ValidationError) {
+          const list = await segments.list();
+          response.status(422).type('html').send(
+            segmentsPage({
+              segments: list,
+              airports,
+              values: segmentValuesFromBody(request.body as FormBody, airports),
+              error: error.message,
+            }),
+          );
+          return;
+        }
+        throw error;
+      }
+    }),
+  );
+
+  app.get(
+    '/segments/:id/edit',
+    handle(async (request, response) => {
+      try {
+        const segment = await segments.find(pathParam(request, 'id'));
+        response.type('html').send(
+          segmentEditPage({ segment, airports, values: segmentValuesFromSegment(segment) }),
+        );
+      } catch (error) {
+        if (error instanceof NotFoundError) {
+          response.status(404).type('html').send(errorPage('Flugsegment nicht gefunden', error.message, '/segments', 'Zur Liste'));
+          return;
+        }
+        throw error;
+      }
+    }),
+  );
+
+  app.post(
+    '/segments/:id',
+    handle(async (request, response) => {
+      const id = pathParam(request, 'id');
+      const draft = parseSegmentDraft(request.body as FormBody);
+      try {
+        await segments.update(id, draft, (request.body as FormBody).archived === 'on');
+        response.redirect(303, '/segments');
+      } catch (error) {
+        if (error instanceof ValidationError) {
+          const segment = await segments.find(id);
+          response.status(422).type('html').send(
+            segmentEditPage({
+              segment,
+              airports,
+              values: segmentValuesFromBody(request.body as FormBody, airports),
+              error: error.message,
+            }),
+          );
+          return;
+        }
+        if (error instanceof NotFoundError) {
+          response.status(404).type('html').send(errorPage('Flugsegment nicht gefunden', error.message, '/segments', 'Zur Liste'));
+          return;
+        }
+        throw error;
+      }
+    }),
+  );
+
+  app.get(
+    '/plans/:id/compare',
+    handle(async (request, response) => {
+      try {
+        const plan = await editing.get(pathParam(request, 'id'));
+        const sort: RouteSort = queryText(request, 'sort') === 'score' ? 'score' : 'price';
+        const result = await comparer.compare(plan.id, sort);
+        response.type('html').send(comparePage(plan, result, sort));
+      } catch (error) {
+        if (error instanceof NotFoundError) {
+          response.status(404).type('html').send(errorPage('Reiseplan nicht gefunden', error.message, '/', 'Zur Startseite'));
           return;
         }
         throw error;

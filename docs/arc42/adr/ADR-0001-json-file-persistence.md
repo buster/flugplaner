@@ -60,6 +60,10 @@ Der Persistenztest im nicht-E2E-Katalog schreibt einen Plan, bricht den Schreibv
 - Good, because Nebenlaeufigkeit und Betriebswerkzeuge ausgereift waeren.
 - Bad, because ein Dienst, Zugangsdaten und Backup-Betrieb fuer ein Einzelplatzwerkzeug hinzukommen.
 
+## Amendment 2026-12-01
+
+Der Change `manual-flight-inventory-and-route-comparison` erweitert dieselbe Entscheidung auf `flight-inventory.json` (Wochenflugplaene und Flugsegmente). Beide Dokumente folgen demselben atomaren Schreibmuster und derselben Ein-Schreiber-Annahme; die Migration zu einer Datenbank erfasst beide Dateien gemeinsam.
+
 ## More Information
 
 Der Datenbestand traegt `version: 1`; eine spaetere Migration kann daran ansetzen. Verwandt: `docs/arc42/08-crosscutting-concepts.md` (Persistenz) und `givn/changes/travel-plan-and-halfway-stopovers/design.md` (Entscheidungen).

@@ -8,3 +8,7 @@
 - **Ausfuehrbare Spezifikation:** Gherkin-Szenarien sind die Tests. Komponentenszenarien pruefen Regeln und Grenzfaelle; vier Browser-E2E-Szenarien pruefen die echten Nutzeraktionen.
 - **Zwei Testebenen, zwei Runner:** `scripts/run-gherkin.mjs` fuer non-E2E, `e2e/run-e2e.mjs` fuer `@e2e` mit Playwright. Beide schreiben Givns Ergebnisdatei und lehnen leere oder uebersprungene Laeufe ab.
 - **Coverage als getrennte Messung:** c8 ueber `NODE_V8_COVERAGE` erzeugt getrennte non-E2E- und E2E-Cobertura-Berichte; ein Merge-Schritt kombiniert beide.
+
+- **Manueller Flugbestand:** `Wochenflugplan` und `Flugsegment` werden in einem zweiten JSON-Dokument gespeichert; dieselbe atomare Schreibstrategie wie der Planbestand.
+- **Filter vor Bewertung:** Der `Routenvergleich` schliesst zeitlich oder strukturell unmoegliche Ketten hart aus und bewertet erst danach Nachtflug-Anteil und Korridor-Abweichungen. Damit sind gueltige und guenstige Routen nicht durch Komfortkriterien verdeckt.
+- **Nachvollziehbare Preise:** Jedes Segment traegt Waehrung, Bezugsbasis und Snapshot-Zeitpunkt; gemischte Waehrungen werden nicht stillschweigend addiert.

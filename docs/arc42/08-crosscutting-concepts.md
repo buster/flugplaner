@@ -35,3 +35,14 @@ Die Domaene wird ueber Component interfaces getestet; die Oberflaeche ueber Play
 ## Logging
 
 Ein Zeilen-Log auf stdout fuer Start, Referenzdatenfehler und Schreibfehler. Keine personenbezogenen Reisedaten im Log.
+
+## Datums-, Zeit- und Waehrungsregeln
+
+- Datumsangaben werden per Round-Trip gegen `Date` geprueft; unmoegliche Kalenderdaten wie `31.02.2027` werden abgelehnt.
+- Flugdauern entstehen aus Abflug- und Ankunftsdatum plus Uhrzeit; Ankunft gleich Abflug ist ungueltig.
+- Nachtflug-Kennzeichen: Dauer mindestens 360 Minuten und Abflug ab 19:00 oder vor 06:00.
+- Preise tragen einen dreibuchstabigen Waehrungscode, eine Bezugsbasis und einen Snapshot-Zeitpunkt. Der Routenvergleich addiert nur gleiche Waehrungen.
+
+## Flugbestand
+
+`flight-inventory.json` folgt demselben atomaren Schreibmuster wie `travel-plans.json`: Temp-Datei, `fsync`, Rename, serialisierte Schreibvorgaenge. Ein fehlendes Dokument startet leer; ein korruptes oder unbekannt versioniertes Dokument verhindert den Start.

@@ -8,7 +8,11 @@
 4. **Planbarkeit sichern:** Ungueltige Eingaben werden mit konkretem Hinweis abgelehnt; gueltige Plaene bleiben ueber Neustarts erhalten.
 5. **Spaetere Flugrecherche vorbereiten:** Der `Reiseplan` und seine freigegebenen `Stopover`-Staedte sind der Bezugspunkt fuer Flugsegmente, Routenvergleich und Buchungsuebersicht.
 
-Die ausfuehrbare Spezifikation ist `givn/specs/`; fuehrend sind `givn/specs/configure-travel-plan/usecase.md` und `givn/specs/select-halfway-stopovers/usecase.md`.
+6. **Wochenflugplaene pflegen:** Wiederkehrende Airline-Flugtage als Merk- und Suchhilfe erfassen und archivieren.
+7. **Flugsegmente pflegen:** Datierte Direktfluege mit Preis-Snapshot, Waehrung und Notiz erfassen; Preisaenderungen erhalten die Notiz.
+8. **Routen vergleichen:** Gueltige Hin- und Rueckrouten aus aktiven Segmenten bilden und nach Familienpreis oder Gesamtbewertung sortieren.
+
+Die ausfuehrbare Spezifikation ist `givn/specs/`; fuehrend sind `configure-travel-plan`, `select-halfway-stopovers`, `maintain-weekly-flight-schedule`, `record-flight-segment` und `compare-stopover-routes`.
 
 ## Quality goals
 

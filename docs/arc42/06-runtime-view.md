@@ -65,3 +65,43 @@ sequenceDiagram
         M->>M: Express-Server auf PORT starten
     end
 ```
+
+## Flugsegment anlegen und Preis aktualisieren
+
+```mermaid
+sequenceDiagram
+    actor U as Urlaubsplaner
+    participant W as WebApp
+    participant R as FlightSegmentRecorder
+    participant S as FileFlightInventoryStore
+
+    U->>W: POST /segments
+    W->>R: create(draft)
+    R->>R: Regeln R1-R4, Preis und Zeiten pruefen
+    alt gueltig
+        R->>S: save(segment mit Preis-Snapshot)
+        W-->>U: 303 auf /segments
+    else Regelverstoss
+        R-->>W: ValidationError
+        W-->>U: 422 mit exaktem Hinweis
+    end
+```
+
+## Routenvergleich
+
+```mermaid
+sequenceDiagram
+    actor U as Urlaubsplaner
+    participant W as WebApp
+    participant C as RouteComparer
+    participant P as TravelPlanStore
+    participant I as FlightInventoryStore
+
+    U->>W: GET /plans/:id/compare?sort=price
+    W->>C: compare(planId, sort)
+    C->>P: find(planId)
+    C->>I: listSegments()
+    C->>C: Ketten bilden, harte Filter, Bewertung
+    C-->>W: Routen oder Grund
+    W-->>U: HTML-Tabelle mit Preisen und Nachtflug-Anteil
+```
