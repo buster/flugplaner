@@ -32,10 +32,10 @@ Manuell gepflegte Segmente reichen fuer die Breite des Fruehjahrs nicht. Automat
 
 `givn spec route` reports no signal.
 
-| Proposed capability | Decision | Rationale |
-|---|---|---|
-| configure-query-quota | NEW in configure-query-quota | new operator goal |
-| search-flight-segments | NEW in search-flight-segments | new planner goal |
+| Proposed capability | Route's recommendation | Decision | Rationale (if you deviated from route) |
+|---|---|---|---|
+| configure-query-quota | no signal | NEW in configure-query-quota | new operator goal; no permanent capability existed |
+| search-flight-segments | no signal | NEW in search-flight-segments | new planner goal; no permanent capability existed |
 
 ## Out of Scope
 
