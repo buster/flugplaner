@@ -30,6 +30,20 @@ Given(
 );
 
 Given(
+  'ein Reiseplan mit freigegebenen Stopovers und gemischten Waehrungen existiert',
+  async function () {
+    await this.seedComparison({ mixedCurrency: true });
+  },
+);
+
+Given(
+  'ein Reiseplan mit freigegebenen Stopovers und direkten Fluegen existiert',
+  async function () {
+    await this.seedDirectFlights();
+  },
+);
+
+Given(
   'das Anschlusssegment Doha nach Bangkok startet vor der Ankunft in Doha',
   async function () {
     const segment = this.segmentsByKey.s2;
@@ -88,6 +102,15 @@ Then('zeigt der Routenvergleich keine Route ueber Doha auf dem Hinflug', functio
   assert.equal(
     this.lastComparison?.routes.some((route) => route.outboundStopover === 'DOH'),
     false,
+  );
+});
+
+Then('zeigt die Anwendung eine direkte Route ohne Stopover', function () {
+  assert.equal(
+    this.lastComparison?.routes.some(
+      (route) => route.outboundStopover === null && route.returnStopover === null,
+    ),
+    true,
   );
 });
 

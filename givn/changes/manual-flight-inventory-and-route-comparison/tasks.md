@@ -70,6 +70,14 @@ Owning use case: `givn/specs/compare-stopover-routes/usecase.md`.
   - Design constraints: sort `score` orders by night share desc, outside-corridor count asc, price asc; first route has 100 percent.
   - [x] COMMIT: 86f5406 -- Batch: inventory-and-comparison
 
+- [x] **Gemischte Waehrungen ausschliessen**
+  - Design constraints: return segments use USD while outbound uses EUR; every combination is skipped with `Keine gueltige Route gefunden: Waehrungen gemischt`.
+  - [x] COMMIT: 86f5406 -- Batch: inventory-and-comparison
+
+- [x] **Direkte Hin- und Rueckfluege ohne Stopover anzeigen**
+  - Design constraints: direct BER->BKK and BKK->BER segments; route with both stopover values null; family price 4000 EUR.
+  - [x] COMMIT: 86f5406 -- Batch: inventory-and-comparison
+
 - [x] **Fehlende Rueckflug-Segmente mit Hinweis melden**
   - Design constraints: only outbound segments exist; window check has no pairs; message `Keine gueltige Route gefunden: Rueckflugsegmente fehlen`.
   - [x] COMMIT: 86f5406 -- Batch: inventory-and-comparison
@@ -90,6 +98,6 @@ Owning use case: `givn/specs/compare-stopover-routes/usecase.md`.
 
 ## Result
 
-- `verify.command`: 13 non-E2E scenarios, 13 passed.
-- `verify.e2e_command`: 3 E2E scenarios, 3 passed.
+- `verify.command`: 15 non-E2E scenarios, 15 passed.
+- `verify.e2e_command`: 3 E2E scenarios, 3 passed (18 scenarios total).
 - Coverage: separate non-E2E and E2E Cobertura reports; merged report includes the new domain, app, adapter and page modules.

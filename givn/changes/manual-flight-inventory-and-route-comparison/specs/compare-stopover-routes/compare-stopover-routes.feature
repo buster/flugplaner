@@ -42,6 +42,18 @@ Feature: Stopover-Routen vergleichen
     Then zeigt die erste Route einen Nachtflug-Anteil von 100 Prozent
 
   @givn.added
+  Scenario: Gemischte Waehrungen ausschliessen
+    Given ein Reiseplan mit freigegebenen Stopovers und gemischten Waehrungen existiert
+    When der Urlaubsplaner den Routenvergleich nach Familienpreis sortiert
+    Then meldet der Routenvergleich "Keine gueltige Route gefunden: Waehrungen gemischt"
+
+  @givn.added
+  Scenario: Direkte Hin- und Rueckfluege ohne Stopover anzeigen
+    Given ein Reiseplan mit freigegebenen Stopovers und direkten Fluegen existiert
+    When der Urlaubsplaner den Routenvergleich nach Familienpreis sortiert
+    Then zeigt die Anwendung eine direkte Route ohne Stopover
+
+  @givn.added
   Scenario: Fehlende Rueckflug-Segmente mit Hinweis melden
     Given ein Reiseplan mit freigegebenen Stopovers und nur Hinflugsegmenten existiert
     When der Urlaubsplaner den Routenvergleich nach Familienpreis sortiert

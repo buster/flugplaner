@@ -141,10 +141,10 @@ export class FlugplanerWorld {
       s2: { flightNumber: 'QR84', originIata: 'DOH', destinationIata: 'BKK', departureDate: options.breakDohaConnection ? '2027-04-07' : '2027-04-09', departureTime: options.breakDohaConnection ? '04:00' : '10:00', arrivalDate: '2027-04-09', arrivalTime: '20:40', priceAmount: 390 },
       s3: { flightNumber: 'EK48', originIata: 'BER', destinationIata: 'DXB', departureDate: '2027-04-06', departureTime: '22:00', arrivalDate: '2027-04-07', arrivalTime: '06:00', priceAmount: 520 },
       s4: { flightNumber: 'EK372', originIata: 'DXB', destinationIata: 'BKK', departureDate: '2027-04-08', departureTime: '22:00', arrivalDate: '2027-04-09', arrivalTime: '07:00', priceAmount: 470 },
-      s5: { flightNumber: 'QR831', originIata: 'BKK', destinationIata: 'DOH', departureDate: '2027-04-23', departureTime: '19:00', arrivalDate: '2027-04-23', arrivalTime: '22:00', priceAmount: 300 },
-      s6: { flightNumber: 'QR80', originIata: 'DOH', destinationIata: 'BER', departureDate: '2027-04-26', departureTime: '02:00', arrivalDate: '2027-04-26', arrivalTime: '07:30', priceAmount: 350 },
-      s7: { flightNumber: 'EK375', originIata: 'BKK', destinationIata: 'DXB', departureDate: '2027-04-23', departureTime: '18:00', arrivalDate: '2027-04-23', arrivalTime: '23:30', priceAmount: 320 },
-      s8: { flightNumber: 'EK47', originIata: 'DXB', destinationIata: 'BER', departureDate: '2027-04-26', departureTime: '02:00', arrivalDate: '2027-04-26', arrivalTime: '07:00', priceAmount: 360 },
+      s5: { flightNumber: 'QR831', originIata: 'BKK', destinationIata: 'DOH', departureDate: '2027-04-23', departureTime: '19:00', arrivalDate: '2027-04-23', arrivalTime: '22:00', priceAmount: 300, currency: options.mixedCurrency ? 'USD' : 'EUR' },
+      s6: { flightNumber: 'QR80', originIata: 'DOH', destinationIata: 'BER', departureDate: '2027-04-26', departureTime: '02:00', arrivalDate: '2027-04-26', arrivalTime: '07:30', priceAmount: 350, currency: options.mixedCurrency ? 'USD' : 'EUR' },
+      s7: { flightNumber: 'EK375', originIata: 'BKK', destinationIata: 'DXB', departureDate: '2027-04-23', departureTime: '18:00', arrivalDate: '2027-04-23', arrivalTime: '23:30', priceAmount: 320, currency: options.mixedCurrency ? 'USD' : 'EUR' },
+      s8: { flightNumber: 'EK47', originIata: 'DXB', destinationIata: 'BER', departureDate: '2027-04-26', departureTime: '02:00', arrivalDate: '2027-04-26', arrivalTime: '07:00', priceAmount: 360, currency: options.mixedCurrency ? 'USD' : 'EUR' },
     };
     const keys = options.onlyOutbound
       ? ['s1', 's2', 's3', 's4']
@@ -156,6 +156,28 @@ export class FlugplanerWorld {
       const segment = await this.segments.create(this.segmentDraft(definitions[key]));
       this.segmentsByKey[key] = segment;
     }
+    this.comparisonPlan = plan;
+    return plan;
+  }
+
+  async seedDirectFlights() {
+    const plan = await this.createPlan({
+      candidateIatas: ['BKK'],
+      latestReturn: '2027-04-28',
+    });
+    await this.selection.save(plan.id, 'BKK', ['DOH', 'DXB']);
+    this.segmentsByKey = {
+      out: await this.segments.create(this.segmentDraft({
+        flightNumber: 'TG921', originIata: 'BER', destinationIata: 'BKK',
+        departureDate: '2027-04-06', departureTime: '10:00',
+        arrivalDate: '2027-04-07', arrivalTime: '06:00', priceAmount: 500,
+      })),
+      back: await this.segments.create(this.segmentDraft({
+        flightNumber: 'TG920', originIata: 'BKK', destinationIata: 'BER',
+        departureDate: '2027-04-23', departureTime: '10:00',
+        arrivalDate: '2027-04-24', arrivalTime: '06:00', priceAmount: 500,
+      })),
+    };
     this.comparisonPlan = plan;
     return plan;
   }
