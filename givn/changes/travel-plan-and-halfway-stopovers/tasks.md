@@ -34,6 +34,18 @@ Owning use case for every scenario in this batch: `givn/specs/configure-travel-p
   - Design constraints: `HubDirectory.find` returns undefined; `requireAirport` raises `Unbekannter Flughafen: XYZ (Startort)`.
   - [x] COMMIT: 2b9c745 -- Batch: plan-and-stopover-slice
 
+- [x] **Reiseplan ohne Namen ablehnen**
+  - Design constraints: `buildPlan` trims the name and rejects an empty value with `Der Name des Reiseplans darf nicht leer sein`; no write on refusal.
+  - [x] COMMIT: 971356a -- Batch: plan-and-stopover-slice
+
+- [x] **Reiseplan ohne Zielkandidaten ablehnen**
+  - Design constraints: candidate list deduplicated; empty list rejected with `Bitte mindestens einen Zielkandidaten waehlen`; no write on refusal.
+  - [x] COMMIT: 971356a -- Batch: plan-and-stopover-slice
+
+- [x] **Mindest-Reisedauer ueber Hoechst-Reisedauer ablehnen**
+  - Design constraints: optional trip days validated in `buildPlan`; `minTripDays > maxTripDays` rejects with `Die Mindest-Reisedauer darf die Hoechst-Reisedauer nicht ueberschreiten`.
+  - [x] COMMIT: 971356a -- Batch: plan-and-stopover-slice
+
 - [x] **Unmoegliches Startdatum ablehnen**
   - Design constraints: `parseIsoDate` round-trips the ISO date through `Date` and rejects a normalized mismatch with `Ungueltiges Datum: Frueheste Hinreise`; no write on refusal.
   - [x] COMMIT: 9c09761 -- Batch: plan-and-stopover-slice
@@ -108,6 +120,6 @@ Owning use cases: `givn/specs/configure-travel-plan/usecase.md` and `givn/specs/
 
 ## Result
 
-- `verify.command`: 16 scenarios, 16 passed, 0 failed, 0 skipped.
-- `verify.e2e_command`: 4 scenarios, 4 passed, 0 failed, 0 skipped (20 scenarios total).
+- `verify.command`: 19 scenarios, 19 passed, 0 failed, 0 skipped.
+- `verify.e2e_command`: 4 scenarios, 4 passed, 0 failed, 0 skipped (23 scenarios total).
 - Coverage: `coverage/non-e2e-cobertura.xml` and `coverage/e2e-cobertura.xml` produced; merged report includes every `src/` module.
