@@ -42,6 +42,27 @@ Feature: Familien-Reiseplan festlegen
     And existiert kein Reiseplan mit dem Namen "Unbekannter Startort"
 
   @givn.added
+  Scenario: Reiseplan ohne Namen ablehnen
+    Given kein Reiseplan mit dem Namen "Ohne Namen" existiert
+    When der Urlaubsplaner einen Reiseplan ohne Namen anlegen will
+    Then lehnt die Anwendung den Reiseplan mit dem Hinweis "Der Name des Reiseplans darf nicht leer sein" ab
+    And existiert kein Reiseplan mit dem Namen "Ohne Namen"
+
+  @givn.added
+  Scenario: Reiseplan ohne Zielkandidaten ablehnen
+    Given kein Reiseplan mit dem Namen "Ohne Ziele" existiert
+    When der Urlaubsplaner einen Reiseplan "Ohne Ziele" ohne Zielkandidaten anlegen will
+    Then lehnt die Anwendung den Reiseplan mit dem Hinweis "Bitte mindestens einen Zielkandidaten waehlen" ab
+    And existiert kein Reiseplan mit dem Namen "Ohne Ziele"
+
+  @givn.added
+  Scenario: Mindest-Reisedauer ueber Hoechst-Reisedauer ablehnen
+    Given kein Reiseplan mit dem Namen "Falsche Reisedauer" existiert
+    When der Urlaubsplaner einen Reiseplan "Falsche Reisedauer" mit Mindest-Reisedauer 30 und Hoechst-Reisedauer 14 Tagen anlegen will
+    Then lehnt die Anwendung den Reiseplan mit dem Hinweis "Die Mindest-Reisedauer darf die Hoechst-Reisedauer nicht ueberschreiten" ab
+    And existiert kein Reiseplan mit dem Namen "Falsche Reisedauer"
+
+  @givn.added
   Scenario: Unmoegliches Startdatum ablehnen
     Given kein Reiseplan mit dem Namen "Unmoegliches Datum" existiert
     When der Urlaubsplaner einen Reiseplan "Unmoegliches Datum" mit Startdatum 31.02.2027 und Enddatum 25.04.2027 anlegen will

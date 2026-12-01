@@ -49,6 +49,24 @@ When(
   },
 );
 
+When('der Urlaubsplaner einen Reiseplan ohne Namen anlegen will', async function () {
+  await this.attemptCreate({ name: '   ' });
+});
+
+When(
+  'der Urlaubsplaner einen Reiseplan {string} ohne Zielkandidaten anlegen will',
+  async function (name) {
+    await this.attemptCreate({ name, candidateIatas: [] });
+  },
+);
+
+When(
+  'der Urlaubsplaner einen Reiseplan {string} mit Mindest-Reisedauer {int} und Hoechst-Reisedauer {int} Tagen anlegen will',
+  async function (name, minimum, maximum) {
+    await this.attemptCreate({ name, minTripDays: minimum, maxTripDays: maximum });
+  },
+);
+
 When(
   'der Urlaubsplaner einen Reiseplan {string} ab dem Flughafen XYZ anlegen will',
   async function (name) {
