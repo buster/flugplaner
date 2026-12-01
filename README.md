@@ -65,12 +65,14 @@ The application has five screens:
 | Dated flight segments | `/segments` |
 | Route comparison | `/plans/:id/compare` |
 | Saved route detail | `/plans/:planId/routes/:routeId` |
+| Quota settings | `/settings/quota` |
+| Automatic segment search | `/plans/:id/search` |
 
 Create a plan with name, origin, date range, family size and destination candidates. The plan detail then links to the halfway stopover proposals for each candidate, showing great-circle share, detour and both leg distances. Approve or deselect cities; manual additions outside the configured corridor are marked.
 
 Validation messages are returned with HTTP 422 and leave the stored plan unchanged. Saved plans survive a restart.
 
-Wochenflugplaene halten wiederkehrende Flugtage fest. Flugsegmente speichern datierte Direktfluege mit Preis, Waehrung und Snapshot-Zeitpunkt. Der Routenvergleich verbindet aktive Segmente zu gueltigen Hin- und Rueckrouten und sortiert nach Familienpreis oder Gesamtbewertung; gemischte Waehrungen werden ausgeschlossen. Eine Vergleichszeile laesst sich als Flugroute speichern, favorisieren, kommentieren und verwerfen; je Segment wird der externe Buchungsstatus mit PNR und gezahltem Betrag bis zum Abschluss nachgehalten.
+Wochenflugplaene halten wiederkehrende Flugtage fest. Flugsegmente speichern datierte Direktfluege mit Preis, Waehrung und Snapshot-Zeitpunkt. Der Routenvergleich verbindet aktive Segmente zu gueltigen Hin- und Rueckrouten und sortiert nach Familienpreis oder Gesamtbewertung; gemischte Waehrungen werden ausgeschlossen. Eine Vergleichszeile laesst sich als Flugroute speichern, favorisieren, kommentieren und verwerfen; je Segment wird der externe Buchungsstatus mit PNR und gezahltem Betrag bis zum Abschluss nachgehalten. Das monatliche Abfragekontingent begrenzt automatische Suchen; Direktfluege werden als externe Segmente mit Preis-Snapshot uebernommen. Die Flugdaten-Quelle ist durch einen lokalen deterministischen Zwilling abgebildet.
 
 ## Development
 
