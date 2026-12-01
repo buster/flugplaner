@@ -2,7 +2,7 @@
 
 Review kind: self-review
 Author: opencode agent (implementation context)
-Reviewer context: opencode agent (self context; no independent reviewer requested)
+Reviewer context: opencode agent
 
 The review reads `proposal.md`, both use-case documents, both delta feature files, `design.md`, `arc42.md`, the twelve arc42 chapters, `docs/glossary.md` and `docs/domain-model.md`. Existing code is context only.
 
