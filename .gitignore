@@ -10,3 +10,4 @@ data/.travel-plans-*.tmp
 reports/
 coverage/non-e2e-cobertura.xml
 coverage/e2e-cobertura.xml
+.maki/
