@@ -1,27 +1,67 @@
 {
   "schema": 4,
   "change": "saved-routes-and-external-booking",
-  "status": "pending",
-  "candidate_revision": null,
-  "tested_revision": null,
-  "test_levels": {},
-  "coverage": null,
-  "test_level_evidence": {},
-  "coverage_inputs": null,
-  "merge_completed": true,
-  "merged_deltas": [
-    "organize-saved-route/organize-saved-route.feature",
-    "track-external-booking/track-external-booking.feature"
-  ],
-  "merge_in_progress": null,
-  "merge_plan": [
-    "organize-saved-route/organize-saved-route.feature",
-    "track-external-booking/track-external-booking.feature"
-  ],
-  "merge_targets": {
-    "organize-saved-route/organize-saved-route.feature": "givn/specs/organize-saved-route/organize-saved-route.feature",
-    "track-external-booking/track-external-booking.feature": "givn/specs/track-external-booking/track-external-booking.feature"
+  "status": "proven",
+  "candidate_revision": "4e22d02c3ce689c9df07fb48f9fbf82219ee142b",
+  "tested_revision": "4e22d02c3ce689c9df07fb48f9fbf82219ee142b",
+  "test_levels": {
+    "e2e": {
+      "status": "passed",
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 16.384598279
+    },
+    "non_e2e": {
+      "status": "passed",
+      "total": 40,
+      "passed": 40,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 1.880339899
+    }
   },
+  "coverage": {
+    "status": "passed",
+    "line_covered": 2733,
+    "line_valid": 3378,
+    "line_percent": 80
+  },
+  "test_level_evidence": {
+    "e2e": {
+      "inputs": {
+        "revision": "4e22d02c3ce689c9df07fb48f9fbf82219ee142b",
+        "features_digest": "d16f547c51f9d0417d7ae815fbe70bba3626368348dcdc116eb045608e3c6548",
+        "command_digest": "2e3ce1e7293833df8f699080d094150c3d7cf90d6ec871abf8feee8bc0a05291",
+        "content_digest": "2b90ea6ef87457890c733525103d28e42a4ab9ed52a6b9ff5ff944005a0957e2",
+        "test_level": "e2e"
+      },
+      "result_digest": "7c4e2dd30dcb322fe6e1e2b86a93d8308fb2a5afe0b57b96cecdfc921eaa2a35"
+    },
+    "non_e2e": {
+      "inputs": {
+        "revision": "4e22d02c3ce689c9df07fb48f9fbf82219ee142b",
+        "features_digest": "d16f547c51f9d0417d7ae815fbe70bba3626368348dcdc116eb045608e3c6548",
+        "command_digest": "c109e7d20f97d1405029f2d383ea5241efae9143050635670695a6e1f15d7be8",
+        "content_digest": "2b90ea6ef87457890c733525103d28e42a4ab9ed52a6b9ff5ff944005a0957e2",
+        "test_level": "non_e2e"
+      },
+      "result_digest": "b3813151537cf16113d4e1df508549be54301fcf1aa01646c3100da25ac1ae3a"
+    }
+  },
+  "coverage_inputs": {
+    "revision": "4e22d02c3ce689c9df07fb48f9fbf82219ee142b",
+    "features_digest": "d16f547c51f9d0417d7ae815fbe70bba3626368348dcdc116eb045608e3c6548",
+    "command_digest": "16b6296c6b3d3f329e8b035453b00bf9212254940aef50d3404ae7f509a74424",
+    "content_digest": "2b90ea6ef87457890c733525103d28e42a4ab9ed52a6b9ff5ff944005a0957e2",
+    "test_level": "coverage"
+  },
+  "merge_completed": true,
+  "merged_deltas": [],
+  "merge_in_progress": null,
+  "merge_plan": [],
+  "merge_targets": {},
   "started_at_unix": 1796163966,
-  "finished_at_unix": null
+  "finished_at_unix": 1796164009
 }
