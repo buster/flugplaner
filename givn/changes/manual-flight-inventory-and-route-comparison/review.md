@@ -4,7 +4,8 @@ Review kind: self-review
 Author: opencode agent
 Reviewer context: opencode agent
 
-PERSONAS: travel-planner--stopover-optimizer, external-provider--flight-api-and-airline
+PERSONAS: travel-planner--stopover-optimizer
+PERSONAS: external-provider--flight-api-and-airline
 
 ## Preflight
 
