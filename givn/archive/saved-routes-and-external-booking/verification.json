@@ -1,0 +1,27 @@
+{
+  "schema": 4,
+  "change": "saved-routes-and-external-booking",
+  "status": "pending",
+  "candidate_revision": null,
+  "tested_revision": null,
+  "test_levels": {},
+  "coverage": null,
+  "test_level_evidence": {},
+  "coverage_inputs": null,
+  "merge_completed": true,
+  "merged_deltas": [
+    "organize-saved-route/organize-saved-route.feature",
+    "track-external-booking/track-external-booking.feature"
+  ],
+  "merge_in_progress": null,
+  "merge_plan": [
+    "organize-saved-route/organize-saved-route.feature",
+    "track-external-booking/track-external-booking.feature"
+  ],
+  "merge_targets": {
+    "organize-saved-route/organize-saved-route.feature": "givn/specs/organize-saved-route/organize-saved-route.feature",
+    "track-external-booking/track-external-booking.feature": "givn/specs/track-external-booking/track-external-booking.feature"
+  },
+  "started_at_unix": 1796163966,
+  "finished_at_unix": null
+}
