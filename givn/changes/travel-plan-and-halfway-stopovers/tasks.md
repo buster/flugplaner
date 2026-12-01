@@ -11,7 +11,7 @@ Batch evidence uses one shared revision for the first implementation slice; ever
   - Zero-scenario proof: same command with an empty corpus -> exit 1, result `{"failed":0,"passed":0,"skipped":0,"total":0}`.
   - Startup-guard fault injection: a corrupt `airports.json` makes `node dist/main.js` exit 1 with `Flughafen-Verzeichnis ... ist ungueltig: Eintrag DOH hat eine ungueltige Breite`.
   - Browser install: `cd e2e && npm ci && npx playwright install chromium`.
-  - `COMMIT: IMPLEMENTATION -- Batch: setup`
+  - `COMMIT: 2b9c745 -- Batch: setup`
 
 ## Batch 1: Reiseplan festlegen (`configure-travel-plan`)
 
@@ -19,35 +19,35 @@ Owning use case for every scenario in this batch: `givn/specs/configure-travel-p
 
 - [x] **Reiseplan mit Enddatum vor Startdatum ablehnen**
   - Design constraints: `TravelPlanner.create` validates via `src/domain/travel-plan.ts`; `TravelPlanStore` persists only valid plans; exact message `Das Enddatum liegt vor dem Startdatum`.
-  - `COMMIT: IMPLEMENTATION -- Batch: plan-and-stopover-slice`
+  - `COMMIT: 2b9c745 -- Batch: plan-and-stopover-slice`
 
 - [x] **Reiseplan ohne Familien-Personenzahl ablehnen**
   - Design constraints: `travelers >= 1` integer; message `Die Personenzahl muss mindestens 1 sein`; no write on refusal.
-  - `COMMIT: IMPLEMENTATION -- Batch: plan-and-stopover-slice`
+  - `COMMIT: 2b9c745 -- Batch: plan-and-stopover-slice`
 
 - [x] **Zielkandidat am Startort ablehnen**
   - Design constraints: candidate codes resolved through `HubDirectory`; origin equality rejected with `Ein Zielkandidat darf nicht der Startort sein`.
-  - `COMMIT: IMPLEMENTATION -- Batch: plan-and-stopover-slice`
+  - `COMMIT: 2b9c745 -- Batch: plan-and-stopover-slice`
 
 - [x] **Startort ausserhalb des Flughafen-Verzeichnisses ablehnen**
   - Design constraints: `HubDirectory.find` returns undefined; `requireAirport` raises `Unbekannter Flughafen: XYZ (Startort)`.
-  - `COMMIT: IMPLEMENTATION -- Batch: plan-and-stopover-slice`
+  - `COMMIT: 2b9c745 -- Batch: plan-and-stopover-slice`
 
 - [x] **Reiseplan mit bereits vergebenem Namen ablehnen**
   - Design constraints: name uniqueness via case-insensitive normalized comparison in `buildPlan`; message `Ein Reiseplan mit diesem Namen existiert bereits`.
-  - `COMMIT: IMPLEMENTATION -- Batch: plan-and-stopover-slice`
+  - `COMMIT: 2b9c745 -- Batch: plan-and-stopover-slice`
 
 - [x] **Stopover-Aufenthalt mit Minimum ueber Maximum ablehnen**
   - Design constraints: `stopoverMinHours <= stopoverMaxHours`; message `Der minimale Stopover-Aufenthalt darf den maximalen nicht ueberschreiten`.
-  - `COMMIT: IMPLEMENTATION -- Batch: plan-and-stopover-slice`
+  - `COMMIT: 2b9c745 -- Batch: plan-and-stopover-slice`
 
 - [x] **Streckenmitte-Korridor ausserhalb von 0 bis 100 Prozent ablehnen**
   - Design constraints: corridor `0..100` and `min <= max`; exact message `Der Streckenmitte-Korridor muss zwischen 0 und 100 Prozent liegen und die Untergrenze darf die Obergrenze nicht ueberschreiten`.
-  - `COMMIT: IMPLEMENTATION -- Batch: plan-and-stopover-slice`
+  - `COMMIT: 2b9c745 -- Batch: plan-and-stopover-slice`
 
 - [x] **Zielkandidat entfernen bereinigt dessen Stopover-Freigaben**
   - Design constraints: `TravelPlanner.update` rebuilds the candidate list; `buildPlan` keeps approvals only for retained candidates and drops the rest; atomic single write.
-  - `COMMIT: IMPLEMENTATION -- Batch: plan-and-stopover-slice`
+  - `COMMIT: 2b9c745 -- Batch: plan-and-stopover-slice`
 
 ## Batch 2: Halbweg-Stopovers freigeben (`select-halfway-stopovers`)
 
@@ -55,31 +55,31 @@ Owning use case for every scenario in this batch: `givn/specs/select-halfway-sto
 
 - [x] **Drehkreuz am unteren Korridorrand wird vorgeschlagen**
   - Design constraints: `src/domain/stopover.ts` compares unrounded `shareRatio * 100`; DOH share 45.4 percent passes a 45 percent edge; display rounds to 45.
-  - `COMMIT: IMPLEMENTATION -- Batch: plan-and-stopover-slice`
+  - `COMMIT: 2b9c745 -- Batch: plan-and-stopover-slice`
 
 - [x] **Drehkreuz knapp unterhalb des Korridors wird nicht vorgeschlagen**
   - Design constraints: unrounded share 45.4 percent fails a 46 percent edge; DOH absent from `StopoverSelector.view` proposals.
-  - `COMMIT: IMPLEMENTATION -- Batch: plan-and-stopover-slice`
+  - `COMMIT: 2b9c745 -- Batch: plan-and-stopover-slice`
 
 - [x] **Manuell ergaenzter Stopover ausserhalb des Korridors wird gekennzeichnet**
   - Design constraints: `StopoverSelector.save` computes `outsideCorridor` from the corridor rule; JFK at 78 percent is saved with `outsideCorridor: true`.
-  - `COMMIT: IMPLEMENTATION -- Batch: plan-and-stopover-slice`
+  - `COMMIT: 2b9c745 -- Batch: plan-and-stopover-slice`
 
 - [x] **Hinweis bei nur einer Stopover-Stadt und gefordertem abweichendem Rueckflug**
   - Design constraints: `StopoverSelector.save` returns `ONE_CITY_WARNING` when `distinctReturnStopover` and fewer than two approvals; the save still succeeds.
-  - `COMMIT: IMPLEMENTATION -- Batch: plan-and-stopover-slice`
+  - `COMMIT: 2b9c745 -- Batch: plan-and-stopover-slice`
 
 - [x] **Stopover-Stadt gleich Zielkandidat ablehnen**
   - Design constraints: `save` rejects candidate or origin codes with `Eine Stopover-Stadt darf nicht der Zielkandidat sein` / `... der Startort sein`.
-  - `COMMIT: IMPLEMENTATION -- Batch: plan-and-stopover-slice`
+  - `COMMIT: 2b9c745 -- Batch: plan-and-stopover-slice`
 
 - [x] **Freigegebenen Stopover wieder abwaehlen**
   - Design constraints: `save` replaces the candidate's approval set with the submitted set; unrelated approvals are untouched.
-  - `COMMIT: IMPLEMENTATION -- Batch: plan-and-stopover-slice`
+  - `COMMIT: 2b9c745 -- Batch: plan-and-stopover-slice`
 
 - [x] **Fehlende Halbweg-Drehkreuze mit naechstgelegenen Alternativen melden**
   - Design constraints: `proposalsFor` empty -> `NO_HALFWAY_HUB_MESSAGE`; `nearestFallback` returns the three hubs with the smallest unrounded detour; DOH 109 percent in the three-hub fixture.
-  - `COMMIT: IMPLEMENTATION -- Batch: plan-and-stopover-slice`
+  - `COMMIT: 2b9c745 -- Batch: plan-and-stopover-slice`
 
 ## Batch 3: Browser-E2E (`@e2e`)
 
@@ -87,19 +87,19 @@ Owning use cases: `givn/specs/configure-travel-plan/usecase.md` and `givn/specs/
 
 - [x] **Familien-Reiseplan anlegen**
   - Design constraints: Playwright Chromium against the rendered form; `getByLabel` for fields; submit `Reiseplan speichern`; assert rendered plan heading, origin cell, person count and three candidate headings.
-  - `COMMIT: IMPLEMENTATION -- Batch: plan-and-stopover-slice`
+  - `COMMIT: 2b9c745 -- Batch: plan-and-stopover-slice`
 
 - [x] **Reiseplan-Kriterien aendern**
   - Design constraints: create through the UI, click `Bearbeiten`, change `Spaeteste Rueckkehr`, submit; assert the rendered date range.
-  - `COMMIT: IMPLEMENTATION -- Batch: plan-and-stopover-slice`
+  - `COMMIT: 2b9c745 -- Batch: plan-and-stopover-slice`
 
 - [x] **Halbweg-Stopovers fuer einen Zielkandidaten anzeigen**
   - Design constraints: open the Bangkok card link; assert rendered rows DOH 45 percent and DXB 48 percent; Istanbul absent.
-  - `COMMIT: IMPLEMENTATION -- Batch: plan-and-stopover-slice`
+  - `COMMIT: 2b9c745 -- Batch: plan-and-stopover-slice`
 
 - [x] **Stopover-Staedte fuer Bangkok freigeben**
   - Design constraints: open the stopover page, check `Doha (DOH)` and `Dubai (DXB)`, submit `Stopover speichern`; assert the rendered approved list.
-  - `COMMIT: IMPLEMENTATION -- Batch: plan-and-stopover-slice`
+  - `COMMIT: 2b9c745 -- Batch: plan-and-stopover-slice`
 
 ## Result
 
