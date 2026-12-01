@@ -1,11 +1,11 @@
 # flugplaner
 
-Persoenlicher Planer fuer Familien-Fernreisen mit mehrtaegigen Zwischenstopps. Die Webanwendung speichert einen `Reiseplan` (Startort, Reisezeitraum, Personenzahl, Zielkandidaten, Stopover-Regeln) und schlaegt fuer jeden Zielkandidaten Drehkreuze ungefaehr auf halber Strecke zur Freigabe vor.
-
 <!-- givn:begin:coverage-badge -->
-[![Line Coverage: n/a](https://img.shields.io/badge/line%20coverage-n--a-brightgreen)](coverage/cobertura-coverage.xml)
-[![Branch Coverage: n/a](https://img.shields.io/badge/branch%20coverage-n--a-brightgreen)](coverage/cobertura-coverage.xml)
+[![Line Coverage: 83%](https://img.shields.io/badge/line%20coverage-83%25-brightgreen)](coverage/cobertura-coverage.xml)
+[![Branch Coverage: 75%](https://img.shields.io/badge/branch%20coverage-75%25-brightgreen)](coverage/cobertura-coverage.xml)
 <!-- givn:end:coverage-badge -->
+
+Persoenlicher Planer fuer Familien-Fernreisen mit mehrtaegigen Zwischenstopps. Die Webanwendung speichert einen `Reiseplan` (Startort, Reisezeitraum, Personenzahl, Zielkandidaten, Stopover-Regeln) und schlaegt fuer jeden Zielkandidaten Drehkreuze ungefaehr auf halber Strecke zur Freigabe vor.
 
 ## Quick start
 
@@ -24,7 +24,16 @@ DATA_DIR=./data PORT=8080 node dist/main.js
 ```
 
 <!-- givn:begin:run -->
-`run.command` starts the built server: `node dist/main.js` (server, port from `PORT`, readiness at `/healthz`).
+## Run
+
+Start the project:
+
+```sh
+node dist/main.js
+```
+
+The server listens on $PORT and answers readiness at /healthz; givn waits up to 60s for readiness.
+
 <!-- givn:end:run -->
 
 ## Prerequisites
@@ -88,3 +97,19 @@ This project uses the givn lifecycle: proposal, specifications, design, design r
 ## License
 
 Proprietary. All rights reserved; no license is granted.
+
+<!-- givn:begin:coverage -->
+## Coverage
+
+Merged report: [coverage/cobertura-coverage.xml](coverage/cobertura-coverage.xml)
+
+Line coverage: 83% (1235/1494)
+Branch coverage: 75% (199/266)
+
+Reproduce the result:
+
+```sh
+./measure-coverage.sh
+./merge-coverages.sh
+```
+<!-- givn:end:coverage -->
