@@ -33,7 +33,7 @@ async function startServer() {
   const dataDir = await mkdtemp(path.join(tmpdir(), 'flugplaner-e2e-'));
   await mkdir(dataDir, { recursive: true });
   const airportsFile = path.join(dataDir, 'airports.json');
-  await copyFile(path.resolve('data', 'airports.json'), airportsFile);
+  await copyFile(path.resolve('e2e', 'fixtures', 'base-airports.json'), airportsFile);
   const server = spawn(process.execPath, ['dist/main.js'], {
     env: {
       ...process.env,
