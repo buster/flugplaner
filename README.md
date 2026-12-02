@@ -102,7 +102,7 @@ The Gherkin scenarios are the executable specification. Permanent scenarios live
 | `AERODATABOX_BASE_URL` | `https://aerodatabox.p.rapidapi.com` | AeroDataBox gateway |
 | `AERODATABOX_API_HOST` | `aerodatabox.p.rapidapi.com` | RapidAPI host header |
 
-`data/travel-plans.json` is written atomically and is not committed. `data/airports.json` is curated reference data and is committed.
+`data/airports.json` and `data/flight-inventory.json` are bind-mounted into the container and committed to Git. Personal and runtime files (`data/travel-plans.json`, `data/search-state.json`, `data/import-log.json`, `data/saved-routes.json`) stay local and are ignored. AeroDataBox imports use a 7-day cache per airport and season; `Neu abrufen` on the network page bypasses it. Each import writes an entry to `/imports`.
 
 ## Contributing
 
