@@ -700,7 +700,7 @@ export function stopoverPatternsPage(params: {
   return layout(
     'Stopover-Daten',
     html`<h1>Stopover-Daten</h1>
-  <p class="lead">Aus zwei Wochenmustern konkrete Datumsvorschlaege fuer einen Stopover berechnen. Die Berechnung ist rein lesend.</p>
+  <p class="lead">Aus zwei Wochenmustern konkrete Datumspaare fuer einen Stopover berechnen. Die Berechnung ist rein lesend.</p>
   ${raw(errorNotice)}
   <form method="post" action="/stopover-patterns">
     <div class="row">

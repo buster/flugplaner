@@ -40,7 +40,7 @@ Interface: web; viewports 360x780 and 1920x1080; design system unchanged. New sc
 
 | Inventory entry | @e2e scenario | Real interface | Driving mechanism |
 |---|---|---|---|
-| plan-stopover-patterns / calculate | Stopover-Daten fuer Auckland ueber Doha nach Berlin anzeigen | Web UI | Playwright fill route/date/window, submit, read rows |
+| plan-stopover-patterns / Stopover-Datumspaare berechnen | Stopover-Daten fuer Auckland ueber Doha nach Berlin anzeigen | Web UI | Playwright fill route/date/window, submit, read rows |
 
 ## Decisions
 
