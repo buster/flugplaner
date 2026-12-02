@@ -1,0 +1,8 @@
+{"routes":[
+ {"destination":{"iata":"SYD","name":"Sydney Kingsford Smith","municipalityName":"Sydney","countryCode":"AU"},
+  "averageDailyFlights":1.2,"operators":[{"name":"Air New Zealand"}]},
+ {"destination":{"iata":"SIN","name":"Singapore Changi","municipalityName":"Singapore","countryCode":"SG"},
+  "averageDailyFlights":0.9,"operators":[{"name":"Singapore Airlines"}]},
+ {"destination":{"iata":"DXB","name":"Dubai International","municipalityName":"Dubai","countryCode":"AE"},
+  "averageDailyFlights":0.7,"operators":[{"name":"Emirates"}]}
+]}

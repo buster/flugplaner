@@ -31,7 +31,7 @@ flowchart TB
 | `StopoverSelector` | Halbweg-Vorschlaege und erreichbare Verbindungsstaedte berechnen, Verbindungsstatus inklusive abgeleiteter Richtung, Auswahl speichern | `StopoverSelection` |
 | `FileTravelPlanStore` | Plaene laden und atomar speichern | `TravelPlanStore` |
 | `StaticHubDirectory` | Flughaefen und Hubs aus validierter JSON-Datei liefern | `HubDirectory` |
-| `WebApp` | Routen, Formulare, HTML, Fehlerseiten, Healthcheck | Produktoberflaeche (HTTP) |
+| `WebApp` | Routen, Formulare, HTML, Fehlerseiten, Healthcheck, Netzwerk-Erweiterung | Produktoberflaeche (HTTP) |
 | `WeeklySchedulePlanner` | Wochenflugplaene anlegen und archivieren | `WeeklyScheduleEditing` |
 | `FlightSegmentRecorder` | Datierte Segmente und Preis-Snapshots pflegen | `FlightSegmentEditing` |
 | `RouteComparer` | Hin- und Rueckketten filtern, bewerten und sortieren | `RouteComparison` |

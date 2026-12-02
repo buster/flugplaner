@@ -1,0 +1,6 @@
+{"routes":[
+ {"destination":{"iata":"DOH","name":"Hamad International","municipalityName":"Doha","countryCode":"QA"},
+  "averageDailyFlights":1.4,"operators":[{"name":"Qatar Airways"}]},
+ {"destination":{"iata":"BKK","name":"Suvarnabhumi","municipalityName":"Bangkok","countryCode":"TH"},
+  "averageDailyFlights":2.0,"operators":[{"name":"Thai Airways"}]}
+]}

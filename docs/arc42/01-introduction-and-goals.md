@@ -24,6 +24,7 @@
 19. **Verbindungssuche:** Direkte und Ein-Stopp-Verbindungen zwischen zwei Flughaefen anzeigen und die Richtungsherkunft jeder Teilstrecke kennzeichnen.
 20. **Erreichbare Stopover:** In der Stopover-Auswahl zusaetzlich erreichbare Staedte aus dem Verbindungsbestand anbieten und abgeleitete Richtungen kennzeichnen.
 21. **Nur verbundene Halbweg-Vorschlaege:** Halbweg-Drehkreuze ohne Verbindung im Bestand nicht zur Auswahl anbieten und die Anzahl der ausgeblendeten nennen.
+22. **Netzwerk erkunden:** Aus fehlenden Treffern und von jedem Direktziel aus weitere Flughafennetze per Klick laden.
 
 Die ausfuehrbare Spezifikation ist `givn/specs/`; fuehrend sind `configure-travel-plan`, `select-halfway-stopovers`, `maintain-weekly-flight-schedule`, `record-flight-segment` und `compare-stopover-routes`.
 

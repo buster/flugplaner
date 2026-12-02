@@ -1,0 +1,6 @@
+{"routes":[
+ {"destination":{"iata":"MEL","name":"Melbourne Tullamarine","municipalityName":"Melbourne","countryCode":"AU"},
+  "averageDailyFlights":4.5,"operators":[{"name":"Qantas"}]},
+ {"destination":{"iata":"AKL","name":"Auckland","municipalityName":"Auckland","countryCode":"NZ"},
+  "averageDailyFlights":2.1,"operators":[{"name":"Air New Zealand"}]}
+]}

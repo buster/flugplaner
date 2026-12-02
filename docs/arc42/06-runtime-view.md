@@ -343,3 +343,25 @@ sequenceDiagram
     S-->>W: Vorschlaege, erreichbare Staedte, Fallback
     W-->>U: auswaehlbare Tabellen
 ```
+
+## Netzwerk aus der Verbindungssuche erweitern
+
+```mermaid
+sequenceDiagram
+    actor U as Urlaubsplaner
+    participant W as WebApp
+    participant N as RouteNetworkImporter
+    participant A as AeroDataBox
+    participant S as FileFlightInventoryStore
+
+    U->>W: GET /connection-search ohne Treffer
+    W-->>U: Angebot "Netzwerk von CHC laden"
+    U->>W: POST /network/import airport=CHC
+    W->>N: import(CHC, date)
+    N->>N: Cache, Key, Kontingent pruefen
+    N->>A: routes/daily
+    A-->>N: Routen
+    N->>S: Verbindungen upserten
+    N-->>W: Bericht und Direktziele
+    W-->>U: Netzwerkseite mit "Netzwerk laden" je Ziel
+```

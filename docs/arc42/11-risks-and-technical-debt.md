@@ -36,3 +36,5 @@
 | Abgeleitete Stopover-Richtung bleibt eine Annahme | `src/app/stopover-selector.ts` | Eine nur in der Gegenrichtung gespeicherte Strecke macht einen Stopover auswaehlbar, obwohl der Rueckflug nicht separat belegt ist. | Der Status nennt `verbunden (abgeleitet)`; eine belastbare Pruefung braucht den Import der Gegenrichtung oder eine externe Abfrage. |
 
 | Reale Strecke fehlt im Bestand | `src/web/pages.ts` | Ein Halbweg-Drehkreuz mit einer realen, aber nicht importierten Verbindung wird nicht angeboten. | Die Seite nennt die Anzahl der ausgeblendeten Vorschlaege; die manuelle Ergaenzung erlaubt die bewusste Aufnahme, und ein Netzwerkimport macht die Strecke sichtbar. |
+
+| Jeder Netzwerk-Klick kostet eine Anfrage | `src/app/route-network-importer.ts` | Eine unbedachte Klickfolge kann das Monatskontingent aufbrauchen. | Die Seite nennt die Kosten vor dem Knopf, der Cache verhindert frische Doppelabrufe, und die Anwendung importiert nur auf Klick. |

@@ -1287,6 +1287,10 @@ function connectionLegDetails(leg: ConnectionLeg): string {
 export function connectionSearchPage(params: {
   values: ConnectionSearchFormValues;
   result?: ConnectionSearchResult;
+  originIata?: string;
+  destinationIata?: string;
+  originLabel?: string;
+  destinationLabel?: string;
   error?: string;
 }): string {
   const errorNotice = params.error
@@ -1343,6 +1347,38 @@ export function connectionSearchPage(params: {
     ? html`<div class="notice" role="status"><strong>${params.result.message}</strong>
       <p class="help">Die Suche nutzt nur gespeicherte Direktstrecken. Weitere Netze unter <a href="/network">Netzwerk</a> importieren oder Strecken unter <a href="/connections">Verbindungen</a> ergaenzen.</p></div>`
     : '';
+  const searchUrlParams = new URLSearchParams({
+    origin: params.values.originText,
+    destination: params.values.destinationText,
+    maxStops: params.values.maxStops,
+  });
+  const returnTo = `/connection-search?${searchUrlParams.toString()}`;
+  const today = new Date().toISOString().slice(0, 10);
+  const expandSection =
+    params.result?.message &&
+    params.originIata &&
+    params.destinationIata &&
+    params.originLabel &&
+    params.destinationLabel
+      ? html`<div class="card">
+    <h2>Netzwerk erweitern</h2>
+    <p class="help">Die Suche nutzt nur gespeicherte Direktstrecken. Lade das Netzwerk eines Flughafens, um dessen Direktziele zu sehen. Jeder Import kostet eine Anfrage, sofern keine frischen Daten im Cache liegen.</p>
+    <div class="actions">
+      <form method="post" action="/network/import">
+        <input type="hidden" name="airport" value="${params.originLabel}">
+        <input type="hidden" name="date" value="${today}">
+        <input type="hidden" name="returnTo" value="${returnTo}">
+        <button class="secondary" type="submit">Netzwerk von ${params.originLabel} laden</button>
+      </form>
+      <form method="post" action="/network/import">
+        <input type="hidden" name="airport" value="${params.destinationLabel}">
+        <input type="hidden" name="date" value="${today}">
+        <input type="hidden" name="returnTo" value="${returnTo}">
+        <button class="secondary" type="submit">Netzwerk von ${params.destinationLabel} laden</button>
+      </form>
+    </div>
+  </div>`
+      : '';
   return layout(
     'Verbindungssuche',
     html`<h1>Verbindungssuche</h1>
@@ -1364,6 +1400,7 @@ export function connectionSearchPage(params: {
   </form>
   ${raw(resultNotice)}
   ${raw(summary)}
+  ${raw(expandSection)}
   <p class="help"><strong>abgeleitet</strong> bedeutet: Die Strecke ist nur in der Gegenrichtung gespeichert. Die Anwendung nimmt an, dass sie in beide Richtungen fliegt. Direkte Strecken pflegst du unter <a href="/connections">Verbindungen</a>, Netzdaten importierst du unter <a href="/network">Netzwerk</a>.</p>
   ${raw(directList)}
   ${raw(oneStopList)}`,
@@ -1460,6 +1497,7 @@ export function networkPage(params: {
     lastSeen?: string;
     message?: string;
   };
+  returnTo?: string;
   error?: string;
 }): string {
   const errorNotice = params.error
@@ -1479,6 +1517,12 @@ export function networkPage(params: {
       <td data-label="Saison">${connection.season === 'summer' ? 'Sommer' : connection.season === 'winter' ? 'Winter' : '-'}</td>
       <td data-label="Quelle">${connection.source ?? '-'}</td>
       <td data-label="Zuletzt gesehen">${connection.lastSeen ? connection.lastSeen.slice(0, 10) : '-'}</td>
+      <td data-label="Aktionen"><form method="post" action="/network/import">
+        <input type="hidden" name="airport" value="${connection.destination.city} (${connection.destination.iata})">
+        <input type="hidden" name="date" value="${params.date}">
+        <input type="hidden" name="returnTo" value="${params.returnTo ?? ''}">
+        <button class="secondary" type="submit">Netzwerk laden</button>
+      </form></td>
     </tr>`,
     )
     .join('');
@@ -1486,7 +1530,7 @@ export function networkPage(params: {
     ? html`<p class="muted">Noch keine Verbindungen fuer diesen Flughafen.</p>`
     : html`<table>
     <caption>Ziele ab ${params.airportText}</caption>
-    <thead><tr><th scope="col">Ziel</th><th scope="col">Airline</th><th scope="col">Taegliche Fluege</th><th scope="col">Saison</th><th scope="col">Quelle</th><th scope="col">Zuletzt gesehen</th></tr></thead>
+    <thead><tr><th scope="col">Ziel</th><th scope="col">Airline</th><th scope="col">Taegliche Fluege</th><th scope="col">Saison</th><th scope="col">Quelle</th><th scope="col">Zuletzt gesehen</th><th scope="col">Aktionen</th></tr></thead>
     <tbody>${raw(rows)}</tbody>
   </table>`;
   return layout(
@@ -1495,6 +1539,7 @@ export function networkPage(params: {
   <p class="lead">Direktziele eines Flughafens aus AeroDataBox. Ein Import verbraucht eine Anfrage aus dem Abfragekontingent.</p>
   ${raw(errorNotice)}
   ${raw(reportNotice)}
+  ${params.returnTo ? raw(html`<p class="help"><a href="${params.returnTo}">Zurueck zur Verbindungssuche</a></p>`) : raw('')}
   <form method="post" action="/network/import">
     <div class="row">
       <div class="field"><label for="airport">Flughafen</label>

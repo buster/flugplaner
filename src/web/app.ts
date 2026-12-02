@@ -13,7 +13,7 @@ import type { RouteNetworkImporter } from '../app/route-network-importer.js';
 import type { WeeklyPatternImporter } from '../app/weekly-pattern-importer.js';
 import { planStopoverPatterns } from '../domain/stopover-patterns.js';
 import { searchConnections } from '../domain/connection-search.js';
-import { resolveAirportList, resolveAirportText } from './airports.js';
+import { airportLabel, resolveAirportList, resolveAirportText } from './airports.js';
 import { FAVICON_SVG } from './favicon.js';
 import { ONE_CITY_WARNING, type StopoverSelection } from '../app/stopover-selector.js';
 import {
@@ -1054,7 +1054,16 @@ export function createApp(dependencies: AppDependencies): Express {
           destination,
           maxStops: Number(values.maxStops),
         });
-        response.type('html').send(connectionSearchPage({ values, result }));
+        response.type('html').send(
+          connectionSearchPage({
+            values,
+            result,
+            originIata: origin,
+            destinationIata: destination,
+            originLabel: airportLabel(airports, origin),
+            destinationLabel: airportLabel(airports, destination),
+          }),
+        );
       } catch (error) {
         if (error instanceof ValidationError) {
           response.status(422).type('html').send(connectionSearchPage({ values, error: error.message }));
@@ -1099,6 +1108,11 @@ export function createApp(dependencies: AppDependencies): Express {
       const airportText = single(body.airport);
       const date = single(body.date) || new Date().toISOString().slice(0, 10);
       const force = body.force === 'on';
+      const requestedReturnTo = single(body.returnTo);
+      const returnTo =
+        requestedReturnTo.startsWith('/') && !requestedReturnTo.startsWith('//')
+          ? requestedReturnTo
+          : undefined;
       try {
         const code = resolveAirportText(directory, airportText, 'Flughafen');
         const report = await networkImporter.import(code, date, force);
@@ -1113,11 +1127,29 @@ export function createApp(dependencies: AppDependencies): Express {
         });
         const networkConnections = await connectionsListFor(code);
         response.type('html').send(
-          networkPage({ airportText, date, force, connections: networkConnections, report }),
+          networkPage({
+            airportText,
+            date,
+            force,
+            connections: networkConnections,
+            report,
+            ...(returnTo ? { returnTo } : {}),
+          }),
         );
       } catch (error) {
         if (error instanceof ValidationError) {
-          response.status(422).type('html').send(networkPage({ airportText, date, connections: [], error: error.message }));
+          response
+            .status(422)
+            .type('html')
+            .send(
+              networkPage({
+                airportText,
+                date,
+                connections: [],
+                ...(returnTo ? { returnTo } : {}),
+                error: error.message,
+              }),
+            );
           return;
         }
         throw error;

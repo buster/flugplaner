@@ -52,4 +52,5 @@ flowchart LR
 | FIDS | AeroDataBox `/flights/airports/iata/{code}/{from}/{to}`, 12h-Fenster | eingehend |
 | Stopover-Daten | HTTP GET/POST `/stopover-patterns`, liest aktive Wochenmuster, schreibt nichts | eingehend |
 | Verbindungssuche | HTTP GET `/connection-search`, liest aktive Flugverbindungen, schreibt nichts | eingehend |
+| Netzwerk erweitern | POST `/network/import` aus der Verbindungssuche und je Direktziel der Netzwerkseite | eingehend |
 | Flugdaten-Quelle | noch nicht angebunden (spaeterer Change) | spaeter ausgehend |

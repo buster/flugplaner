@@ -108,3 +108,10 @@
 48. **Ausblenden:** Nairobi erscheint nicht in der Halbweg-Tabelle, wenn keine Verbindung im Bestand liegt.
 49. **Hinweis:** Die Seite nennt die Anzahl der ausgeblendeten Halbweg-Drehkreuze.
 50. **Verbindung:** Doha bleibt sichtbar, wenn beide Legs als Verbindung vorliegen.
+
+## Zusaetzliche Szenarien (Netzwerk erkunden)
+
+51. **Suchangebot:** BER-CHC ohne Treffer zeigt `Netzwerk erweitern` und den CHC-Knopf.
+52. **Import aus der Suche:** Der CHC-Import zeigt die Direktziele inklusive Sydney und den Ruecklink.
+53. **Direktziel:** Die Doha-Zeile der Netzwerkseite traegt den Knopf `Netzwerk laden`.
+54. **Rekursion:** Der SYD-Import von der CHC-Seite zeigt die Ziele ab SYD inklusive Melbourne.

@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
+import { join } from 'node:path';
 import type { ExternalRequestBudget } from './flight-search-service.js';
 import type { AirportConnection, FlightInventoryStore, HubDirectory } from '../domain/types.js';
 
@@ -83,7 +84,11 @@ export class RouteNetworkImporter {
     let payload: { routes?: RouteRecord[] };
     try {
       if (this.fixturePath) {
-        payload = JSON.parse(await readFile(this.fixturePath, 'utf8')) as { routes?: RouteRecord[] };
+        const fixtureStat = await stat(this.fixturePath);
+        const fixtureFile = fixtureStat.isDirectory()
+          ? join(this.fixturePath, `${airport.iata}.json`)
+          : this.fixturePath;
+        payload = JSON.parse(await readFile(fixtureFile, 'utf8')) as { routes?: RouteRecord[] };
       } else {
         const response = await fetch(
           `${this.baseUrl}/airports/iata/${airport.iata}/stats/routes/daily/${dateLocal}`,
