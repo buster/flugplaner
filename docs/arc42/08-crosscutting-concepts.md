@@ -66,3 +66,7 @@ Identitaet ist das Flughafenpaar (Start, Ziel), nicht die Airline. Eine Zeile da
 ## Flughafenverzeichnis und Suche
 
 Der Import filtert `iata_code` gesetzt, `scheduled_service=yes` und `type=large_airport`. Die Datei wird atomar geschrieben; das Verzeichnis tauscht danach seine Daten im Speicher. Die Suche ist serverseitig (IATA, Stadt, Land, Limit 20, maximal 50) und die einzige Quelle fuer die Trefferlisten. Die Formularaufloesung akzeptiert `Stadt (IATA)`, einen IATA-Code oder einen exakten Stadtnamen; mehrdeutige Staedte werden abgelehnt.
+
+## Flughafen-Datensatz
+
+Gespeicherte Felder: IATA, Stadt (`municipality`), Land (`iso_country`), Koordinaten, Name, Region (`iso_region`), Kontinent, Hoehe, `ident`, ICAO, Homepage, Wikipedia, Keywords, Typ und Scheduled-Service. Alle Zusatzfelder sind optional; bestehende Eintraege ohne sie bleiben gueltig. Links werden nur als HTTP/HTTPS gerendert.

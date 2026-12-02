@@ -32,7 +32,30 @@ function parseAirport(file: string, raw: unknown, index: number): Airport {
   if (typeof entry.hub !== 'boolean') {
     fail(file, `Eintrag ${iata} hat kein Hub-Kennzeichen`);
   }
-  return { iata, city, country, lat, lon, hub: entry.hub };
+  const optionalText = (key: string): string | undefined => {
+    const value = entry[key];
+    return typeof value === 'string' && value.trim().length > 0 ? value : undefined;
+  };
+  const elevation = entry.elevationFt;
+  return {
+    iata,
+    city,
+    country,
+    lat,
+    lon,
+    hub: entry.hub,
+    ...(optionalText('name') ? { name: optionalText('name') } : {}),
+    ...(optionalText('region') ? { region: optionalText('region') } : {}),
+    ...(optionalText('continent') ? { continent: optionalText('continent') } : {}),
+    ...(typeof elevation === 'number' && Number.isFinite(elevation) ? { elevationFt: elevation } : {}),
+    ...(optionalText('ident') ? { ident: optionalText('ident') } : {}),
+    ...(optionalText('icaoCode') ? { icaoCode: optionalText('icaoCode') } : {}),
+    ...(optionalText('homeLink') ? { homeLink: optionalText('homeLink') } : {}),
+    ...(optionalText('wikipediaLink') ? { wikipediaLink: optionalText('wikipediaLink') } : {}),
+    ...(optionalText('keywords') ? { keywords: optionalText('keywords') } : {}),
+    ...(optionalText('type') ? { type: optionalText('type') } : {}),
+    ...(typeof entry.scheduledService === 'boolean' ? { scheduledService: entry.scheduledService } : {}),
+  };
 }
 
 export class StaticHubDirectory implements HubDirectory {

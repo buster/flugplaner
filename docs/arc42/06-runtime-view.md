@@ -209,3 +209,17 @@ sequenceDiagram
     W->>D: search(q)
     D-->>W: Treffer
 ```
+
+## Flughafensuche mit Detailfeldern
+
+```mermaid
+sequenceDiagram
+    actor B as Betreiber
+    participant W as WebApp
+    participant D as StaticHubDirectory
+
+    B->>W: GET /settings/airports?q=Test
+    W->>D: search(q, 50)
+    D-->>W: Treffer mit Name, Region, Land, Hoehe, Links
+    W-->>B: Ergebnistabelle
+```

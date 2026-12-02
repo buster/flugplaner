@@ -21,3 +21,13 @@ Then(
     await expect(this.page.getByLabel('Startort')).toHaveValue('Test City (TST)');
   },
 );
+
+Then(
+  'zeigt die Flughafensuche Region {string} und den Link {string} fuer Test City',
+  async function (region, link) {
+    await this.page.goto('/settings/airports?q=Test%20City');
+    const row = this.page.getByRole('row', { name: /Test City/ });
+    await expect(row).toContainText(region);
+    await expect(row.getByRole('link', { name: 'Homepage' })).toHaveAttribute('href', link);
+  },
+);

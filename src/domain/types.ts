@@ -5,6 +5,17 @@ export interface Airport {
   lat: number;
   lon: number;
   hub: boolean;
+  name?: string;
+  region?: string;
+  continent?: string;
+  elevationFt?: number;
+  ident?: string;
+  icaoCode?: string;
+  homeLink?: string;
+  wikipediaLink?: string;
+  keywords?: string;
+  type?: string;
+  scheduledService?: boolean;
 }
 
 export interface StopoverApproval {

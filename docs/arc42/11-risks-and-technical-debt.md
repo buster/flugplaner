@@ -20,3 +20,5 @@
 
 | Import haengt von OurAirports ab | `src/app/airport-directory-importer.ts` | Ohne Netzwerk oder bei CSV-Aenderungen schlaegt der Import fehl. | Der Bericht zeigt den Fehler, der Bestand bleibt unveraendert; die 45 Fallback-Flughaefen bleiben nutzbar. |
 | Grosse Trefferlisten bei kurzen Suchbegriffen | `/airports/search` | Ein einbuchstabiger Begriff kann viele Treffer liefern. | Limit 20, maximal 50; die Trefferliste ist begrenzt und scrollbar. |
+
+| Externe Links koennen veralten | `data/airports.json`, Directory-Tabelle | Homepage und Wikipedia-Link stammen aus der CSV und werden nicht geprueft. | Die Tabelle zeigt sie nur an; eine Linkpruefung ist nicht Teil des Imports. |

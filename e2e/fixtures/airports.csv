@@ -1,5 +1,5 @@
 "id","ident","type","name","latitude_deg","longitude_deg","elevation_ft","continent","iso_country","iso_region","municipality","scheduled_service","icao_code","iata_code","gps_code","local_code","home_link","wikipedia_link","keywords"
-1,"TST","large_airport","Test International Airport",10.0,20.0,0,"EU","DE","DE-BE","Test City","yes","EDT1","TST","EDT1","TST",,,
+1,"TST","large_airport","Test International Airport",10.0,20.0,0,"EU","DE","DE-BE","Test City","yes","EDT1","TST","EDT1","TST","https://example.org/test","https://example.org/wiki/TST",
 2,"TSA","large_airport","Alpha International Airport",11.0,21.0,0,"EU","DE","DE-BE","Alpha City","yes","EDT2","TSA","EDT2","TSA",,,
 3,"TSB","large_airport","Beta International Airport",12.0,22.0,0,"EU","DE","DE-BE","Beta City","yes","EDT3","TSB","EDT3","TSB",,,
 4,"TSM","medium_airport","Medium International Airport",13.0,23.0,0,"EU","DE","DE-BE","Medium City","yes","EDT4","TSM","EDT4","TSM",,,

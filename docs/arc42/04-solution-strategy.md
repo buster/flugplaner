@@ -25,3 +25,5 @@
 
 - **UI-Import und Reload:** Der Betreiber startet den OurAirports-Import im UI; die Anwendung filtert grosse planmaessige Flughaefen mit IATA-Code, mischt sie mit dem Bestand, schreibt atomar und laedt das Verzeichnis ohne Neustart neu. Bestehende Hub-Kennzeichen bleiben.
 - **Serverseitige Flughafensuche:** Ein JSON-Endpunkt sucht in IATA, Stadt und Land; die Formulare nutzen ihn per progressive Enhancement. Die Suche bleibt der Ort fuer spaetere komplexe Filter.
+
+- **Vollstaendiger Flughafen-Datensatz:** Der Import uebernimmt Name, Region, Kontinent, Hoehe, Ident/ICAO, Homepage, Wikipedia, Keywords, Typ und Scheduled-Service als optionale Felder. Die Directory-Seite zeigt sie in einer serverseitigen Ergebnistabelle.

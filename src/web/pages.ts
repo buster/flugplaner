@@ -1048,9 +1048,53 @@ export function connectionsPage(params: {
   );
 }
 
+function safeLink(url: string | undefined, label: string): string {
+  if (!url) {
+    return '';
+  }
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      return '';
+    }
+  } catch {
+    return '';
+  }
+  return html`<a href="${url}" rel="noreferrer">${label}</a>`;
+}
+
+function airportResults(results: Airport[], query: string): string {
+  if (query.trim().length === 0) {
+    return '';
+  }
+  if (results.length === 0) {
+    return html`<p class="muted">Keine Treffer fuer ${query}.</p>`;
+  }
+  const rows = results
+    .map(
+      (airport) => html`<tr>
+      <td data-label="IATA">${airport.iata}</td>
+      <td data-label="Name">${airport.name ?? airport.city}</td>
+      <td data-label="Stadt">${airport.city}</td>
+      <td data-label="Region">${airport.region ?? '-'}</td>
+      <td data-label="Land">${airport.country}</td>
+      <td data-label="Hoehe">${airport.elevationFt === undefined ? '-' : `${airport.elevationFt} ft`}</td>
+      <td data-label="Links">${raw(safeLink(airport.homeLink, 'Homepage'))}${airport.homeLink && airport.wikipediaLink ? raw(' | ') : raw('')}${raw(safeLink(airport.wikipediaLink, 'Wikipedia'))}</td>
+    </tr>`,
+    )
+    .join('');
+  return html`<table>
+    <caption>Treffer</caption>
+    <thead><tr><th scope="col">IATA</th><th scope="col">Name</th><th scope="col">Stadt</th><th scope="col">Region</th><th scope="col">Land</th><th scope="col">Hoehe</th><th scope="col">Links</th></tr></thead>
+    <tbody>${raw(rows)}</tbody>
+  </table>`;
+}
+
 export function airportDirectoryPage(params: {
   total: number;
   hubs: number;
+  query?: string;
+  results?: Airport[];
   report?: { created: number; updated: number; total: number; hubs: number; error?: string };
 }): string {
   const report = params.report
@@ -1066,6 +1110,14 @@ export function airportDirectoryPage(params: {
   <form method="post" action="/settings/airports">
     <div class="actions"><button class="primary" type="submit">Flughaefen importieren</button></div>
   </form>
-  <p class="help">Der Import laedt die CSV, behaelt bestehende Hubs und ergaenzt neue Flughaefen ohne Hub-Kennzeichen.</p>`,
+  <p class="help">Der Import laedt die CSV, behaelt bestehende Hubs und ergaenzt neue Flughaefen ohne Hub-Kennzeichen.</p>
+  <h2>Flughafen suchen</h2>
+  <form method="get" action="/settings/airports">
+    <div class="field"><label for="q">Suche</label>
+      <input id="q" name="q" value="${params.query ?? ''}">
+      <span class="help">IATA-Code, Stadt oder Land.</span></div>
+    <div class="actions"><button class="secondary" type="submit">Suchen</button></div>
+  </form>
+  ${raw(airportResults(params.results ?? [], params.query ?? ''))}`,
   );
 }

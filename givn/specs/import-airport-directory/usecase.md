@@ -28,6 +28,7 @@
 - **R4:** Die Datei wird atomar geschrieben; danach laedt das Verzeichnis neu, ohne Prozessneustart.
 - **R5:** Der Bericht nennt neu, aktualisiert, gesamt, Hubs und Fehler. Ein Fehler laesst den Bestand unveraendert.
 - **R6:** Jedes Formularfeld fuer Flughaefen nutzt die serverseitige Suche; die Eingabe `Stadt (IATA)` oder `IATA` wird serverseitig aufgeloest.
+- **R7:** Der Import speichert neben IATA, Stadt, Land und Koordinaten auch Name, Region (`iso_region`), Kontinent, Hoehe, `ident`, ICAO-Code, Homepage, Wikipedia-Link, Keywords, Typ und Scheduled-Service. Die Felder sind optional; bestehende Eintraege ohne sie bleiben gueltig.
 
 ## Examples
 

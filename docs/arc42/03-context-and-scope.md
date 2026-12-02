@@ -45,5 +45,5 @@ flowchart LR
 | Stopover-Verbindungsstatus | liest den aktiven Flugbestand beim Anzeigen der Vorschlaege | lesend |
 | Verbindungsliste | HTTP-Formular `/connections`, speichert in `flight-inventory.json` | eingehend |
 | Flughafenverzeichnis | OurAirports-CSV (HTTPS) oder lokale Datei, schreibt `airports.json` | eingehend |
-| Flughafensuche | HTTP GET `/airports/search` | eingehend |
+| Flughafensuche | HTTP GET `/airports/search`; Ergebnistabelle unter `/settings/airports?q=` | eingehend |
 | Flugdaten-Quelle | noch nicht angebunden (spaeterer Change) | spaeter ausgehend |

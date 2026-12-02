@@ -29,6 +29,31 @@ Then('enthaelt das Verzeichnis nur den grossen planmaessigen Flughafen', functio
   assert.equal(this.directory.find('TSC'), undefined);
 });
 
+When('die Anwendung eine CSV mit Name, Region, Hoehe und Links importiert', async function () {
+  const csvPath = path.join(this.dataDir, 'import-fields.csv');
+  await writeFile(
+    csvPath,
+    [
+      HEADER,
+      '1,"TST","large_airport","Test International",10,20,123,"EU","DE","DE-BE","Test City","yes","EDT1","TST","EDT1","TST","https://example.org/test","https://example.org/wiki/TST",',
+    ].join('\n'),
+    'utf8',
+  );
+  await this.importer.import(csvPath);
+});
+
+Then(
+  'traegt der Flughafen Test City den Namen {string}, die Region {string} und den Link {string}',
+  function (name, region, link) {
+    const airport = this.directory.find('TST');
+    assert.ok(airport);
+    assert.equal(airport.name, name);
+    assert.equal(airport.region, region);
+    assert.equal(airport.homeLink, link);
+    assert.equal(airport.elevationFt, 123);
+  },
+);
+
 When('die Anwendung eine CSV ohne den bisherigen Hub Doha importiert', async function () {
   const csvPath = path.join(this.dataDir, 'import-hub.csv');
   await writeFile(

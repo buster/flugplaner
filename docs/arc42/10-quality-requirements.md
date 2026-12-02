@@ -54,3 +54,7 @@
 19. **Import:** Drei grosse planmaessige Flughaefen werden importiert; ein mittlerer und ein geschlossener fehlen danach.
 20. **Hub-Erhalt:** Eine CSV ohne Doha laesst Doha mit `hub=true` im Verzeichnis.
 21. **Suche:** `Test City` liefert `Test City (TST)` und fuellt das Startortfeld.
+
+## Zusaetzliches Szenario (Flughafenfelder)
+
+22. **Feldpersistenz:** Ein Import mit Name, Region, Hoehe und Homepage speichert `Test International`, `DE-BE`, `123 ft` und `https://example.org/test`; die Directory-Suche zeigt Region und Link.

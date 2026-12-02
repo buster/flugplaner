@@ -821,8 +821,17 @@ export function createApp(dependencies: AppDependencies): Express {
 
   app.get(
     '/settings/airports',
-    handle(async (_request, response) => {
-      response.type('html').send(airportDirectoryPage({ total: directory.all().length, hubs: directory.hubs().length }));
+    handle(async (request, response) => {
+      const q = queryText(request, 'q');
+      const results = q.trim().length > 0 ? directory.search(q, 50) : [];
+      response.type('html').send(
+        airportDirectoryPage({
+          total: directory.all().length,
+          hubs: directory.hubs().length,
+          query: q,
+          results,
+        }),
+      );
     }),
   );
 
@@ -841,6 +850,9 @@ export function createApp(dependencies: AppDependencies): Express {
       iata: airport.iata,
       city: airport.city,
       country: airport.country,
+      name: airport.name ?? airport.city,
+      region: airport.region ?? '',
+      continent: airport.continent ?? '',
       label: `${airport.city} (${airport.iata})`,
     }));
     response.json({ airports });

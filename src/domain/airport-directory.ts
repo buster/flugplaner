@@ -63,7 +63,26 @@ export function selectInternationalAirports(rows: CsvRow[]): Airport[] {
     if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
     const city = (row.municipality ?? '').trim() || (row.name ?? '').trim() || iata;
     const country = (row.iso_country ?? '').trim();
-    byIata.set(iata, { iata, city, country, lat, lon, hub: false });
+    const elevation = Number(row.elevation_ft);
+    byIata.set(iata, {
+      iata,
+      city,
+      country,
+      lat,
+      lon,
+      hub: false,
+      ...(row.name ? { name: row.name } : {}),
+      ...(row.iso_region ? { region: row.iso_region } : {}),
+      ...(row.continent ? { continent: row.continent } : {}),
+      ...(Number.isFinite(elevation) ? { elevationFt: elevation } : {}),
+      ...(row.ident ? { ident: row.ident } : {}),
+      ...(row.icao_code ? { icaoCode: row.icao_code } : {}),
+      ...(row.home_link ? { homeLink: row.home_link } : {}),
+      ...(row.wikipedia_link ? { wikipediaLink: row.wikipedia_link } : {}),
+      ...(row.keywords ? { keywords: row.keywords } : {}),
+      ...(row.type ? { type: row.type } : {}),
+      scheduledService: (row.scheduled_service ?? '').toLowerCase() === 'yes',
+    });
   }
   return [...byIata.values()].sort((a, b) => a.iata.localeCompare(b.iata));
 }
