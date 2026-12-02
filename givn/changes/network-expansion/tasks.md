@@ -23,8 +23,11 @@ Owning use case: `givn/specs/import-route-network/usecase.md`.
 - [x] **Netzwerkseite bietet Ladeknopf je Direktziel**
   - Design constraints: BER-DOH-Verbindung, Doha-Zeile mit `Netzwerk laden`.
   - [x] COMMIT: ccbb3c4 -- Batch: network-expansion
+- [x] **Externer Ruecklink wird nicht uebernommen**
+  - Design constraints: `returnTo` nur lokale Pfade; externe URL wird nicht verlinkt.
+  - [x] COMMIT: IMPLEMENTATION -- Batch: network-expansion-guard
 
 ## Result
 
-- `verify.command`: 2 non-E2E scenarios, 2 passed.
+- `verify.command`: 3 non-E2E scenarios, 3 passed.
 - `verify.e2e_command`: 2 E2E scenarios, 2 passed.

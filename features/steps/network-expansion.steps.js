@@ -21,6 +21,24 @@ function appFor(world) {
   });
 }
 
+async function postPage(world, path, body) {
+  const app = appFor(world);
+  const server = await new Promise((resolve) => {
+    const started = app.listen(0, '127.0.0.1', () => resolve(started));
+  });
+  const port = server.address().port;
+  try {
+    const response = await fetch(`http://127.0.0.1:${port}${path}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(body),
+    });
+    return { status: response.status, text: await response.text() };
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
+}
+
 async function getPage(world, path) {
   const app = appFor(world);
   const server = await new Promise((resolve) => {
@@ -66,3 +84,21 @@ Then(
     assert.ok(this.networkPage.text.includes(label));
   },
 );
+
+When(
+  'der Betreiber einen externen Ruecklink beim Netzwerkimport sendet',
+  async function () {
+    this.networkExternal = await postPage(this, '/network/import', {
+      airport: 'Berlin (BER)',
+      date: '2027-02-15',
+      returnTo: 'https://evil.example/pfad',
+    });
+  },
+);
+
+Then('zeigt die Netzwerkseite keinen externen Ruecklink', function () {
+  assert.equal(this.networkExternal?.status, 200);
+  assert.ok(this.networkExternal.text.includes('Abfragekontingent erschoepft'));
+  assert.equal(this.networkExternal.text.includes('https://evil.example'), false);
+  assert.equal(this.networkExternal.text.includes('Zurueck zur Verbindungssuche'), false);
+});

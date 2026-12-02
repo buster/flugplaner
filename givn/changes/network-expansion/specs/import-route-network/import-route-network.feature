@@ -26,3 +26,8 @@ Feature: Netzwerk erkunden
     Given die Verbindung Berlin nach Doha existiert
     When der Betreiber die Netzwerkseite fuer Berlin aufruft
     Then zeigt die Netzwerkseite fuer Doha den Knopf "Netzwerk laden"
+
+  @givn.added
+  Scenario: Externer Ruecklink wird nicht uebernommen
+    When der Betreiber einen externen Ruecklink beim Netzwerkimport sendet
+    Then zeigt die Netzwerkseite keinen externen Ruecklink
