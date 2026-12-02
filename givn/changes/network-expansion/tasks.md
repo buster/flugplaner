@@ -25,7 +25,7 @@ Owning use case: `givn/specs/import-route-network/usecase.md`.
   - [x] COMMIT: ccbb3c4 -- Batch: network-expansion
 - [x] **Externer Ruecklink wird nicht uebernommen**
   - Design constraints: `returnTo` nur lokale Pfade; externe URL wird nicht verlinkt.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: network-expansion-guard
+  - [x] COMMIT: 89d9593 -- Batch: network-expansion-guard
 
 ## Result
 
