@@ -155,6 +155,8 @@ function layout(title: string, body: string): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c2d4d">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>${title} - Flugplaner</title>
 <style>${raw(STYLES)}</style>
 </head>

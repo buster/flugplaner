@@ -10,6 +10,7 @@ import type { AirportConnectionEditing } from '../app/airport-connection-service
 import type { AirportDirectoryImporter } from '../app/airport-directory-importer.js';
 import type { BerDestinationsImporter } from '../app/ber-destinations-importer.js';
 import { resolveAirportList, resolveAirportText } from './airports.js';
+import { FAVICON_SVG } from './favicon.js';
 import { ONE_CITY_WARNING, type StopoverSelection } from '../app/stopover-selector.js';
 import {
   defaultFormValues,
@@ -222,6 +223,14 @@ export function createApp(dependencies: AppDependencies): Express {
 
   app.get('/healthz', (_request, response) => {
     response.type('text/plain').send('ok');
+  });
+
+  app.get('/favicon.svg', (_request, response) => {
+    response.type('image/svg+xml').set('Cache-Control', 'public, max-age=604800').send(FAVICON_SVG);
+  });
+
+  app.get('/favicon.ico', (_request, response) => {
+    response.redirect(308, '/favicon.svg');
   });
 
   app.get(
