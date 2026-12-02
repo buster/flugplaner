@@ -2,7 +2,7 @@
 
 <!-- givn:begin:coverage-badge -->
 [![Line Coverage: 84%](https://img.shields.io/badge/line%20coverage-84%25-brightgreen)](coverage/cobertura-coverage.xml)
-[![Branch Coverage: 74%](https://img.shields.io/badge/branch%20coverage-74%25-brightgreen)](coverage/cobertura-coverage.xml)
+[![Branch Coverage: 75%](https://img.shields.io/badge/branch%20coverage-75%25-brightgreen)](coverage/cobertura-coverage.xml)
 <!-- givn:end:coverage-badge -->
 
 Persoenlicher Planer fuer Familien-Fernreisen mit mehrtaegigen Zwischenstopps. Die Webanwendung speichert einen `Reiseplan` (Startort, Reisezeitraum, Personenzahl, Zielkandidaten, Stopover-Regeln) und schlaegt fuer jeden Zielkandidaten Drehkreuze ungefaehr auf halber Strecke zur Freigabe vor.
@@ -119,8 +119,8 @@ Proprietary. All rights reserved; no license is granted.
 
 Merged report: [coverage/cobertura-coverage.xml](coverage/cobertura-coverage.xml)
 
-Line coverage: 84% (5521/6546)
-Branch coverage: 74% (961/1300)
+Line coverage: 84% (5601/6632)
+Branch coverage: 75% (1002/1334)
 
 Reproduce the result:
 
