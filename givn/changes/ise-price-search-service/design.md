@@ -82,8 +82,8 @@ The permanent corpus is the acceptance:
 
 | Capability | Step definition file | Permanent merge target |
 |---|---|---|
-| `search-flight-prices` | `features/steps/search-flight-prices.steps.js` (retained component steps) | same file |
-| `search-flight-prices` | `e2e/steps/search-flight-prices.steps.js` (retained E2E steps) | same file |
+| `search-flight-prices` | `features/steps/search-flight-prices.steps.js` | same file |
+| `search-flight-prices` | `e2e/steps/search-flight-prices.steps.js` | same file |
 
 No new step file is created; the rebuild reuses the frozen component and E2E tests.
 

@@ -96,7 +96,7 @@ No new scenarios; `givn lint` is clean.
 
 ## README impact
 
-README-IMPACT: none - rebuild without behavior change
+README-IMPACT: none
 
 ## Sign-off
 
