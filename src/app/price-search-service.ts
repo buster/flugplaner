@@ -1,3 +1,9 @@
+import type {
+  PriceCacheEntry,
+  PriceProviderUsage,
+  PriceState,
+  PriceStateStore,
+} from '../adapters/file-price-state-store.js';
 import { currentMonth } from '../domain/flight-search.js';
 import {
   cheapestTotal,
@@ -11,11 +17,17 @@ import {
   type PriceSearchInput,
   type PriceSearchResult,
 } from '../domain/price-search.js';
-import type { PriceState, PriceStateStore } from '../adapters/file-price-state-store.js';
 
-export interface PriceSearchOptions {
+const PROVIDER_IDS: PriceProviderId[] = ['serpapi', 'ignav'];
+const CACHE_MISS = 'Noch keine Preise geladen';
+
+export interface PriceSearchServiceOptions {
   cacheHours: number;
   limits: Record<PriceProviderId, number>;
+}
+
+function selectedProviderIds(input: PriceSearchInput): PriceProviderId[] {
+  return [...new Set(input.providers)];
 }
 
 function cacheKey(provider: PriceProviderId, leg: PriceLeg, input: PriceSearchInput): string {
@@ -34,124 +46,113 @@ function cacheKey(provider: PriceProviderId, leg: PriceLeg, input: PriceSearchIn
   ].join('|');
 }
 
+function errorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
 export class PriceSearchService {
   constructor(
     private readonly providers: FlightPriceProvider[],
     private readonly stateStore: PriceStateStore,
-    private readonly options: PriceSearchOptions,
+    private readonly options: PriceSearchServiceOptions,
   ) {}
-
-  private findProvider(id: PriceProviderId): FlightPriceProvider | undefined {
-    return this.providers.find((provider) => provider.id === id);
-  }
-
-  private resetPeriodIfNeeded(state: PriceState): boolean {
-    const periodStart = `${currentMonth()}-01`;
-    let changed = false;
-    for (const id of ['serpapi', 'ignav'] as const) {
-      if (!state.providers[id] || state.providers[id].periodStart !== periodStart) {
-        state.providers[id] = { used: 0, periodStart };
-        changed = true;
-      }
-    }
-    return changed;
-  }
-
-  private quotaStatus(state: PriceState, id: PriceProviderId): PriceQuotaStatus {
-    const used = state.providers[id]?.used ?? 0;
-    const max = this.options.limits[id];
-    return { used, max, remaining: Math.max(0, max - used) };
-  }
-
-  private quotaState(state: PriceState): Record<PriceProviderId, PriceQuotaStatus> {
-    return {
-      serpapi: this.quotaStatus(state, 'serpapi'),
-      ignav: this.quotaStatus(state, 'ignav'),
-    };
-  }
-
-  private isFresh(fetchedAt: string): boolean {
-    const at = Date.parse(fetchedAt);
-    return Number.isFinite(at) && Date.now() - at < this.options.cacheHours * 3_600_000;
-  }
 
   async quota(): Promise<Record<PriceProviderId, PriceQuotaStatus>> {
     const state = await this.stateStore.load();
-    if (this.resetPeriodIfNeeded(state)) {
+    if (this.resetMonthlyUsage(state)) {
       await this.stateStore.save(state);
     }
-    return this.quotaState(state);
+    return this.quotaFrom(state);
   }
 
   async search(input: PriceSearchInput): Promise<PriceSearchResult> {
     validatePriceSearchInput(input);
     const state = await this.stateStore.load();
-    this.resetPeriodIfNeeded(state);
+    if (this.resetMonthlyUsage(state)) {
+      await this.stateStore.save(state);
+    }
 
+    const now = Date.now();
     const legs: PriceLegResult[] = [];
-    const globalErrors: string[] = [];
+    const errors = new Set<string>();
     let requestedCount = 0;
     let cachedCount = 0;
 
     for (const leg of input.legs) {
       const offers: PriceOffer[] = [];
-      const errors: string[] = [];
-      let usedProviders = 0;
+      const legErrors = new Set<string>();
+      const selected = selectedProviderIds(input);
       let cachedProviders = 0;
+      let knownProviders = 0;
 
-      for (const id of input.providers) {
-        const provider = this.findProvider(id);
-        if (!provider) {
+      for (const provider of this.providers) {
+        if (!selected.includes(provider.id)) {
           continue;
         }
-        const key = cacheKey(id, leg, input);
+        knownProviders += 1;
+        const key = cacheKey(provider.id, leg, input);
         const cached = state.cache[key];
 
-        if (!input.force && cached && this.isFresh(cached.fetchedAt)) {
-          offers.push(...cached.offers);
-          usedProviders += 1;
+        if (!input.force && this.isFresh(cached, now)) {
+          offers.push(...this.usableOffers(cached.offers, input));
           cachedProviders += 1;
           continue;
         }
 
         if (!provider.isConfigured()) {
-          const message = `${provider.label} ist nicht konfiguriert`;
-          errors.push(message);
-          globalErrors.push(message);
+          legErrors.add(`${provider.label} ist nicht konfiguriert`);
           continue;
         }
 
-        if (this.quotaStatus(state, id).remaining <= 0) {
-          const message = `${provider.label}-Kontingent erschoepft`;
-          errors.push(message);
-          globalErrors.push(message);
+        const usage = this.usageFor(state, provider.id);
+        const limit = this.options.limits[provider.id];
+        if (usage.used >= limit) {
+          legErrors.add(`${provider.label}-Kontingent erschoepft`);
           continue;
         }
 
-        state.providers[id].used += 1;
+        usage.used += 1;
         await this.stateStore.save(state);
+        requestedCount += 1;
+
         try {
           const fresh = await provider.searchLeg(leg, input);
-          requestedCount += 1;
-          usedProviders += 1;
-          offers.push(...fresh);
-          state.cache[key] = { fetchedAt: new Date().toISOString(), offers: fresh };
+          state.cache[key] = {
+            fetchedAt: new Date().toISOString(),
+            offers: fresh,
+          };
           await this.stateStore.save(state);
+          offers.push(...this.usableOffers(fresh, input));
         } catch (error) {
-          state.providers[id].used = Math.max(0, state.providers[id].used - 1);
-          const message = error instanceof Error ? error.message : String(error);
-          errors.push(message);
-          globalErrors.push(message);
+          usage.used -= 1;
           await this.stateStore.save(state);
+          legErrors.add(errorMessage(error));
         }
       }
 
-      offers.sort((a, b) => a.priceAmount - b.priceAmount);
-      const cached = usedProviders > 0 && cachedProviders === usedProviders;
+      for (const providerId of selected) {
+        if (!this.providers.some((provider) => provider.id === providerId)) {
+          legErrors.add(`${providerId} ist nicht konfiguriert`);
+        }
+      }
+
+      const sorted = offers.sort((left, right) => left.priceAmount - right.priceAmount);
+      const cached = selected.length > 0
+        && knownProviders === selected.length
+        && cachedProviders === selected.length
+        && legErrors.size === 0;
       if (cached) {
         cachedCount += 1;
       }
-      legs.push({ leg, offers, errors, cached });
+      for (const message of legErrors) {
+        errors.add(message);
+      }
+      legs.push({
+        leg,
+        offers: sorted,
+        errors: [...legErrors],
+        cached,
+      });
     }
 
     return {
@@ -160,49 +161,56 @@ export class PriceSearchService {
       currency: input.currency,
       cachedCount,
       requestedCount,
-      quota: this.quotaState(state),
-      errors: [...new Set(globalErrors)],
+      quota: this.quotaFrom(state),
+      errors: [...errors],
     };
   }
 
   async cachedSearch(input: PriceSearchInput): Promise<PriceSearchResult> {
     validatePriceSearchInput(input);
     const state = await this.stateStore.load();
-    if (this.resetPeriodIfNeeded(state)) {
+    if (this.resetMonthlyUsage(state)) {
       await this.stateStore.save(state);
     }
 
+    const now = Date.now();
     const legs: PriceLegResult[] = [];
+    const errors = new Set<string>();
     let cachedCount = 0;
     let observedAt: string | undefined;
 
     for (const leg of input.legs) {
       const offers: PriceOffer[] = [];
-      const errors: string[] = [];
+      const legErrors = new Set<string>();
+      const selected = selectedProviderIds(input);
       let cachedProviders = 0;
 
-      for (const id of input.providers) {
-        const provider = this.findProvider(id);
-        if (!provider) {
+      for (const providerId of selected) {
+        const entry = state.cache[cacheKey(providerId, leg, input)];
+        if (!this.isFresh(entry, now)) {
+          legErrors.add(CACHE_MISS);
           continue;
         }
-        const cached = state.cache[cacheKey(id, leg, input)];
-        if (cached && this.isFresh(cached.fetchedAt)) {
-          offers.push(...cached.offers);
-          cachedProviders += 1;
-          if (!observedAt || cached.fetchedAt > observedAt) {
-            observedAt = cached.fetchedAt;
-          }
-          continue;
+        offers.push(...this.usableOffers(entry.offers, input));
+        cachedProviders += 1;
+        if (!observedAt || entry.fetchedAt > observedAt) {
+          observedAt = entry.fetchedAt;
         }
-        errors.push(`${provider.label}: Noch keine Preise geladen`);
       }
 
-      offers.sort((a, b) => a.priceAmount - b.priceAmount);
-      if (cachedProviders > 0) {
+      const cached = selected.length > 0 && cachedProviders === selected.length;
+      if (cached) {
         cachedCount += 1;
       }
-      legs.push({ leg, offers, errors, cached: cachedProviders > 0 });
+      for (const message of legErrors) {
+        errors.add(message);
+      }
+      legs.push({
+        leg,
+        offers: offers.sort((left, right) => left.priceAmount - right.priceAmount),
+        errors: [...legErrors],
+        cached,
+      });
     }
 
     return {
@@ -211,9 +219,56 @@ export class PriceSearchService {
       currency: input.currency,
       cachedCount,
       requestedCount: 0,
-      quota: this.quotaState(state),
-      errors: [],
+      quota: this.quotaFrom(state),
+      errors: [...errors],
       ...(observedAt ? { observedAt } : {}),
     };
+  }
+
+  private isFresh(entry: PriceCacheEntry | undefined, now: number): entry is PriceCacheEntry {
+    if (!entry) {
+      return false;
+    }
+    const fetchedAt = Date.parse(entry.fetchedAt);
+    return Number.isFinite(fetchedAt)
+      && now - fetchedAt < this.options.cacheHours * 3_600_000;
+  }
+
+  private usableOffers(offers: PriceOffer[], input: PriceSearchInput): PriceOffer[] {
+    return offers.filter((offer) => offer.stops <= input.maxStopsPerLeg);
+  }
+
+  private resetMonthlyUsage(state: PriceState): boolean {
+    const month = currentMonth();
+    let changed = false;
+    for (const providerId of PROVIDER_IDS) {
+      const usage = state.providers[providerId];
+      if (!usage || typeof usage.periodStart !== 'string' || usage.periodStart.slice(0, 7) !== month) {
+        state.providers[providerId] = {
+          used: 0,
+          periodStart: `${month}-01`,
+        };
+        changed = true;
+      }
+    }
+    return changed;
+  }
+
+  private usageFor(state: PriceState, providerId: PriceProviderId): PriceProviderUsage {
+    return state.providers[providerId];
+  }
+
+  private quotaFrom(state: PriceState): Record<PriceProviderId, PriceQuotaStatus> {
+    const status = {} as Record<PriceProviderId, PriceQuotaStatus>;
+    for (const providerId of PROVIDER_IDS) {
+      const used = state.providers[providerId].used;
+      const max = this.options.limits[providerId];
+      status[providerId] = {
+        used,
+        max,
+        remaining: Math.max(0, max - used),
+      };
+    }
+    return status;
   }
 }
