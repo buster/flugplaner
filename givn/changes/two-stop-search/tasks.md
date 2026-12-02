@@ -13,13 +13,13 @@ Owning use case: `givn/specs/search-connections/usecase.md`.
 
 - [x] **Zwei Stopps ergeben eine Verbindung**
   - Design constraints: BER-AMS, AMS-SIN, SIN-CHC; zweiStopp-Kandidat AMS/SIN auf der Seite.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: two-stop-search
+  - [x] COMMIT: 4dc12f9 -- Batch: two-stop-search
 - [x] **Maximal ein Stopp zeigt keine Zwei-Stopp-Verbindung**
   - Design constraints: maxStops 1 schliesst die Zwei-Stopp-Tabelle aus.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: two-stop-search
+  - [x] COMMIT: 4dc12f9 -- Batch: two-stop-search
 - [x] **Ohne Treffer mit zwei Stopps nennt die Anwendung den Grund**
   - Design constraints: leere Verbindungsliste, Meldung fuer max 2.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: two-stop-search
+  - [x] COMMIT: 4dc12f9 -- Batch: two-stop-search
 
 ## Result
 
