@@ -37,7 +37,15 @@ export async function createPlan(page) {
   return page.url();
 }
 
-export async function approveStopovers(page) {
+export async function approveStopovers(page, planUrl) {
+  await page.goto('/connections');
+  await page
+    .getByLabel('Verbindungen')
+    .fill(
+      'BER-DOH; Qatar Airways\nDOH-BKK; Qatar Airways\nBER-DXB; Emirates\nDXB-BKK; Emirates',
+    );
+  await page.getByRole('button', { name: 'Verbindungen speichern' }).click();
+  await page.goto(planUrl);
   const card = page.locator('.card', { hasText: 'Bangkok (BKK)' });
   await Promise.all([
     page.waitForURL(/\/plans\/[0-9a-f-]+\/stopovers\/BKK$/),
@@ -71,7 +79,7 @@ export async function createSegment(page, segment) {
 
 export async function seedComparison(page) {
   const planUrl = await createPlan(page);
-  await approveStopovers(page);
+  await approveStopovers(page, planUrl);
   for (const segment of SEGMENTS) {
     await createSegment(page, segment);
   }
