@@ -78,3 +78,7 @@ Pro Tabellenzeile werden Stadt, Flughafencodes, Airline und Flugzeit gelesen. Co
 ## Streckennetz-Daten
 
 Jede AeroDataBox-Route speichert Quelle `aerodatabox`, Saison (Sommer/Winter aus dem Stichtag), `seasonDate`, `dailyFlights`, Airline(s) und `lastSeen`. Bestehende gleiche Strecken werden aktualisiert; unbekannte Ziele werden gemeldet. Ein Import verbraucht eine Anfrage aus demselben Monatskontingent wie die Suche.
+
+## Wochenmuster-Daten
+
+FIDS-Fluege werden nach Strecke, Airline und Abflugzeit gruppiert. Die Wochentage stammen aus dem lokalen Abflugdatum; Ankunftszeit, Tageswechsel und Dauer werden aus lokalen und UTC-Zeiten berechnet. Ein Muster traegt Quelle `aerodatabox`, Beispielwoche, Saison und `lastSeen`. Der Cache gilt pro Flughafen und Beispielwoche 7 Tage.

@@ -12,6 +12,7 @@ import { bookingStatus, paidAndOpen } from '../domain/saved-routes.js';
 import { airportDisplay, airportLabel } from './airports.js';
 import type { StopoverProposal } from '../domain/stopover.js';
 import type { StopoverProposalView, StopoverView } from '../app/stopover-selector.js';
+import type { WeeklyPatternReport } from '../app/weekly-pattern-importer.js';
 import { html, raw } from './html.js';
 
 export interface PlanFormValues {
@@ -585,17 +586,23 @@ export function weeklySchedulesPage(params: {
   schedules: WeeklySchedule[];
   airports: Airport[];
   values: WeeklyFormValues;
+  airportText?: string;
+  weekStart?: string;
+  force?: boolean;
+  importReport?: WeeklyPatternReport;
+  importError?: string;
   error?: string;
 }): string {
   const rows = params.schedules
     .map(
       (schedule) => html`<tr>
-      <td data-label="Airline">${schedule.airline}</td>
+      <td data-label="Airline">${schedule.airline}${schedule.source === 'aerodatabox' ? ' (AeroDataBox)' : ''}</td>
       <td data-label="Strecke">${schedule.origin.city} (${schedule.origin.iata}) nach ${schedule.destination.city} (${schedule.destination.iata})</td>
       <td data-label="Wochentage">${schedule.weekdays.map((day) => WEEKDAY_LABELS[day] ?? day).join(', ')}</td>
       <td data-label="Zeiten">${schedule.departureTime} bis ${schedule.arrivalTime}${schedule.arrivalDayOffset > 0 ? ` (+${schedule.arrivalDayOffset})` : ''}</td>
       <td data-label="Dauer">${schedule.durationMinutes} Minuten</td>
       <td data-label="Nachtflug">${schedule.nightFlight ? 'ja' : 'nein'}</td>
+      <td data-label="Zuletzt gesehen">${schedule.lastSeen ? schedule.lastSeen.slice(0, 10) : '-'}</td>
       <td data-label="Bearbeiten"><a href="/weekly-schedules/${schedule.id}/edit">Bearbeiten</a></td>
     </tr>`,
     )
@@ -605,13 +612,33 @@ export function weeklySchedulesPage(params: {
       ? html`<p class="muted">Noch kein aktiver Wochenflugplan.</p>`
       : html`<table>
     <caption>Aktive Wochenflugplaene</caption>
-    <thead><tr><th scope="col">Airline</th><th scope="col">Strecke</th><th scope="col">Wochentage</th><th scope="col">Zeiten</th><th scope="col">Dauer</th><th scope="col">Nachtflug</th><th scope="col"></th></tr></thead>
+    <thead><tr><th scope="col">Airline</th><th scope="col">Strecke</th><th scope="col">Wochentage</th><th scope="col">Zeiten</th><th scope="col">Dauer</th><th scope="col">Nachtflug</th><th scope="col">Zuletzt gesehen</th><th scope="col"></th></tr></thead>
     <tbody>${raw(rows)}</tbody>
   </table>`;
+  const importNotice = params.importReport
+    ? params.importReport.cached
+      ? html`<div class="notice" role="status"><strong>Wochenmuster ${params.importReport.airport} ${params.importReport.weekStart}:</strong> ${params.importReport.message ?? 'Daten sind aktuell; nichts abgerufen.'}</div>`
+      : html`<div class="notice" role="status"><strong>Wochenmuster ${params.importReport.airport} ${params.importReport.weekStart}:</strong> ${params.importReport.created} neu, ${params.importReport.updated} aktualisiert, ${params.importReport.flights} Fluege, ${params.importReport.calls} Fenster.${params.importReport.errors.length > 0 ? html` Fehler: ${params.importReport.errors.join('; ')}` : raw('')}</div>`
+    : '';
+  const importErrorNotice = params.importError
+    ? html`<div class="notice error" role="alert"><strong>Fehler:</strong> ${params.importError}</div>`
+    : '';
   return layout(
     'Wochenflugplaene',
     html`<h1>Wochenflugplaene</h1>
-  <p class="lead">Wiederkehrende Flugtage als Merk- und Suchhilfe.</p>
+  <p class="lead">Wiederkehrende Flugtage als Merk- und Suchhilfe. Beispielwoche aus AeroDataBox importieren: 14 Fenster, 7 Tage je 00:00-11:59 und 12:00-23:59.</p>
+  ${raw(importErrorNotice)}
+  ${raw(importNotice)}
+  <form method="post" action="/weekly-schedules/import">
+    <div class="row">
+      <div class="field"><label for="patternAirport">Flughafen</label>
+        <input id="patternAirport" name="airport" value="${params.airportText ?? ''}" data-airport-input autocomplete="off" required></div>
+      <div class="field"><label for="weekStart">Wochenstart</label>
+        <input id="weekStart" name="weekStart" type="date" value="${params.weekStart ?? ''}" required></div>
+    </div>
+    <div class="field"><span class="check"><input id="patternForce" name="force" type="checkbox" ${params.force ? raw('checked') : raw('')}> <label for="patternForce">Neu abrufen (Cache ignorieren)</label></span></div>
+    <div class="actions"><button class="primary" type="submit">Wochenmuster importieren</button></div>
+  </form>
   ${raw(list)}
   <h2>Wochenflugplan anlegen</h2>
   ${raw(weeklyForm(params.values, params.airports, '/weekly-schedules', 'create', params.error))}`,

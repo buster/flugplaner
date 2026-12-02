@@ -108,6 +108,10 @@ export interface WeeklySchedule {
   durationMinutes: number;
   nightFlight: boolean;
   note: string;
+  source?: 'manual' | 'aerodatabox';
+  weekStart?: string;
+  season?: 'summer' | 'winter' | 'unknown';
+  lastSeen?: string;
   archived: boolean;
 }
 
@@ -180,7 +184,7 @@ export interface AirportConnection {
 export interface ImportLogEntry {
   id: string;
   at: string;
-  type: 'airports' | 'ber' | 'network';
+  type: 'airports' | 'ber' | 'network' | 'weekly';
   subject: string;
   created: number;
   updated: number;

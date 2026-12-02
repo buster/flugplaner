@@ -17,8 +17,9 @@ When(
 Then(
   'meldet die Anwendung {string} und verbraucht keine Anfrage',
   async function (message) {
-    assert.equal(this.lastNetwork?.cached, true);
-    assert.ok(this.lastNetwork?.message?.includes(message));
+    const result = this.lastNetwork ?? this.lastPatterns;
+    assert.equal(result?.cached, true);
+    assert.ok(result?.message?.includes(message));
     assert.equal((await this.search.quota()).used, this.quotaBefore);
   },
 );

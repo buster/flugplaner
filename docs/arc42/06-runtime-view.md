@@ -266,3 +266,24 @@ sequenceDiagram
         I-->>W: Bericht und Netzwerkliste
     end
 ```
+
+## Wochenmuster importieren
+
+```mermaid
+sequenceDiagram
+    actor B as Betreiber
+    participant W as WebApp
+    participant I as WeeklyPatternImporter
+    participant F as FidsProvider
+    participant S as FileFlightInventoryStore
+
+    B->>W: POST /weekly-schedules/import
+    W->>I: import(airport, weekStart)
+    I->>I: Cache, Key, 14 Kontingent pruefen
+    loop 7 Tage x 2 Fenster
+        I->>F: FIDS 12h
+        F-->>I: Fluege
+    end
+    I->>S: Wochenmuster upserten
+    I-->>W: Bericht und Liste
+```

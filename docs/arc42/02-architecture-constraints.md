@@ -12,6 +12,7 @@
 | Keine externen Dienste im Betrieb | Flugdaten kommen ueber einen gekapselten Anbieter mit lokalem deterministischem Zwilling; kein Netzwerkaufruf. |
 | Kontingent vor jedem externen Abruf | Keine Anfrage ohne geprueftes Restkontingent; 0 pausiert. Gilt fuer Suche und Streckennetz. |
 | AeroDataBox nur mit Key | Ohne `AERODATABOX_API_KEY` wird kein Streckennetz abgerufen; der Bericht nennt den Grund. |
+| FIDS maximal 12 Stunden pro Call | Eine Beispielwoche kostet 14 Calls (7 Tage, zwei 12-Stunden-Fenster). |
 
 ## Organisational constraints
 

@@ -16,6 +16,8 @@ import { AirportConnectionService } from '../../dist/app/airport-connection-serv
 import { AirportDirectoryImporter } from '../../dist/app/airport-directory-importer.js';
 import { BerDestinationsImporter } from '../../dist/app/ber-destinations-importer.js';
 import { RouteNetworkImporter } from '../../dist/app/route-network-importer.js';
+import { WeeklyPatternImporter } from '../../dist/app/weekly-pattern-importer.js';
+import { FixtureFidsProvider } from '../../dist/adapters/aerodatabox-fids-provider.js';
 import { StopoverSelector } from '../../dist/app/stopover-selector.js';
 import { RouteComparer } from '../../dist/domain/route-comparison.js';
 import { TravelPlanner } from '../../dist/app/travel-planner.js';
@@ -119,6 +121,13 @@ export class FlugplanerWorld {
       'https://example.invalid',
       'example.invalid',
       path.resolve('e2e/fixtures/aerodatabox-ber.json'),
+    );
+    this.fidsProvider = new FixtureFidsProvider(path.resolve('e2e/fixtures/fids-akl.json'));
+    this.weeklyPatterns = new WeeklyPatternImporter(
+      inventory,
+      this.directory,
+      this.search,
+      this.fidsProvider,
     );
     this.noKeyImporter = new RouteNetworkImporter(
       inventory,

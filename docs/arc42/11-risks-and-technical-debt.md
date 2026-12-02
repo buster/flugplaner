@@ -26,3 +26,5 @@
 | BER-Seitenstruktur kann sich aendern | `src/domain/ber-destinations.ts` | Der Parser findet keine Ziele und meldet einen Fehler; der Bestand bleibt unveraendert. | Ein Fixture-Test deckt das Tabellenformat ab; Aenderungen der Seite erfordern eine Parser-Anpassung. |
 
 | AeroDataBox-Abdeckung und Free-Tier | `route-network-importer.ts` | Nicht jeder Flughafen hat Routendaten; der Free-Tier ist begrenzt. | Der Import meldet leere Antworten und Fehler; das Kontingent begrenzt die Kosten. |
+
+| FIDS-Verfuegbarkeit und 14 Calls | `weekly-pattern-importer.ts` | Eine Woche kostet 14 Units; FIDS-Daten fehlen fuer manche Zeitraeume. | Cache pro Woche, Kontingent vor dem Import, Fehlerbericht; leere Wochen werden gemeldet. |

@@ -44,6 +44,7 @@ async function startServer() {
       BER_DESTINATIONS_SOURCE: path.resolve('e2e', 'fixtures', 'ber-destinations.html'),
       AERODATABOX_API_KEY: 'test',
       AERODATABOX_FIXTURE: path.resolve('e2e', 'fixtures', 'aerodatabox-ber.json'),
+      AERODATABOX_FIDS_FIXTURE: path.resolve('e2e', 'fixtures', 'fids-akl.json'),
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   });

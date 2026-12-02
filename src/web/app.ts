@@ -10,6 +10,7 @@ import type { AirportConnectionEditing } from '../app/airport-connection-service
 import type { AirportDirectoryImporter } from '../app/airport-directory-importer.js';
 import type { BerDestinationsImporter } from '../app/ber-destinations-importer.js';
 import type { RouteNetworkImporter } from '../app/route-network-importer.js';
+import type { WeeklyPatternImporter } from '../app/weekly-pattern-importer.js';
 import { resolveAirportList, resolveAirportText } from './airports.js';
 import { FAVICON_SVG } from './favicon.js';
 import { ONE_CITY_WARNING, type StopoverSelection } from '../app/stopover-selector.js';
@@ -53,6 +54,7 @@ export interface AppDependencies {
   berImporter: BerDestinationsImporter;
   networkImporter: RouteNetworkImporter;
   importLog: ImportLogStore;
+  weeklyPatterns: WeeklyPatternImporter;
   directory: HubDirectory;
 }
 
@@ -221,7 +223,7 @@ function segmentValuesFromBody(body: FormBody, airports: Airport[]) {
 }
 
 export function createApp(dependencies: AppDependencies): Express {
-  const { editing, selection, weekly, segments, comparer, savedRoutes, search, connections, importer, berImporter, networkImporter, importLog, directory } = dependencies;
+  const { editing, selection, weekly, segments, comparer, savedRoutes, search, connections, importer, berImporter, networkImporter, importLog, weeklyPatterns, directory } = dependencies;
   const airports = directory.all();
   const app = express();
   app.use(express.urlencoded({ extended: true }));
@@ -427,11 +429,81 @@ export function createApp(dependencies: AppDependencies): Express {
 
   app.get(
     '/weekly-schedules',
-    handle(async (_request, response) => {
-      const schedules = await weekly.list();
+    handle(async (request, response) => {
+      const airportText = queryText(request, 'airport');
+      const weekStart = queryText(request, 'weekStart');
+      let schedules = await weekly.list();
+      let importError: string | undefined;
+      if (airportText.trim().length > 0) {
+        try {
+          const code = resolveAirportText(directory, airportText, 'Flughafen');
+          schedules = schedules.filter((schedule) => schedule.origin.iata === code);
+        } catch (error) {
+          importError = error instanceof Error ? error.message : String(error);
+          schedules = [];
+        }
+      }
       response.type('html').send(
-        weeklySchedulesPage({ schedules, airports, values: defaultWeeklyValues(airports) }),
+        weeklySchedulesPage({
+          schedules,
+          airports,
+          values: defaultWeeklyValues(airports),
+          airportText,
+          weekStart,
+          ...(importError ? { importError } : {}),
+        }),
       );
+    }),
+  );
+
+  app.post(
+    '/weekly-schedules/import',
+    handle(async (request, response) => {
+      const body = request.body as FormBody;
+      const airportText = single(body.airport);
+      const weekStart = single(body.weekStart);
+      const force = body.force === 'on';
+      try {
+        const code = resolveAirportText(directory, airportText, 'Flughafen');
+        const report = await weeklyPatterns.import(code, weekStart, force);
+        await importLog.append({
+          type: 'weekly',
+          subject: `${code} ${weekStart}`,
+          created: report.created,
+          updated: report.updated,
+          skipped: 0,
+          errors: report.errors,
+          ...(report.cached ? { cached: true } : {}),
+        });
+        const schedules = (await weekly.list()).filter((schedule) => schedule.origin.iata === code);
+        response.type('html').send(
+          weeklySchedulesPage({
+            schedules,
+            airports,
+            values: defaultWeeklyValues(airports),
+            airportText,
+            weekStart,
+            force,
+            importReport: report,
+          }),
+        );
+      } catch (error) {
+        if (error instanceof ValidationError) {
+          response.status(422).type('html').send(
+            weeklySchedulesPage({
+              schedules: [],
+              airports,
+              values: defaultWeeklyValues(airports),
+              airportText,
+              weekStart,
+              force,
+              importError: error.message,
+            }),
+          );
+          return;
+        }
+        throw error;
+      }
     }),
   );
 

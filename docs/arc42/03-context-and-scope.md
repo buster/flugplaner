@@ -49,4 +49,5 @@ flowchart LR
 | BER-Zielliste | HTTPS-Seite ber.berlin-airport.de, Import auf `/connections` | eingehend |
 | AeroDataBox | HTTPS RapidAPI, `/airports/iata/{code}/stats/routes/daily/{date}` | eingehend |
 | Netzwerkseite | `/network`, Import und Anzeige der Direktziele | eingehend |
+| FIDS | AeroDataBox `/flights/airports/iata/{code}/{from}/{to}`, 12h-Fenster | eingehend |
 | Flugdaten-Quelle | noch nicht angebunden (spaeterer Change) | spaeter ausgehend |

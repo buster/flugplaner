@@ -31,3 +31,5 @@
 - **BER-Zielliste als Verbindungsquelle:** Ein Knopf auf der Verbindungsseite laedt die feste BER-Seite, parst die Tabellen und legt BER -> Ziel mit Airline und Flugzeit an. Bestehende Strecken werden aktualisiert; unbekannte Ziele werden gemeldet.
 
 - **Streckennetz-Import:** AeroDataBox liefert Direktziele mit Airlines und durchschnittlichen taeglichen Fluegen. Der Import upsertet `Flugverbindung`en mit Quelle, Saison, Stichtag und `lastSeen`; er verbraucht eine Anfrage aus dem monatlichen Kontingent.
+
+- **Wochenmuster aus FIDS:** 14 Fenster einer Beispielwoche werden zu Wochentagsmustern je Strecke, Airline und Abflugzeit gruppiert und in `Wochenflugplan` upserted. Der Import verbraucht 14 Anfragen und cached pro Flughafen/Woche 7 Tage.

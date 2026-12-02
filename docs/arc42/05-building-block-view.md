@@ -44,6 +44,7 @@ flowchart TB
 | `AirportDirectoryImporter` | CSV laden, filtern, mischen, schreiben, Verzeichnis neu laden | `import-airport-directory` |
 | `BerDestinationsImporter` | BER-Seite laden, parsen, Verbindungen upserten | `import-ber-destinations` |
 | `RouteNetworkImporter` | AeroDataBox-Routen laden, upserten, Kontingent verbrauchen | `import-route-network` |
+| `WeeklyPatternImporter` | 14 FIDS-Fenster laden, Wochentage gruppieren, Wochenflugplaene upserten | `import-weekly-flight-patterns` |
 | `StaticHubDirectory` | Flughaefen halten, suchen, neu laden | `HubDirectory` |
 | `DeterministicFlightDataProvider` | Lokaler Zwilling der Flugdaten-Quelle | `FlightDataProvider` |
 | `main.ts` | Konfiguration lesen, Implementierungen verdrahten, Server starten | Prozesseinstieg |

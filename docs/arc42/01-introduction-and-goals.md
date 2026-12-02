@@ -19,6 +19,7 @@
 14. **Flughafenverzeichnis:** Die internationale Flughafenliste im UI importieren und Flughafenfelder serverseitig durchsuchen.
 15. **BER-Zielliste:** Die BER-Destinationen als Verbindungen ab Berlin mit Airline und Flugzeit importieren.
 16. **Streckennetz:** Direktziele eines Flughafens per AeroDataBox importieren und mit Airline, Frequenz und Saison anzeigen.
+17. **Wochenmuster:** Aus einer Beispielwoche Wochentage und Zeiten je Strecke und Airline importieren.
 
 Die ausfuehrbare Spezifikation ist `givn/specs/`; fuehrend sind `configure-travel-plan`, `select-halfway-stopovers`, `maintain-weekly-flight-schedule`, `record-flight-segment` und `compare-stopover-routes`.
 

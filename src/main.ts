@@ -12,6 +12,8 @@ import { AirportConnectionService } from './app/airport-connection-service.js';
 import { AirportDirectoryImporter } from './app/airport-directory-importer.js';
 import { BerDestinationsImporter } from './app/ber-destinations-importer.js';
 import { RouteNetworkImporter } from './app/route-network-importer.js';
+import { WeeklyPatternImporter } from './app/weekly-pattern-importer.js';
+import { AeroDataBoxFidsProvider, FixtureFidsProvider } from './adapters/aerodatabox-fids-provider.js';
 import { StopoverSelector } from './app/stopover-selector.js';
 import { RouteComparer } from './domain/route-comparison.js';
 import { TravelPlanner } from './app/travel-planner.js';
@@ -46,6 +48,13 @@ async function main(): Promise<void> {
     directory,
     process.env.BER_DESTINATIONS_SOURCE ?? 'https://ber.berlin-airport.de/en/flying/destinations-from-ber.html',
   );
+  const fidsProvider = process.env.AERODATABOX_FIDS_FIXTURE
+    ? new FixtureFidsProvider(process.env.AERODATABOX_FIDS_FIXTURE)
+    : new AeroDataBoxFidsProvider(
+        process.env.AERODATABOX_API_KEY ?? process.env.RAPID_API_KEY ?? '',
+        process.env.AERODATABOX_BASE_URL ?? 'https://aerodatabox.p.rapidapi.com',
+        process.env.AERODATABOX_API_HOST ?? 'aerodatabox.p.rapidapi.com',
+      );
   const importer = new AirportDirectoryImporter(
     directory,
     airportsFile,
@@ -58,6 +67,7 @@ async function main(): Promise<void> {
     directory,
     new DeterministicFlightDataProvider(),
   );
+  const weeklyPatterns = new WeeklyPatternImporter(inventory, directory, search, fidsProvider);
   const networkImporter = new RouteNetworkImporter(
     inventory,
     directory,
@@ -67,7 +77,7 @@ async function main(): Promise<void> {
     process.env.AERODATABOX_API_HOST ?? 'aerodatabox.p.rapidapi.com',
     process.env.AERODATABOX_FIXTURE,
   );
-  const app = createApp({ editing, selection, weekly, segments, comparer, savedRoutes, search, connections, importer, berImporter, networkImporter, importLog, directory });
+  const app = createApp({ editing, selection, weekly, segments, comparer, savedRoutes, search, connections, importer, berImporter, networkImporter, importLog, weeklyPatterns, directory });
 
   const server = app.listen(port, () => {
     console.log(`flugplaner listening on http://127.0.0.1:${port}`);

@@ -70,3 +70,9 @@
 26. **Netzwerkimport:** Berlin liefert Doha und Bangkok mit Airline, 1,4/2,0 taeglichen Fluegen und Saison Sommer.
 27. **Update:** Eine bestehende Berlin-Doha-Verbindung erhaelt Quelle `aerodatabox` und 1,4 taegliche Fluege.
 28. **Key und Kontingent:** Ohne Key oder bei Kontingent 0 wird nichts abgerufen.
+
+## Zusaetzliche Szenarien (Wochenmuster)
+
+29. **14 Fenster:** Ein Import fuer Auckland fragt genau 14 FIDS-Fenster ab.
+30. **Gruppierung:** AKL-DOH erscheint mit Dienstag und Freitag um 18:00 als ein Muster.
+31. **Cache und Kontingent:** Ein frischer Import verbraucht 0; bei 13 Anfragen wird nichts abgerufen.

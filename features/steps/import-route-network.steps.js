@@ -54,6 +54,7 @@ When(
 Then(
   'meldet die Anwendung {string} und ruft nichts ab',
   function (message) {
-    assert.equal(this.lastNetwork?.errors.includes(message), true);
+    const errors = this.lastNetwork?.errors ?? this.lastPatterns?.errors ?? [];
+    assert.equal(errors.includes(message), true);
   },
 );
