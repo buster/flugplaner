@@ -1450,6 +1450,7 @@ export interface PriceSearchFormValues {
   carryOnBags: string;
   checkedBags: string;
   cabinClass: string;
+  maxStopsPerLeg: string;
   providers: string;
   force: boolean;
 }
@@ -1463,6 +1464,7 @@ export function defaultPriceSearchValues(legs: PriceLeg[], dates: string[]): Pri
     carryOnBags: '0',
     checkedBags: '0',
     cabinClass: 'economy',
+    maxStopsPerLeg: '0',
     providers: 'serpapi',
     force: false,
   };
@@ -1517,7 +1519,7 @@ function priceLegResultSection(
       <td data-label="Abflug">${offer.segments[0] ? localDateTime(offer.segments[0].departureLocal) : '-'}</td>
       <td data-label="Ankunft">${offer.segments.length > 0 ? localDateTime(offer.segments[offer.segments.length - 1]?.arrivalLocal ?? '') : '-'}</td>
       <td data-label="Dauer">${durationLabel(offer.durationMinutes)}</td>
-      <td data-label="Stopps">${offer.stops}</td>
+      <td data-label="Verbindungen im Leg">${offer.stops}</td>
       <td data-label="Segmente">${priceOfferFlights(offer)}</td>
     </tr>`,
     )
@@ -1527,7 +1529,7 @@ function priceLegResultSection(
     : '';
   const table = legResult.offers.length > 0
     ? html`<table>
-    <thead><tr><th scope="col">Anbieter</th><th scope="col">Preis</th><th scope="col">Airline</th><th scope="col">Abflug</th><th scope="col">Ankunft</th><th scope="col">Dauer</th><th scope="col">Stopps</th><th scope="col">Segmente</th></tr></thead>
+    <thead><tr><th scope="col">Anbieter</th><th scope="col">Preis</th><th scope="col">Airline</th><th scope="col">Abflug</th><th scope="col">Ankunft</th><th scope="col">Dauer</th><th scope="col">Verbindungen im Leg</th><th scope="col">Segmente</th></tr></thead>
     <tbody>${raw(rows)}</tbody>
   </table>`
     : html`<p class="muted">Keine Angebote fuer dieses Leg.</p>`;
@@ -1571,7 +1573,7 @@ export function priceSearchPage(params: {
     : '';
   const totalNotice = params.result
     ? params.result.total !== null
-      ? html`<div class="notice" role="status"><strong>Gesamtsumme: ${priceFormat(params.result.total, params.result.currency)}</strong> <span class="tag direct">getrennte Buchungen</span><p class="help">${params.values.adults} Erwachsene, ${params.values.children} Kinder, ${params.values.carryOnBags} Handgepaeck, ${params.values.checkedBags} Aufgabegepaeck, One-Way. Summe der guenstigsten Leg-Angebote; keine durchgehende Buchung und keine Anschlussgarantie.</p></div>`
+      ? html`<div class="notice" role="status"><strong>Gesamtsumme: ${priceFormat(params.result.total, params.result.currency)}</strong> <span class="tag direct">getrennte Buchungen</span><p class="help">${params.values.adults} Erwachsene, ${params.values.children} Kinder, ${params.values.carryOnBags} Handgepaeck, ${params.values.checkedBags} Aufgabegepaeck, One-Way, max. ${params.values.maxStopsPerLeg} Verbindungen je Leg. Der Stopover in der Stadt zaehlt nicht als Verbindung. Summe der guenstigsten Leg-Angebote; keine durchgehende Buchung und keine Anschlussgarantie.</p></div>`
       : html`<div class="notice error" role="alert"><strong>Keine vollstaendige Preissumme:</strong> Fuer mindestens ein Leg fehlt ein Angebot.</div>`
     : '';
   const resultSections = params.result
@@ -1580,7 +1582,7 @@ export function priceSearchPage(params: {
   return layout(
     'Preissuche',
     html`<h1>Preissuche</h1>
-  <p class="lead">Getrennte One-Way-Preise je Leg fuer die eingegebenen Reisenden und Gepaeckmengen. Die Gesamtsumme ist keine durchgehende Buchung.</p>
+  <p class="lead">Getrennte One-Way-Preise je Leg fuer die eingegebenen Reisenden und Gepaeckmengen. Max. Verbindungen je Leg filtert Umstiege innerhalb einer Teilstrecke; der Stopover in der Stadt zaehlt nicht. Die Gesamtsumme ist keine durchgehende Buchung.</p>
   ${raw(errorNotice)}
   <form method="post" action="/price-search">
     <input type="hidden" name="legs" value="${params.values.legs}">
@@ -1593,6 +1595,11 @@ export function priceSearchPage(params: {
       <div class="field"><label for="priceChecked">Aufgabegepaeck</label><input id="priceChecked" name="checkedBags" type="number" min="0" max="9" value="${params.values.checkedBags}" required></div>
     </div>
     <div class="row">
+      <div class="field"><label for="priceMaxStops">Max. Verbindungen je Leg</label><select id="priceMaxStops" name="maxStopsPerLeg">
+        <option value="0" ${params.values.maxStopsPerLeg === '0' ? raw('selected') : raw('')}>0 (nonstop)</option>
+        <option value="1" ${params.values.maxStopsPerLeg === '1' ? raw('selected') : raw('')}>1</option>
+        <option value="2" ${params.values.maxStopsPerLeg === '2' ? raw('selected') : raw('')}>2</option>
+      </select></div>
       <div class="field"><label for="priceCabin">Kabinenklasse</label><select id="priceCabin" name="cabinClass">
         <option value="economy" ${params.values.cabinClass === 'economy' ? raw('selected') : raw('')}>Economy</option>
         <option value="premium_economy" ${params.values.cabinClass === 'premium_economy' ? raw('selected') : raw('')}>Premium Economy</option>

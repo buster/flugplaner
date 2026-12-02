@@ -28,6 +28,7 @@ function cacheKey(provider: PriceProviderId, leg: PriceSearchInput['legs'][numbe
     input.carryOnBags,
     input.checkedBags,
     input.cabinClass,
+    input.maxStopsPerLeg,
     input.currency,
   ].join('|');
 }

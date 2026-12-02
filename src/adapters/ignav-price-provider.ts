@@ -83,6 +83,7 @@ export class IgnavPriceProvider implements FlightPriceProvider {
         cabin_class: input.cabinClass,
         carry_on_bags: input.carryOnBags,
         checked_bags: input.checkedBags,
+        max_stops: input.maxStopsPerLeg,
         market: MARKET[input.currency] ?? 'DE',
       }),
       signal: AbortSignal.timeout(30_000),

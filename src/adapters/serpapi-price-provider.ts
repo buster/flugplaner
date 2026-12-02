@@ -84,6 +84,7 @@ export class SerpApiPriceProvider implements FlightPriceProvider {
       hl: 'de',
       gl: 'de',
       bags: String(input.carryOnBags),
+      stops: input.maxStopsPerLeg === 0 ? '1' : input.maxStopsPerLeg === 1 ? '2' : '3',
       sort_by: '2',
       api_key: this.apiKey,
     });

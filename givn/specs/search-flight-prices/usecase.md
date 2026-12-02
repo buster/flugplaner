@@ -27,8 +27,8 @@
 - **R1:** Die Preissuche ist rein lesend gegenueber dem Flugbestand; sie ruft externe Preisquellen auf.
 - **R2:** Jedes Leg wird als One-Way-Suche mit eigenem Datum abgefragt.
 - **R3:** Anbieter sind SerpApi und Ignav; ausgewaehlt wird `SerpApi`, `Ignav` oder `Beide`.
-- **R4:** Jede Abfrage traegt Datum, Erwachsene, Kinder, Handgepaeck, Aufgabegepaeck und Kabinenklasse.
-- **R5:** Ergebnisse werden 12 Stunden pro Anbieter, Leg, Datum, Passagieren, Gepaeck und Kabine gecacht; `Neu abrufen` umgeht den Cache.
+- **R4:** Jede Abfrage traegt Datum, Erwachsene, Kinder, Handgepaeck, Aufgabegepaeck, Kabinenklasse und maximale Verbindungen je Leg (0 bis 2).
+- **R5:** Ergebnisse werden 12 Stunden pro Anbieter, Leg, Datum, Passagieren, Gepaeck, Kabine und maximalen Verbindungen je Leg gecacht; `Neu abrufen` umgeht den Cache.
 - **R6:** Jeder Anbieter hat ein eigenes Monatskontingent; reicht es nicht, wird dieser Anbieter uebersprungen und der Grund genannt.
 - **R7:** Je Leg erscheinen die Angebote nach Preis sortiert; die guenstigste Option wird markiert.
 - **R8:** Die Gesamtsumme ist die Summe der guenstigsten Leg-Angebote und wird als `getrennte Buchungen` gekennzeichnet.
@@ -42,6 +42,7 @@
 - **Beide Anbieter:** Fuer BER-DOH werden SerpApi- und Ignav-Angebote nebeneinander gezeigt.
 - **Cache:** Eine zweite identische Suche innerhalb von 12 Stunden verbraucht keine Anfrage.
 - **Kontingent:** SerpApi ist aufgebraucht; Ignav liefert weiterhin Preise, SerpApi wird mit Hinweis uebersprungen.
+- **Nonstop:** Mit maximal 0 Verbindungen je Leg erscheint BER-DOH nonstop; mit maximal 1 erscheint zusaetzlich Pegasus via Istanbul.
 
 ## Main flow
 

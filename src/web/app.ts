@@ -181,6 +181,7 @@ function priceValuesFromBody(body: FormBody): PriceSearchFormValues {
     carryOnBags: single(body.carryOnBags) || '0',
     checkedBags: single(body.checkedBags) || '0',
     cabinClass: single(body.cabinClass) || 'economy',
+    maxStopsPerLeg: single(body.maxStopsPerLeg) || '0',
     providers: single(body.providers) || 'serpapi',
     force: body.force === 'on',
   };
@@ -203,6 +204,7 @@ function priceInputFromValues(values: PriceSearchFormValues): PriceSearchInput {
     carryOnBags: Number(values.carryOnBags),
     checkedBags: Number(values.checkedBags),
     cabinClass: values.cabinClass as PriceSearchInput['cabinClass'],
+    maxStopsPerLeg: Number(values.maxStopsPerLeg),
     currency: 'EUR',
     providers,
     force: values.force,

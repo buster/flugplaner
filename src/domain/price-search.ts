@@ -16,6 +16,7 @@ export interface PriceSearchInput {
   carryOnBags: number;
   checkedBags: number;
   cabinClass: CabinClass;
+  maxStopsPerLeg: number;
   currency: string;
   providers: PriceProviderId[];
   force: boolean;
@@ -149,6 +150,9 @@ export function validatePriceSearchInput(input: PriceSearchInput): void {
   }
   if (!CABIN_CLASSES.includes(input.cabinClass)) {
     throw new ValidationError('invalid-cabin', 'Unbekannte Kabinenklasse');
+  }
+  if (!Number.isInteger(input.maxStopsPerLeg) || input.maxStopsPerLeg < 0 || input.maxStopsPerLeg > 2) {
+    throw new ValidationError('invalid-max-stops', 'Verbindungen je Leg muessen zwischen 0 und 2 liegen');
   }
   if (input.currency !== 'EUR') {
     throw new ValidationError('invalid-currency', 'In dieser Version wird nur EUR unterstuetzt');

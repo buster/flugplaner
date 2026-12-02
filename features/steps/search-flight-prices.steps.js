@@ -16,6 +16,7 @@ function twoLegInput(overrides = {}) {
     carryOnBags: 0,
     checkedBags: 0,
     cabinClass: 'economy',
+    maxStopsPerLeg: 0,
     currency: 'EUR',
     providers: ['serpapi', 'ignav'],
     force: false,
@@ -178,4 +179,40 @@ Then('liest die Anwendung SerpApi- und Ignav-Angebote mit Preis und Segmenten', 
   assert.equal(this.adapterOffers.serp[0]?.segments[0]?.flightNumber, 'PC 978');
   assert.equal(this.adapterOffers.ignav[0]?.priceAmount, 130);
   assert.equal(this.adapterOffers.ignav[0]?.segments.length, 2);
+});
+
+async function searchWithMaxStops(world, maxStopsPerLeg) {
+  world.priceResult = await world.priceSearch.search(
+    twoLegInput({
+      legs: [{ originIata: 'BER', destinationIata: 'AMS', date: '2027-02-01' }],
+      maxStopsPerLeg,
+    }),
+  );
+}
+
+When(
+  'der Urlaubsplaner die Preise mit maximal {int} Verbindungen je Leg sucht',
+  async function (maxStopsPerLeg) {
+    await searchWithMaxStops(this, maxStopsPerLeg);
+  },
+);
+
+When(
+  'der Urlaubsplaner die Preise mit maximal {int} Verbindung je Leg sucht',
+  async function (maxStopsPerLeg) {
+    await searchWithMaxStops(this, maxStopsPerLeg);
+  },
+);
+
+Then('haben alle Angebote {int} Verbindungen im Leg', function (stops) {
+  for (const leg of this.priceResult.legs) {
+    assert.ok(leg.offers.length > 0);
+    assert.equal(leg.offers.every((offer) => offer.stops === stops), true);
+  }
+});
+
+Then('gibt es ein Angebot mit {int} Verbindung im Leg', function (stops) {
+  assert.ok(
+    this.priceResult.legs.some((leg) => leg.offers.some((offer) => offer.stops === stops)),
+  );
 });

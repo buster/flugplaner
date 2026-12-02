@@ -81,6 +81,6 @@ export class FixturePriceProvider implements FlightPriceProvider {
         observedAt: new Date().toISOString(),
       },
     ];
-    return offers;
+    return input.maxStopsPerLeg === 0 ? [offers[0] as PriceOffer] : offers;
   }
 }

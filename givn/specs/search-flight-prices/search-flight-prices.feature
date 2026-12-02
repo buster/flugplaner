@@ -36,3 +36,11 @@ Feature: Flugpreise suchen
   Scenario: Anbieterantworten werden gelesen
     When  die Preisanbieter Testantworten liefern
     Then  liest die Anwendung SerpApi- und Ignav-Angebote mit Preis und Segmenten
+
+  @search-flight-prices
+  Scenario: Maximale Verbindungen je Leg werden gefiltert
+    Given eine Route mit einem Leg existiert
+    When der Urlaubsplaner die Preise mit maximal 0 Verbindungen je Leg sucht
+    Then haben alle Angebote 0 Verbindungen im Leg
+    When der Urlaubsplaner die Preise mit maximal 1 Verbindung je Leg sucht
+    Then gibt es ein Angebot mit 1 Verbindung im Leg
