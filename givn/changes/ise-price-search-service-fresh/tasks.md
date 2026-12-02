@@ -5,7 +5,7 @@
 - [x] **Base: Spezifikation und Rebuild-Entscheidung festhalten.**
   - Proposal, Design, Design-Review, Arc42 und Tasks committed; `.givn-skip` enthaelt `specs`.
   - `givn/ise.yaml` setzt `fresh_subagent: true`.
-  - Base revision: COMMIT: BASE
+  - Base revision: COMMIT: 49afb21
 - [x] **Rebuild-Grenze bestaetigen.**
   - Nur `src/app/price-search-service.ts` wird ersetzt; Provider, State Store, Typen, Seiten und Tests bleiben unveraendert.
 
