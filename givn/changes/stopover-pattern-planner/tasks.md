@@ -29,15 +29,15 @@ Owning use case: `givn/specs/plan-stopover-patterns/usecase.md`.
 
 - [x] **Fehlende Muster nennen den Grund**
   - Design constraints: leere Musterliste liefert `Keine Wochenmuster fuer Start, Drehkreuz und Ziel`.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: stopover-edge-cases
+  - [x] COMMIT: d63c4ea -- Batch: stopover-edge-cases
 
 - [x] **Doppelte Datumspaare werden zusammengefasst**
   - Design constraints: zwei Muster mit demselben Datumspaar ergeben genau einen Kandidaten.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: stopover-edge-cases
+  - [x] COMMIT: d63c4ea -- Batch: stopover-edge-cases
 
 - [x] **Ungueltige Eingaben werden abgelehnt**
   - Design constraints: Domain-Validierung fuer Startdatum, Wochen und Aufenthaltstage; HTTP 422 mit Hinweis.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: stopover-edge-cases
+  - [x] COMMIT: d63c4ea -- Batch: stopover-edge-cases
 
 ## Result
 
