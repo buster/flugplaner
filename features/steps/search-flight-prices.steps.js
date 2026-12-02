@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { Given, Then, When } from '@cucumber/cucumber';
 import { ValidationError } from '../../dist/domain/errors.js';
 import { currentMonth } from '../../dist/domain/flight-search.js';
+import { SerpApiPriceProvider } from '../../dist/adapters/serpapi-price-provider.js';
+import { IgnavPriceProvider } from '../../dist/adapters/ignav-price-provider.js';
 
 function twoLegInput(overrides = {}) {
   return {
@@ -90,4 +92,90 @@ When('der Urlaubsplaner eine ungueltige Preissuche startet', async function () {
 Then('lehnt die Anwendung die Preissuche mit einem Hinweis ab', function () {
   assert.ok(this.lastPriceError instanceof ValidationError);
   assert.ok(this.lastPriceError.message.length > 0);
+});
+
+When('die Preisanbieter Testantworten liefern', async function () {
+  const serpPayload = {
+    search_metadata: { status: 'Success' },
+    search_parameters: { currency: 'EUR' },
+    best_flights: [
+      {
+        price: 130,
+        total_duration: 640,
+        flights: [
+          {
+            departure_airport: { id: 'BER', time: '2027-02-01 12:20' },
+            arrival_airport: { id: 'SAW', time: '2027-02-01 17:15' },
+            duration: 175,
+            airline: 'Pegasus',
+            flight_number: 'PC 978',
+          },
+          {
+            departure_airport: { id: 'SAW', time: '2027-02-01 21:00' },
+            arrival_airport: { id: 'DOH', time: '2027-02-02 01:00' },
+            duration: 240,
+            airline: 'Pegasus',
+            flight_number: 'PC 614',
+          },
+        ],
+      },
+    ],
+  };
+  const ignavPayload = {
+    itineraries: [
+      {
+        price: { amount: 130, currency: 'EUR', status: 'verified' },
+        outbound: {
+          carrier: 'Pegasus',
+          duration_minutes: 640,
+          segments: [
+            {
+              marketing_carrier_code: 'PC',
+              flight_number: '978',
+              operating_carrier_name: 'Pegasus',
+              departure_airport: 'BER',
+              departure_time_local: '2027-02-01T12:20:00',
+              arrival_airport: 'SAW',
+              arrival_time_local: '2027-02-01T17:15:00',
+              duration_minutes: 175,
+            },
+            {
+              marketing_carrier_code: 'PC',
+              flight_number: '614',
+              operating_carrier_name: 'Pegasus',
+              departure_airport: 'SAW',
+              departure_time_local: '2027-02-01T21:00:00',
+              arrival_airport: 'DOH',
+              arrival_time_local: '2027-02-02T01:00:00',
+              duration_minutes: 240,
+            },
+          ],
+        },
+        ignav_id: 'test-itinerary',
+      },
+    ],
+  };
+  const fakeFetch = async (url) => {
+    const payload = String(url).includes('serpapi') ? serpPayload : ignavPayload;
+    return new Response(JSON.stringify(payload), {
+      status: 200,
+      headers: { 'content-type': 'application/json' },
+    });
+  };
+  const serp = new SerpApiPriceProvider('test', fakeFetch);
+  const ignav = new IgnavPriceProvider('test', fakeFetch);
+  const input = twoLegInput({
+    legs: [{ originIata: 'BER', destinationIata: 'DOH', date: '2027-02-01' }],
+  });
+  this.adapterOffers = {
+    serp: await serp.searchLeg(input.legs[0], input),
+    ignav: await ignav.searchLeg(input.legs[0], input),
+  };
+});
+
+Then('liest die Anwendung SerpApi- und Ignav-Angebote mit Preis und Segmenten', function () {
+  assert.equal(this.adapterOffers.serp[0]?.priceAmount, 130);
+  assert.equal(this.adapterOffers.serp[0]?.segments[0]?.flightNumber, 'PC 978');
+  assert.equal(this.adapterOffers.ignav[0]?.priceAmount, 130);
+  assert.equal(this.adapterOffers.ignav[0]?.segments.length, 2);
 });

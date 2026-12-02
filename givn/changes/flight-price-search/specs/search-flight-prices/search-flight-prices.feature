@@ -32,3 +32,8 @@ Feature: Flugpreise suchen
   Scenario: Ungueltige Route wird abgelehnt
     When der Urlaubsplaner eine ungueltige Preissuche startet
     Then lehnt die Anwendung die Preissuche mit einem Hinweis ab
+
+  @givn.added
+  Scenario: Anbieterantworten werden gelesen
+    When die Preisanbieter Testantworten liefern
+    Then liest die Anwendung SerpApi- und Ignav-Angebote mit Preis und Segmenten
