@@ -28,8 +28,8 @@ Owning use case: `givn/specs/plan-stopover-patterns/usecase.md`.
 ## Batch 3: Randfaelle und Eingabepruefung (`plan-stopover-patterns`)
 
 - [x] **Fehlende Muster nennen den Grund**
-  - Design constraints: leere Musterliste liefert `Keine Wochenmuster fuer Start, Drehkreuz und Ziel`.
-  - [x] COMMIT: d63c4ea -- Batch: stopover-edge-cases
+  - Design constraints: leere Musterliste rendert den Hinweis `Keine Wochenmuster fuer Start, Drehkreuz und Ziel`.
+  - [x] COMMIT: b59a992 -- Batch: stopover-edge-cases
 
 - [x] **Doppelte Datumspaare werden zusammengefasst**
   - Design constraints: zwei Muster mit demselben Datumspaar ergeben genau ein Datumspaar.
