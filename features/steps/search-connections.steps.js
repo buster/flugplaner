@@ -43,11 +43,17 @@ Given('keine Flugverbindungen existieren', async function () {
 });
 
 async function runConnectionSearch(world, originCity, destinationCity, maxStops) {
+  const connections = await world.connections.list();
   world.connectionSearchResult = searchConnections({
-    connections: await world.connections.list(),
+    connections,
     origin: iata(originCity),
     destination: iata(destinationCity),
     maxStops,
+  });
+  world.connectionSearchPage = await getConnectionSearch(world, {
+    origin: iata(originCity),
+    destination: iata(destinationCity),
+    maxStops: String(maxStops),
   });
 }
 
@@ -84,6 +90,11 @@ Then(
     assert.ok(entry);
     assert.equal(entry.leg.from.iata, iata(originCity));
     assert.equal(entry.leg.to.iata, iata(destinationCity));
+    assert.ok(
+      this.connectionSearchPage.text.includes('Berlin (BER) nach Dubai (DXB)'),
+      'Direktverbindung fehlt auf der Seite',
+    );
+    assert.ok(this.connectionSearchPage.text.includes('direkt'));
   },
 );
 
@@ -95,15 +106,22 @@ Then(
     assert.equal(entry.leg.from.iata, iata(originCity));
     assert.equal(entry.leg.to.iata, iata(destinationCity));
     assert.equal(provenanceText(entry.leg.provenance), provenance);
+    assert.ok(
+      this.connectionSearchPage.text.includes('Dubai (DXB) nach Auckland (AKL)'),
+      'Abgeleitete Direktverbindung fehlt auf der Seite',
+    );
+    assert.ok(this.connectionSearchPage.text.includes(provenance));
   },
 );
 
 Then('enthaelt das Ergebnis keine Ein-Stopp-Verbindung', function () {
   assert.equal(this.connectionSearchResult?.oneStop.length, 0);
+  assert.equal(this.connectionSearchPage.text.includes('Mit einem Stopp'), false);
 });
 
 Then('meldet die Anwendung fuer die Verbindungssuche {string}', function (message) {
   assert.equal(this.connectionSearchResult?.message, message);
+  assert.ok(this.connectionSearchPage.text.includes(message), `Hinweis fehlt: ${message}`);
 });
 
 function connectionSearchApp(world) {
