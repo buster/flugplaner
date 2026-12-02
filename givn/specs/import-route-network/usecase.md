@@ -27,7 +27,7 @@
 - **R1:** Quelle ist AeroDataBox RapidAPI; fehlt der Key, wird nichts abgerufen.
 - **R2:** Vor dem Abruf wird eine Anfrage aus dem Kontingent verbraucht; bei 0 wird blockiert.
 - **R3:** Jede Route wird als Verbindung Startflughafen -> Ziel mit Airline(s), `averageDailyFlights`, Saison und `lastSeen` gespeichert; bestehende gleiche Strecken werden aktualisiert.
-- **R4:** Saison ergibt sich aus dem Stichtag: April bis Oktober Sommer, sonst Winter.
+- **R4:** Saison ergibt sich aus dem Stichtag und der Hemisphaere des Flughafens: Nordhalbkugel April bis Oktober Sommer, Suedhalbkugel November bis Maerz Sommer, jeweils sonst Winter.
 - **R5:** Ziele ohne Verzeichniseintrag werden gemeldet und uebersprungen; andere Routen werden gespeichert.
 - **R6:** Die Netzwerkseite zeigt die vorhandenen Verbindungen eines Flughafens ohne erneuten Abruf.
 

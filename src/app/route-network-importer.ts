@@ -47,7 +47,11 @@ export class RouteNetworkImporter {
       return { ...report, errors: [`Unbekannter Flughafen: ${airportIata}`] };
     }
     const month = Number(dateLocal.slice(5, 7));
-    const season = month >= 4 && month <= 10 ? 'summer' : 'winter';
+    const southernHemisphere = airport.lat < 0;
+    const summer = southernHemisphere
+      ? month >= 11 || month <= 3
+      : month >= 4 && month <= 10;
+    const season = summer ? 'summer' : 'winter';
     const existing = await this.store.listConnections();
     const lastSeen = existing
       .filter(
