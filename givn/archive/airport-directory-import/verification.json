@@ -1,0 +1,24 @@
+{
+  "schema": 4,
+  "change": "airport-directory-import",
+  "status": "pending",
+  "candidate_revision": null,
+  "tested_revision": null,
+  "test_levels": {},
+  "coverage": null,
+  "test_level_evidence": {},
+  "coverage_inputs": null,
+  "merge_completed": true,
+  "merged_deltas": [
+    "import-airport-directory/import-airport-directory.feature"
+  ],
+  "merge_in_progress": null,
+  "merge_plan": [
+    "import-airport-directory/import-airport-directory.feature"
+  ],
+  "merge_targets": {
+    "import-airport-directory/import-airport-directory.feature": "givn/specs/import-airport-directory/import-airport-directory.feature"
+  },
+  "started_at_unix": 1796199962,
+  "finished_at_unix": null
+}
