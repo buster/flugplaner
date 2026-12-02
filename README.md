@@ -7,6 +7,65 @@
 
 Persoenlicher Planer fuer Familien-Fernreisen mit mehrtaegigen Zwischenstopps. Die Webanwendung speichert einen `Reiseplan` (Startort, Reisezeitraum, Personenzahl, Zielkandidaten, Stopover-Regeln) und schlaegt fuer jeden Zielkandidaten Drehkreuze ungefaehr auf halber Strecke zur Freigabe vor.
 
+## Screenshots
+
+Aufnahmen aus dem aktuellen lokalen Datenstand. Der Preisstand ist ein 12-Stunden-Cache und kann nach Ablauf veraltet sein; `Preise suchen` aktualisiert ihn.
+
+### Plaene
+
+| Reiseplaene | Plan 3 mit Preisstand |
+|---|---|
+| ![Reiseplaene](docs/screenshots/plan-list.png) | ![Plan 3](docs/screenshots/plan-detail-3.png) |
+
+| Asien | Plan 1 |
+|---|---|
+| ![Plan Asien](docs/screenshots/plan-detail-asien.png) | ![Plan 1](docs/screenshots/plan-detail-1.png) |
+
+| Miami | Plan 2 |
+|---|---|
+| ![Plan Miami](docs/screenshots/plan-detail-miami.png) | ![Plan 2](docs/screenshots/plan-detail-2.png) |
+
+### Stopover, Routen und Preise
+
+| Stopover-Auswahl | Verbindungssuche |
+|---|---|
+| ![Stopover-Auswahl](docs/screenshots/stopover-selection-3.png) | ![Verbindungssuche](docs/screenshots/connection-search.png) |
+
+| Preissuche mit bester Summe | Stopover-Daten |
+|---|---|
+| ![Preissuche](docs/screenshots/price-search-best.png) | ![Stopover-Daten](docs/screenshots/stopover-dates.png) |
+
+| Routenvergleich | Automatische Segment-Suche |
+|---|---|
+| ![Routenvergleich](docs/screenshots/route-comparison.png) | ![Segment-Suche](docs/screenshots/segment-search.png) |
+
+### Flugbestand und Netzwerk
+
+| Wochenflugplaene | Flugsegmente |
+|---|---|
+| ![Wochenflugplaene](docs/screenshots/weekly-schedules.png) | ![Flugsegmente](docs/screenshots/segments.png) |
+
+| Flugverbindungen | Streckennetz |
+|---|---|
+| ![Flugverbindungen](docs/screenshots/connections.png) | ![Streckennetz](docs/screenshots/network-chc.png) |
+
+| Flughafenverzeichnis | Importe |
+|---|---|
+| ![Flughaefen](docs/screenshots/airports.png) | ![Importe](docs/screenshots/imports.png) |
+
+### Einstellungen und Formulare
+
+| Kontingent | Reiseplan bearbeiten |
+|---|---|
+| ![Kontingent](docs/screenshots/quota.png) | ![Reiseplan bearbeiten](docs/screenshots/plan-form.png) |
+
+### Mobil
+
+| Plan 3 | Preissuche |
+|---|---|
+| ![Plan 3 mobil](docs/screenshots/plan-detail-3-mobile.png) | ![Preissuche mobil](docs/screenshots/price-search-best-mobile.png) |
+
+
 ## Quick start
 
 ```sh
@@ -52,7 +111,7 @@ cd e2e && npm ci && npx playwright install chromium && cd ..
 
 ## Usage
 
-The application has five screens:
+The application has these screens:
 
 | Screen | Route |
 |---|---|
@@ -66,6 +125,7 @@ The application has five screens:
 | Dated flight segments | `/segments` |
 | Flight connections | `/connections` |
 | Connection search | `/connection-search` |
+| Price search | `/price-search` |
 | Airport directory | `/settings/airports` |
 | Route comparison | `/plans/:id/compare` |
 | Saved route detail | `/plans/:planId/routes/:routeId` |

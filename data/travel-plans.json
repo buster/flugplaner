@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "plans": [
+    {
+      "id": "85711f25-fae3-4215-97be-c6c8f39f642c",
+      "name": "Asien",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.3667,
+        "lon": 13.5033
+      },
+      "earliestDeparture": "2027-02-01",
+      "latestReturn": "2027-03-14",
+      "minTripDays": 15,
+      "maxTripDays": 25,
+      "travelers": 3,
+      "maxStopoversPerDirection": 2,
+      "stopoverMinHours": 24,
+      "stopoverMaxHours": 72,
+      "distinctReturnStopover": true,
+      "corridorMinShare": 30,
+      "corridorMaxShare": 70,
+      "maxDetourPercent": 25,
+      "nightFlightMinHours": 6,
+      "candidates": [
+        {
+          "iata": "AKL",
+          "city": "Auckland",
+          "lat": -37.0082,
+          "lon": 174.785,
+          "approvedStopovers": [
+            {
+              "iata": "DXB",
+              "city": "Dubai",
+              "lat": 25.24979,
+              "lon": 55.370992,
+              "outsideCorridor": true
+            },
+            {
+              "iata": "PEK",
+              "city": "Beijing",
+              "lat": 40.077349,
+              "lon": 116.596702,
+              "outsideCorridor": false
+            },
+            {
+              "iata": "JFK",
+              "city": "New York",
+              "lat": 40.639447,
+              "lon": -73.779317,
+              "outsideCorridor": false
+            }
+          ]
+        },
+        {
+          "iata": "LAX",
+          "city": "Los Angeles",
+          "lat": 33.9416,
+          "lon": -118.4085,
+          "approvedStopovers": [
+            {
+              "iata": "DOH",
+              "city": "Doha",
+              "lat": 25.273056,
+              "lon": 51.608056,
+              "outsideCorridor": true
+            }
+          ]
+        },
+        {
+          "iata": "MIA",
+          "city": "Miami",
+          "lat": 25.7959,
+          "lon": -80.287,
+          "approvedStopovers": [
+            {
+              "iata": "DOH",
+              "city": "Doha",
+              "lat": 25.273056,
+              "lon": 51.608056,
+              "outsideCorridor": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "57ff655b-4e9d-4a81-8d14-f8422abfbd37",
+      "name": "1",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "earliestDeparture": "2027-02-01",
+      "latestReturn": "2027-03-31",
+      "minTripDays": 15,
+      "maxTripDays": 25,
+      "travelers": 3,
+      "maxStopoversPerDirection": 1,
+      "stopoverMinHours": 24,
+      "stopoverMaxHours": 72,
+      "distinctReturnStopover": true,
+      "corridorMinShare": 30,
+      "corridorMaxShare": 70,
+      "maxDetourPercent": 25,
+      "nightFlightMinHours": 6,
+      "candidates": [
+        {
+          "iata": "AKL",
+          "city": "Auckland",
+          "lat": -37.01199,
+          "lon": 174.786331,
+          "approvedStopovers": []
+        }
+      ]
+    },
+    {
+      "id": "6dbd4d1d-afa1-449e-b5b3-a55ec35cea59",
+      "name": "Miami",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "earliestDeparture": "2027-02-01",
+      "latestReturn": "2027-03-14",
+      "minTripDays": 14,
+      "maxTripDays": 21,
+      "travelers": 3,
+      "maxStopoversPerDirection": 1,
+      "stopoverMinHours": 24,
+      "stopoverMaxHours": 72,
+      "distinctReturnStopover": true,
+      "corridorMinShare": 30,
+      "corridorMaxShare": 70,
+      "maxDetourPercent": 25,
+      "nightFlightMinHours": 6,
+      "candidates": [
+        {
+          "iata": "MIA",
+          "city": "Miami",
+          "lat": 25.796011,
+          "lon": -80.289751,
+          "approvedStopovers": []
+        }
+      ]
+    },
+    {
+      "id": "7335fb0c-9aa0-411a-9f58-728cbef36e9a",
+      "name": "2",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "earliestDeparture": "2027-02-01",
+      "latestReturn": "2027-03-14",
+      "minTripDays": 15,
+      "maxTripDays": 25,
+      "travelers": 3,
+      "maxStopoversPerDirection": 1,
+      "stopoverMinHours": 24,
+      "stopoverMaxHours": 72,
+      "distinctReturnStopover": true,
+      "corridorMinShare": 30,
+      "corridorMaxShare": 70,
+      "maxDetourPercent": 25,
+      "nightFlightMinHours": 6,
+      "candidates": [
+        {
+          "iata": "CHC",
+          "city": "Christchurch",
+          "lat": -43.489029,
+          "lon": 172.532065,
+          "approvedStopovers": []
+        },
+        {
+          "iata": "AKL",
+          "city": "Auckland",
+          "lat": -37.01199,
+          "lon": 174.786331,
+          "approvedStopovers": []
+        },
+        {
+          "iata": "ZQN",
+          "city": "Queenstown",
+          "lat": -45.019205,
+          "lon": 168.746379,
+          "approvedStopovers": []
+        }
+      ]
+    },
+    {
+      "id": "05efef04-d81b-488e-8156-1ab6dea44e6d",
+      "name": "3",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "earliestDeparture": "2027-02-01",
+      "latestReturn": "2027-03-28",
+      "minTripDays": 15,
+      "maxTripDays": 25,
+      "travelers": 3,
+      "maxStopoversPerDirection": 1,
+      "stopoverMinHours": 24,
+      "stopoverMaxHours": 72,
+      "distinctReturnStopover": true,
+      "corridorMinShare": 30,
+      "corridorMaxShare": 70,
+      "maxDetourPercent": 25,
+      "nightFlightMinHours": 6,
+      "candidates": [
+        {
+          "iata": "AKL",
+          "city": "Auckland",
+          "lat": -37.01199,
+          "lon": 174.786331,
+          "approvedStopovers": [
+            {
+              "iata": "DXB",
+              "city": "Dubai",
+              "lat": 25.24979,
+              "lon": 55.370992,
+              "outsideCorridor": true
+            },
+            {
+              "iata": "PEK",
+              "city": "Beijing",
+              "lat": 40.077349,
+              "lon": 116.596702,
+              "outsideCorridor": false
+            },
+            {
+              "iata": "JFK",
+              "city": "New York",
+              "lat": 40.639447,
+              "lon": -73.779317,
+              "outsideCorridor": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

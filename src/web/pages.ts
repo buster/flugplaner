@@ -1587,7 +1587,7 @@ function priceLegResultSection(
     : html`<p class="muted">Keine Angebote fuer dieses Leg.</p>`;
   return html`<section>
   <h2>${airportLabel(airports, legResult.leg.originIata)} nach ${airportLabel(airports, legResult.leg.destinationIata)} am ${formatDate(legResult.leg.date)}</h2>
-  ${legResult.cached ? html`<p class="help">Dieses Leg kommt aus dem Cache.</p>` : raw('')}
+  ${legResult.cached ? raw(html`<p class="help">Dieses Leg kommt aus dem Cache.</p>`) : raw('')}
   ${raw(errorNotice)}
   ${raw(table)}
 </section>`;

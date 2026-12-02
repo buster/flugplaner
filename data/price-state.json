@@ -1,0 +1,1357 @@
+{
+  "version": 1,
+  "providers": {
+    "serpapi": {
+      "used": 16,
+      "periodStart": "2026-12-01"
+    },
+    "ignav": {
+      "used": 20,
+      "periodStart": "2026-12-01"
+    }
+  },
+  "cache": {
+    "serpapi|DXB|BER|2027-02-20|3|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T20:04:58.796Z",
+      "offers": [
+        {
+          "provider": "serpapi",
+          "priceAmount": 1123,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Eurowings",
+              "flightNumber": "EW 1151",
+              "originIata": "DXB",
+              "destinationIata": "BER",
+              "departureLocal": "2027-02-20 18:00",
+              "arrivalLocal": "2027-02-20 22:00",
+              "durationMinutes": 420
+            }
+          ],
+          "durationMinutes": 420,
+          "stops": 0,
+          "providerOfferId": "WyJDalJJU1RKYWFtZFRVbEJUZEZGQlFVMUdTVkZDUnkwdExTMHRMUzB0YjJ0aWFIUXlNVUZCUVVGQlIzTlJaV1Z2UjJKVWFrTkJFZ1pGVnpFeE5URWFDd2lrN1FZUUFob0RSVlZTT0J4dzVMWUgiLFtbIkRYQiIsIjIwMjctMDItMjAiLCJCRVIiLG51bGwsIkVXIiwiMTE1MSJdXV0=",
+          "observedAt": "2026-12-02T20:04:58.796Z"
+        }
+      ]
+    },
+    "serpapi|AKL|DXB|2027-02-18|3|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T20:04:57.499Z",
+      "offers": [
+        {
+          "provider": "serpapi",
+          "priceAmount": 2660,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Emirates",
+              "flightNumber": "EK 449",
+              "originIata": "AKL",
+              "destinationIata": "DXB",
+              "departureLocal": "2027-02-18 21:05",
+              "arrivalLocal": "2027-02-19 05:15",
+              "durationMinutes": 1030
+            }
+          ],
+          "durationMinutes": 1030,
+          "stops": 0,
+          "providerOfferId": "WyJDalJJWmtwSVVFUTFMWEJ0Y2tGQlFXNTFMVUZDUnkwdExTMHRMUzB0TFhCcVlteHJNVUZCUVVGQlIzTlJaV1ZyUTFSRGRFdEJFZ1ZGU3pRME9Sb0xDUDZkRUJBQ0dnTkZWVkk0SEhDS3pCRT0iLFtbIkFLTCIsIjIwMjctMDItMTgiLCJEWEIiLG51bGwsIkVLIiwiNDQ5Il1dXQ==",
+          "observedAt": "2026-12-02T20:04:57.499Z"
+        }
+      ]
+    },
+    "serpapi|JFK|AKL|2027-02-03|3|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T20:04:53.771Z",
+      "offers": [
+        {
+          "provider": "serpapi",
+          "priceAmount": 3480,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Qantas",
+              "flightNumber": "QF 4",
+              "originIata": "JFK",
+              "destinationIata": "AKL",
+              "departureLocal": "2027-02-03 17:15",
+              "arrivalLocal": "2027-02-05 04:55",
+              "durationMinutes": 1060
+            }
+          ],
+          "durationMinutes": 1060,
+          "stops": 0,
+          "providerOfferId": "WyJDalJJYkZsWmNXUmpRVFEyUTFGQlJHZHJlbEZDUnkwdExTMHRMUzE1YkcweE55MXVNa0ZCUVVGQlIzTlJaV1ZWUTBkQ1VsVkJFZ05SUmpRYUN3aXRuaFVRQWhvRFJWVlNPQnh3aklJWCIsW1siSkZLIiwiMjAyNy0wMi0wMyIsIkFLTCIsbnVsbCwiUUYiLCI0Il1dXQ==",
+          "observedAt": "2026-12-02T20:04:53.771Z"
+        }
+      ]
+    },
+    "serpapi|PEK|AKL|2027-02-03|3|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T20:04:36.996Z",
+      "offers": [
+        {
+          "provider": "serpapi",
+          "priceAmount": 3549,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Air China",
+              "flightNumber": "CA 687",
+              "originIata": "PEK",
+              "destinationIata": "AKL",
+              "departureLocal": "2027-02-03 18:30",
+              "arrivalLocal": "2027-02-04 12:00",
+              "durationMinutes": 750
+            }
+          ],
+          "durationMinutes": 750,
+          "stops": 0,
+          "providerOfferId": "WyJDalJJWWpKZloyRlBhRVl6TUdOQlIxSjVjV2RDUnkwdExTMHRMUzB0TFc5NVpuY3hOa0ZCUVVGQlIzTlJaV1JOUlZsYU0wdEJFZ2REUVRZNE55TXlHZ3NJek5RVkVBSWFBMFZWVWpnY2NQRzhGdz09IixbWyJQRUsiLCIyMDI3LTAyLTAzIiwiQUtMIixudWxsLCJDQSIsIjY4NyJdXV0=",
+          "observedAt": "2026-12-02T20:04:36.995Z"
+        },
+        {
+          "provider": "serpapi",
+          "priceAmount": 3550,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Air China",
+              "flightNumber": "CA 783",
+              "originIata": "PEK",
+              "destinationIata": "AKL",
+              "departureLocal": "2027-02-03 00:25",
+              "arrivalLocal": "2027-02-03 17:35",
+              "durationMinutes": 730
+            }
+          ],
+          "durationMinutes": 730,
+          "stops": 0,
+          "providerOfferId": "WyJDalJJWWpKZloyRlBhRVl6TUdOQlIxSjVjV2RDUnkwdExTMHRMUzB0TFc5NVpuY3hOa0ZCUVVGQlIzTlJaV1JOUlZsYU0wdEJFZ2REUVRjNE15TXlHZ3NJb3RVVkVBSWFBMFZWVWpnY2NNNjlGdz09IixbWyJQRUsiLCIyMDI3LTAyLTAzIiwiQUtMIixudWxsLCJDQSIsIjc4MyJdXV0=",
+          "observedAt": "2026-12-02T20:04:36.996Z"
+        }
+      ]
+    },
+    "serpapi|BER|PEK|2027-02-01|3|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T20:04:34.072Z",
+      "offers": [
+        {
+          "provider": "serpapi",
+          "priceAmount": 1917,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Hainan",
+              "flightNumber": "HU 490",
+              "originIata": "BER",
+              "destinationIata": "PEK",
+              "departureLocal": "2027-02-01 12:55",
+              "arrivalLocal": "2027-02-02 05:05",
+              "durationMinutes": 550
+            }
+          ],
+          "durationMinutes": 550,
+          "stops": 0,
+          "providerOfferId": "WyJDalJJTWxnNFRVWmFVbFpEWTI5QlJIUlNURkZDUnkwdExTMHRMUzB0TFhscFltUmpNa0ZCUVVGQlIzTlJaV1JGVFc5SVJHbEJFZ1ZJVlRRNU1Cb0xDS0haQ3hBQ0dnTkZWVkk0SEhEWjFndz0iLFtbIkJFUiIsIjIwMjctMDItMDEiLCJQRUsiLG51bGwsIkhVIiwiNDkwIl1dXQ==",
+          "observedAt": "2026-12-02T20:04:34.072Z"
+        }
+      ]
+    },
+    "ignav|DXB|BER|2027-02-20|3|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T20:04:31.867Z",
+      "offers": [
+        {
+          "provider": "ignav",
+          "priceAmount": 1119,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Eurowings",
+              "flightNumber": "EW 1151",
+              "originIata": "DXB",
+              "destinationIata": "BER",
+              "departureLocal": "2027-02-20T18:00:00",
+              "arrivalLocal": "2027-02-20T22:00:00",
+              "durationMinutes": 420
+            }
+          ],
+          "durationMinutes": 420,
+          "stops": 0,
+          "providerOfferId": "6470570d90fb38aae11310f975dc8985",
+          "observedAt": "2026-12-02T20:04:31.867Z"
+        }
+      ]
+    },
+    "ignav|AKL|DXB|2027-02-18|3|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T20:04:31.701Z",
+      "offers": [
+        {
+          "provider": "ignav",
+          "priceAmount": 2650,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Emirates",
+              "flightNumber": "EK 449",
+              "originIata": "AKL",
+              "destinationIata": "DXB",
+              "departureLocal": "2027-02-18T21:05:00",
+              "arrivalLocal": "2027-02-19T05:15:00",
+              "durationMinutes": 1030
+            }
+          ],
+          "durationMinutes": 1030,
+          "stops": 0,
+          "providerOfferId": "0dd8fc8baf90a11af5d53e160f876dd6",
+          "observedAt": "2026-12-02T20:04:31.701Z"
+        }
+      ]
+    },
+    "ignav|JFK|AKL|2027-02-03|3|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T20:04:31.525Z",
+      "offers": [
+        {
+          "provider": "ignav",
+          "priceAmount": 3461,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Qantas",
+              "flightNumber": "QF 4",
+              "originIata": "JFK",
+              "destinationIata": "AKL",
+              "departureLocal": "2027-02-03T17:15:00",
+              "arrivalLocal": "2027-02-05T04:55:00",
+              "durationMinutes": 1060
+            }
+          ],
+          "durationMinutes": 1060,
+          "stops": 0,
+          "providerOfferId": "437dc7d4d136b83e63c724e51f5a6c16",
+          "observedAt": "2026-12-02T20:04:31.525Z"
+        }
+      ]
+    },
+    "ignav|BER|JFK|2027-02-01|3|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T20:04:31.115Z",
+      "offers": []
+    },
+    "ignav|PEK|AKL|2027-02-03|3|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T20:04:14.266Z",
+      "offers": [
+        {
+          "provider": "ignav",
+          "priceAmount": 3642,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "CA",
+              "flightNumber": "CA 783",
+              "originIata": "PEK",
+              "destinationIata": "AKL",
+              "departureLocal": "2027-02-03T00:25:00",
+              "arrivalLocal": "2027-02-03T17:35:00",
+              "durationMinutes": 730
+            }
+          ],
+          "durationMinutes": 730,
+          "stops": 0,
+          "providerOfferId": "b94d0853ef30eb338593cc51980b4b1d",
+          "observedAt": "2026-12-02T20:04:14.266Z"
+        },
+        {
+          "provider": "ignav",
+          "priceAmount": 3642,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "CA",
+              "flightNumber": "CA 687",
+              "originIata": "PEK",
+              "destinationIata": "AKL",
+              "departureLocal": "2027-02-03T18:30:00",
+              "arrivalLocal": "2027-02-04T12:00:00",
+              "durationMinutes": 750
+            }
+          ],
+          "durationMinutes": 750,
+          "stops": 0,
+          "providerOfferId": "b7e7f6ebf6fdefeda896ddc36f513391",
+          "observedAt": "2026-12-02T20:04:14.266Z"
+        }
+      ]
+    },
+    "ignav|BER|PEK|2027-02-01|3|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T20:04:10.485Z",
+      "offers": [
+        {
+          "provider": "ignav",
+          "priceAmount": 1917,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Hainan",
+              "flightNumber": "HU 490",
+              "originIata": "BER",
+              "destinationIata": "PEK",
+              "departureLocal": "2027-02-01T12:55:00",
+              "arrivalLocal": "2027-02-02T05:05:00",
+              "durationMinutes": 550
+            }
+          ],
+          "durationMinutes": 550,
+          "stops": 0,
+          "providerOfferId": "5ffff016e50715d2207c603d51002468",
+          "observedAt": "2026-12-02T20:04:10.485Z"
+        }
+      ]
+    },
+    "ignav|JFK|BER|2027-02-20|3|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T20:04:00.215Z",
+      "offers": []
+    },
+    "ignav|AKL|JFK|2027-02-18|3|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T20:03:42.842Z",
+      "offers": [
+        {
+          "provider": "ignav",
+          "priceAmount": 1497,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Air New Zealand",
+              "flightNumber": "NZ 2",
+              "originIata": "AKL",
+              "destinationIata": "JFK",
+              "departureLocal": "2027-02-18T19:15:00",
+              "arrivalLocal": "2027-02-18T17:00:00",
+              "durationMinutes": 945
+            }
+          ],
+          "durationMinutes": 945,
+          "stops": 0,
+          "providerOfferId": "70adbd95ce306b87a59125a2cb631b73",
+          "observedAt": "2026-12-02T20:03:42.842Z"
+        }
+      ]
+    },
+    "serpapi|AKL|JFK|2027-02-18|3|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T20:03:39.360Z",
+      "offers": [
+        {
+          "provider": "serpapi",
+          "priceAmount": 1497,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Air New Zealand",
+              "flightNumber": "NZ 2",
+              "originIata": "AKL",
+              "destinationIata": "JFK",
+              "departureLocal": "2027-02-18 19:15",
+              "arrivalLocal": "2027-02-18 17:00",
+              "durationMinutes": 945
+            }
+          ],
+          "durationMinutes": 945,
+          "stops": 0,
+          "providerOfferId": "WyJDalJJYjE4Mk0wcElVVzkxVFZsQlFVOHhUR2RDUnkwdExTMHRMUzB0TFMxdmEzVXlNMEZCUVVGQlIzTlJaVnB2VEZscU4yZEJFZ05PV2pJYUN3aWhrUWtRQWhvRFJWVlNPQnh3blBNSiIsW1siQUtMIiwiMjAyNy0wMi0xOCIsIkpGSyIsbnVsbCwiTloiLCIyIl1dXQ==",
+          "observedAt": "2026-12-02T20:03:39.360Z"
+        }
+      ]
+    },
+    "ignav|PEK|BER|2027-02-20|3|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T19:56:39.905Z",
+      "offers": []
+    },
+    "ignav|AKL|PEK|2027-02-18|3|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T19:56:25.437Z",
+      "offers": [
+        {
+          "provider": "ignav",
+          "priceAmount": 6408,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Air China",
+              "flightNumber": "CA 784",
+              "originIata": "AKL",
+              "destinationIata": "PEK",
+              "departureLocal": "2027-02-18T20:30:00",
+              "arrivalLocal": "2027-02-19T05:00:00",
+              "durationMinutes": 810
+            }
+          ],
+          "durationMinutes": 810,
+          "stops": 0,
+          "providerOfferId": "c9fab6d93c870cc1e0a3aa7f0b4a8adc",
+          "observedAt": "2026-12-02T19:56:25.437Z"
+        }
+      ]
+    },
+    "serpapi|AKL|PEK|2027-02-18|3|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T19:56:22.248Z",
+      "offers": [
+        {
+          "provider": "serpapi",
+          "priceAmount": 6408,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Air China",
+              "flightNumber": "CA 784",
+              "originIata": "AKL",
+              "destinationIata": "PEK",
+              "departureLocal": "2027-02-18 20:30",
+              "arrivalLocal": "2027-02-19 05:00",
+              "durationMinutes": 810
+            }
+          ],
+          "durationMinutes": 810,
+          "stops": 0,
+          "providerOfferId": "WyJDalJJVFd0dGNVNUJhVFpCZG5kQlFXaGpPVUZDUnkwdExTMHRMUzB0Y0dwaVoyb3hOa0ZCUVVGQlIzTlJaQzFaUVZWNVFrZEJFZ1ZEUVRjNE5Cb0xDTUNOSnhBQ0dnTkZWVkk0SEhEdXNDbz0iLFtbIkFLTCIsIjIwMjctMDItMTgiLCJQRUsiLG51bGwsIkNBIiwiNzg0Il1dXQ==",
+          "observedAt": "2026-12-02T19:56:22.248Z"
+        }
+      ]
+    },
+    "ignav|DXB|AKL|2027-02-03|3|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T19:56:20.786Z",
+      "offers": [
+        {
+          "provider": "ignav",
+          "priceAmount": 4820,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Emirates",
+              "flightNumber": "EK 448",
+              "originIata": "DXB",
+              "destinationIata": "AKL",
+              "departureLocal": "2027-02-03T10:05:00",
+              "arrivalLocal": "2027-02-04T11:15:00",
+              "durationMinutes": 970
+            }
+          ],
+          "durationMinutes": 970,
+          "stops": 0,
+          "providerOfferId": "746f9c7bd62d8f2ec88781ce219a7f2a",
+          "observedAt": "2026-12-02T19:56:20.786Z"
+        }
+      ]
+    },
+    "serpapi|DXB|AKL|2027-02-03|3|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T19:56:17.328Z",
+      "offers": [
+        {
+          "provider": "serpapi",
+          "priceAmount": 4820,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Emirates",
+              "flightNumber": "EK 448",
+              "originIata": "DXB",
+              "destinationIata": "AKL",
+              "departureLocal": "2027-02-03 10:05",
+              "arrivalLocal": "2027-02-04 11:15",
+              "durationMinutes": 970
+            }
+          ],
+          "durationMinutes": 970,
+          "stops": 0,
+          "providerOfferId": "WyJDalJJVEhwSVdsTmtPRmQ1VGxsQlFXSTVhM2RDUnkwdExTMHRMUzB0Y0dwaWRHTXhOVUZCUVVGQlIzTlJaRGswUW13NGFWVkJFZ1ZGU3pRME9Cb0xDSnUxSFJBQ0dnTkZWVkk0SEhEVjhCOD0iLFtbIkRYQiIsIjIwMjctMDItMDMiLCJBS0wiLG51bGwsIkVLIiwiNDQ4Il1dXQ==",
+          "observedAt": "2026-12-02T19:56:17.328Z"
+        }
+      ]
+    },
+    "ignav|BER|DXB|2027-02-01|3|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T19:56:13.295Z",
+      "offers": [
+        {
+          "provider": "ignav",
+          "priceAmount": 840,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Eurowings",
+              "flightNumber": "EW 1150",
+              "originIata": "BER",
+              "destinationIata": "DXB",
+              "departureLocal": "2027-02-01T07:10:00",
+              "arrivalLocal": "2027-02-01T16:30:00",
+              "durationMinutes": 380
+            }
+          ],
+          "durationMinutes": 380,
+          "stops": 0,
+          "providerOfferId": "cefd17d17fd9909d373c13a4a0713153",
+          "observedAt": "2026-12-02T19:56:13.295Z"
+        }
+      ]
+    },
+    "serpapi|BER|DXB|2027-02-01|3|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T19:56:09.842Z",
+      "offers": [
+        {
+          "provider": "serpapi",
+          "priceAmount": 840,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Eurowings",
+              "flightNumber": "EW 1150",
+              "originIata": "BER",
+              "destinationIata": "DXB",
+              "departureLocal": "2027-02-01 07:10",
+              "arrivalLocal": "2027-02-01 16:30",
+              "durationMinutes": 380
+            }
+          ],
+          "durationMinutes": 380,
+          "stops": 0,
+          "providerOfferId": "WyJDalJJWDNkUVZUQlFUMHRyTUc5QlIwTnhlV2RDUnkwdExTMHRMUzB0TFMxMmRIQm9NVUZCUVVGQlIzTlJaRGxyUTFwR1dGRkJFZ1pGVnpFeE5UQWFDd2lka0FVUUFob0RSVlZTT0J4d21zY0YiLFtbIkJFUiIsIjIwMjctMDItMDEiLCJEWEIiLG51bGwsIkVXIiwiMTE1MCJdXV0=",
+          "observedAt": "2026-12-02T19:56:09.842Z"
+        }
+      ]
+    },
+    "serpapi|DXB|AKL|2026-12-04|1|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T19:47:48.232Z",
+      "offers": [
+        {
+          "provider": "serpapi",
+          "priceAmount": 1426,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Emirates",
+              "flightNumber": "EK 448",
+              "originIata": "DXB",
+              "destinationIata": "AKL",
+              "departureLocal": "2026-12-04 10:05",
+              "arrivalLocal": "2026-12-05 11:15",
+              "durationMinutes": 970
+            }
+          ],
+          "durationMinutes": 970,
+          "stops": 0,
+          "providerOfferId": "WyJDalJJYlhRMVRWZHpaVEZWTldOQlJsZ3liWGRDUnkwdExTMHRMWGRpWW1neE1TMXVNVUZCUVVGQlIzTlJaR1ZGUTJ0MU5rZEJFZ1ZGU3pRME9Cb0xDT0xaQ0JBQ0dnTkZWVkk0SEhDS3R3az0iLFtbIkRYQiIsIjIwMjYtMTItMDQiLCJBS0wiLG51bGwsIkVLIiwiNDQ4Il1dXQ==",
+          "observedAt": "2026-12-02T19:47:48.232Z"
+        }
+      ]
+    },
+    "serpapi|BER|DXB|2026-12-03|1|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T19:47:43.551Z",
+      "offers": [
+        {
+          "provider": "serpapi",
+          "priceAmount": 1123,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Eurowings",
+              "flightNumber": "EW 1150",
+              "originIata": "BER",
+              "destinationIata": "DXB",
+              "departureLocal": "2026-12-03 06:00",
+              "arrivalLocal": "2026-12-03 16:30",
+              "durationMinutes": 450
+            }
+          ],
+          "durationMinutes": 450,
+          "stops": 0,
+          "providerOfferId": "WyJDalJJZDBSU2NVRkpTR05xY0RoQlEzUjZTVkZDUnkwdExTMHRMUzB0TFhscFkzZ3pORUZCUVVGQlIzTlJaR1E0UTNOa01UUkJFZ1pGVnpFeE5UQWFDd2lSN1FZUUFob0RSVlZTT0J4d3o3WUgiLFtbIkJFUiIsIjIwMjYtMTItMDMiLCJEWEIiLG51bGwsIkVXIiwiMTE1MCJdXV0=",
+          "observedAt": "2026-12-02T19:47:43.551Z"
+        }
+      ]
+    },
+    "serpapi|JFK|AKL|2026-12-04|1|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T19:47:21.093Z",
+      "offers": [
+        {
+          "provider": "serpapi",
+          "priceAmount": 1338,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Qantas",
+              "flightNumber": "QF 4",
+              "originIata": "JFK",
+              "destinationIata": "AKL",
+              "departureLocal": "2026-12-04 17:15",
+              "arrivalLocal": "2026-12-06 04:55",
+              "durationMinutes": 1060
+            }
+          ],
+          "durationMinutes": 1060,
+          "stops": 0,
+          "providerOfferId": "WyJDalJJTkZsRFNYRjFPRmxUTFdOQlJYaERRV2RDUnkwdExTMHRMUzB0TFhsc1pISXhNMEZCUVVGQlIzTlJaR05uVEdsWVluRkJFZ05SUmpRYUN3aWZsUWdRQWhvRFJWVlNPQnh3Nk93SSIsW1siSkZLIiwiMjAyNi0xMi0wNCIsIkFLTCIsbnVsbCwiUUYiLCI0Il1dXQ==",
+          "observedAt": "2026-12-02T19:47:21.093Z"
+        }
+      ]
+    },
+    "ignav|BER|DOH|2026-12-03|1|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T19:43:50.809Z",
+      "offers": [
+        {
+          "provider": "ignav",
+          "priceAmount": 543,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Qatar Airways",
+              "flightNumber": "QR 80",
+              "originIata": "BER",
+              "destinationIata": "DOH",
+              "departureLocal": "2026-12-03T08:50:00",
+              "arrivalLocal": "2026-12-03T16:30:00",
+              "durationMinutes": 340
+            }
+          ],
+          "durationMinutes": 340,
+          "stops": 0,
+          "providerOfferId": "0034725148ef233c941c50b60a52ff35",
+          "observedAt": "2026-12-02T19:43:50.809Z"
+        },
+        {
+          "provider": "ignav",
+          "priceAmount": 543,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Qatar Airways",
+              "flightNumber": "QR 84",
+              "originIata": "BER",
+              "destinationIata": "DOH",
+              "departureLocal": "2026-12-03T21:40:00",
+              "arrivalLocal": "2026-12-04T05:20:00",
+              "durationMinutes": 340
+            }
+          ],
+          "durationMinutes": 340,
+          "stops": 0,
+          "providerOfferId": "c179cf2e53ddc309c7090ef3c8db0e66",
+          "observedAt": "2026-12-02T19:43:50.809Z"
+        },
+        {
+          "provider": "ignav",
+          "priceAmount": 563,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Qatar Airways",
+              "flightNumber": "QR 82",
+              "originIata": "BER",
+              "destinationIata": "DOH",
+              "departureLocal": "2026-12-03T15:15:00",
+              "arrivalLocal": "2026-12-03T23:10:00",
+              "durationMinutes": 355
+            }
+          ],
+          "durationMinutes": 355,
+          "stops": 0,
+          "providerOfferId": "e0da460a357b8f5b8373d6c533fb21c5",
+          "observedAt": "2026-12-02T19:43:50.809Z"
+        }
+      ]
+    },
+    "serpapi|BER|DOH|2026-12-03|1|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T19:43:09.271Z",
+      "offers": [
+        {
+          "provider": "serpapi",
+          "priceAmount": 543,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Qatar Airways",
+              "flightNumber": "QR 80",
+              "originIata": "BER",
+              "destinationIata": "DOH",
+              "departureLocal": "2026-12-03 08:50",
+              "arrivalLocal": "2026-12-03 16:30",
+              "durationMinutes": 340
+            }
+          ],
+          "durationMinutes": 340,
+          "stops": 0,
+          "providerOfferId": "WyJDalJJTkZsRFNYRjFPRmxUTFdOQlJYZEhhVkZDUnkwdExTMHRMUzB0TFhsc1pISXhNMEZCUVVGQlIzTlJaRTEzU1hsTlQxbEJFZ1JSVWpnd0dnc0k1cWNERUFJYUEwVlZVamdjY0tmTEF3PT0iLFtbIkJFUiIsIjIwMjYtMTItMDMiLCJET0giLG51bGwsIlFSIiwiODAiXV1d",
+          "observedAt": "2026-12-02T19:43:09.271Z"
+        },
+        {
+          "provider": "serpapi",
+          "priceAmount": 543,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Qatar Airways",
+              "flightNumber": "QR 84",
+              "originIata": "BER",
+              "destinationIata": "DOH",
+              "departureLocal": "2026-12-03 21:40",
+              "arrivalLocal": "2026-12-04 05:20",
+              "durationMinutes": 340
+            }
+          ],
+          "durationMinutes": 340,
+          "stops": 0,
+          "providerOfferId": "WyJDalJJTkZsRFNYRjFPRmxUTFdOQlJYZEhhVkZDUnkwdExTMHRMUzB0TFhsc1pISXhNMEZCUVVGQlIzTlJaRTEzU1hsTlQxbEJFZ1JSVWpnMEdnc0k1cWNERUFJYUEwVlZVamdjY0tmTEF3PT0iLFtbIkJFUiIsIjIwMjYtMTItMDMiLCJET0giLG51bGwsIlFSIiwiODQiXV1d",
+          "observedAt": "2026-12-02T19:43:09.271Z"
+        },
+        {
+          "provider": "serpapi",
+          "priceAmount": 563,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Qatar Airways",
+              "flightNumber": "QR 82",
+              "originIata": "BER",
+              "destinationIata": "DOH",
+              "departureLocal": "2026-12-03 15:15",
+              "arrivalLocal": "2026-12-03 23:10",
+              "durationMinutes": 355
+            }
+          ],
+          "durationMinutes": 355,
+          "stops": 0,
+          "providerOfferId": "WyJDalJJTkZsRFNYRjFPRmxUTFdOQlJYZEhhVkZDUnkwdExTMHRMUzB0TFhsc1pISXhNMEZCUVVGQlIzTlJaRTEzU1hsTlQxbEJFZ1JSVWpneUdnc0l0cmNERUFJYUEwVlZVamdjY0o3Y0F3PT0iLFtbIkJFUiIsIjIwMjYtMTItMDMiLCJET0giLG51bGwsIlFSIiwiODIiXV1d",
+          "observedAt": "2026-12-02T19:43:09.271Z"
+        }
+      ]
+    },
+    "ignav|BER|DOH|2027-02-01|1|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T19:22:14.500Z",
+      "offers": [
+        {
+          "provider": "ignav",
+          "priceAmount": 451,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Qatar Airways",
+              "flightNumber": "QR 80",
+              "originIata": "BER",
+              "destinationIata": "DOH",
+              "departureLocal": "2027-02-01T08:50:00",
+              "arrivalLocal": "2027-02-01T16:30:00",
+              "durationMinutes": 340
+            }
+          ],
+          "durationMinutes": 340,
+          "stops": 0,
+          "providerOfferId": "ff4be03532819ea337e0def917878d94",
+          "observedAt": "2026-12-02T19:22:14.500Z"
+        },
+        {
+          "provider": "ignav",
+          "priceAmount": 451,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Qatar Airways",
+              "flightNumber": "QR 82",
+              "originIata": "BER",
+              "destinationIata": "DOH",
+              "departureLocal": "2027-02-01T15:15:00",
+              "arrivalLocal": "2027-02-01T22:55:00",
+              "durationMinutes": 340
+            }
+          ],
+          "durationMinutes": 340,
+          "stops": 0,
+          "providerOfferId": "1f5e749cbd077e682a518ee7520830c2",
+          "observedAt": "2026-12-02T19:22:14.500Z"
+        },
+        {
+          "provider": "ignav",
+          "priceAmount": 451,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Qatar Airways",
+              "flightNumber": "QR 84",
+              "originIata": "BER",
+              "destinationIata": "DOH",
+              "departureLocal": "2027-02-01T21:40:00",
+              "arrivalLocal": "2027-02-02T05:20:00",
+              "durationMinutes": 340
+            }
+          ],
+          "durationMinutes": 340,
+          "stops": 0,
+          "providerOfferId": "5c043a083315fca39a52bfa3a8167033",
+          "observedAt": "2026-12-02T19:22:14.500Z"
+        }
+      ]
+    },
+    "serpapi|BER|DOH|2027-02-01|1|0|0|0|economy|0|EUR": {
+      "fetchedAt": "2026-12-02T19:22:11.889Z",
+      "offers": [
+        {
+          "provider": "serpapi",
+          "priceAmount": 451,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Qatar Airways",
+              "flightNumber": "QR 80",
+              "originIata": "BER",
+              "destinationIata": "DOH",
+              "departureLocal": "2027-02-01 08:50",
+              "arrivalLocal": "2027-02-01 16:30",
+              "durationMinutes": 340
+            }
+          ],
+          "durationMinutes": 340,
+          "stops": 0,
+          "providerOfferId": "WyJDalJJVFRGcWNqUTJOV3RMVjAxQlFVUXdNbWRDUnkwdExTMHRMUzB0TFc5cmVIUXlNVUZCUVVGQlIzTlJZaTFOUXkxaFIwdEJFZ1JSVWpnd0dnc0loZUFDRUFJYUEwVlZVamdjY01UOUFnPT0iLFtbIkJFUiIsIjIwMjctMDItMDEiLCJET0giLG51bGwsIlFSIiwiODAiXV1d",
+          "observedAt": "2026-12-02T19:22:11.889Z"
+        },
+        {
+          "provider": "serpapi",
+          "priceAmount": 451,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Qatar Airways",
+              "flightNumber": "QR 82",
+              "originIata": "BER",
+              "destinationIata": "DOH",
+              "departureLocal": "2027-02-01 15:15",
+              "arrivalLocal": "2027-02-01 22:55",
+              "durationMinutes": 340
+            }
+          ],
+          "durationMinutes": 340,
+          "stops": 0,
+          "providerOfferId": "WyJDalJJVFRGcWNqUTJOV3RMVjAxQlFVUXdNbWRDUnkwdExTMHRMUzB0TFc5cmVIUXlNVUZCUVVGQlIzTlJZaTFOUXkxaFIwdEJFZ1JSVWpneUdnc0loZUFDRUFJYUEwVlZVamdjY01UOUFnPT0iLFtbIkJFUiIsIjIwMjctMDItMDEiLCJET0giLG51bGwsIlFSIiwiODIiXV1d",
+          "observedAt": "2026-12-02T19:22:11.889Z"
+        },
+        {
+          "provider": "serpapi",
+          "priceAmount": 451,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Qatar Airways",
+              "flightNumber": "QR 84",
+              "originIata": "BER",
+              "destinationIata": "DOH",
+              "departureLocal": "2027-02-01 21:40",
+              "arrivalLocal": "2027-02-02 05:20",
+              "durationMinutes": 340
+            }
+          ],
+          "durationMinutes": 340,
+          "stops": 0,
+          "providerOfferId": "WyJDalJJVFRGcWNqUTJOV3RMVjAxQlFVUXdNbWRDUnkwdExTMHRMUzB0TFc5cmVIUXlNVUZCUVVGQlIzTlJZaTFOUXkxaFIwdEJFZ1JSVWpnMEdnc0loZUFDRUFJYUEwVlZVamdjY01UOUFnPT0iLFtbIkJFUiIsIjIwMjctMDItMDEiLCJET0giLG51bGwsIlFSIiwiODQiXV1d",
+          "observedAt": "2026-12-02T19:22:11.889Z"
+        }
+      ]
+    },
+    "ignav|BER|DOH|2027-02-01|1|0|0|0|economy|EUR": {
+      "fetchedAt": "2026-12-02T15:50:28.004Z",
+      "offers": [
+        {
+          "provider": "ignav",
+          "priceAmount": 130,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Pegasus",
+              "flightNumber": "PC 978",
+              "originIata": "BER",
+              "destinationIata": "SAW",
+              "departureLocal": "2027-02-01T12:20:00",
+              "arrivalLocal": "2027-02-01T17:15:00",
+              "durationMinutes": 175
+            },
+            {
+              "airline": "Pegasus",
+              "flightNumber": "PC 614",
+              "originIata": "SAW",
+              "destinationIata": "DOH",
+              "departureLocal": "2027-02-01T21:00:00",
+              "arrivalLocal": "2027-02-02T01:00:00",
+              "durationMinutes": 240
+            }
+          ],
+          "durationMinutes": 640,
+          "stops": 1,
+          "providerOfferId": "b566827c16ae58bff8249b19039592c4",
+          "observedAt": "2026-12-02T15:50:28.003Z"
+        },
+        {
+          "provider": "ignav",
+          "priceAmount": 136,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "PC",
+              "flightNumber": "PC 982",
+              "originIata": "BER",
+              "destinationIata": "SAW",
+              "departureLocal": "2027-02-01T09:10:00",
+              "arrivalLocal": "2027-02-01T14:05:00",
+              "durationMinutes": 175
+            },
+            {
+              "airline": "PC",
+              "flightNumber": "PC 614",
+              "originIata": "SAW",
+              "destinationIata": "DOH",
+              "departureLocal": "2027-02-01T21:00:00",
+              "arrivalLocal": "2027-02-02T01:00:00",
+              "durationMinutes": 240
+            }
+          ],
+          "durationMinutes": 830,
+          "stops": 1,
+          "providerOfferId": "c05e75f49be4cf1f7f7d94aaca0e59b2",
+          "observedAt": "2026-12-02T15:50:28.003Z"
+        },
+        {
+          "provider": "ignav",
+          "priceAmount": 203,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Royal Jordanian",
+              "flightNumber": "RJ 138",
+              "originIata": "BER",
+              "destinationIata": "AMM",
+              "departureLocal": "2027-02-01T15:10:00",
+              "arrivalLocal": "2027-02-01T21:30:00",
+              "durationMinutes": 260
+            },
+            {
+              "airline": "Royal Jordanian",
+              "flightNumber": "RJ 650",
+              "originIata": "AMM",
+              "destinationIata": "DOH",
+              "departureLocal": "2027-02-02T01:10:00",
+              "arrivalLocal": "2027-02-02T03:45:00",
+              "durationMinutes": 155
+            }
+          ],
+          "durationMinutes": 635,
+          "stops": 1,
+          "providerOfferId": "8b2c675680455bc237f787725dcbb144",
+          "observedAt": "2026-12-02T15:50:28.003Z"
+        },
+        {
+          "provider": "ignav",
+          "priceAmount": 333,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "PC",
+              "flightNumber": "PC 5008",
+              "originIata": "BER",
+              "destinationIata": "AYT",
+              "departureLocal": "2027-02-01T11:25:00",
+              "arrivalLocal": "2027-02-01T16:40:00",
+              "durationMinutes": 195
+            },
+            {
+              "airline": "PC",
+              "flightNumber": "PC 2015",
+              "originIata": "AYT",
+              "destinationIata": "SAW",
+              "departureLocal": "2027-02-01T19:40:00",
+              "arrivalLocal": "2027-02-01T21:00:00",
+              "durationMinutes": 80
+            },
+            {
+              "airline": "PC",
+              "flightNumber": "PC 614",
+              "originIata": "SAW",
+              "destinationIata": "DOH",
+              "departureLocal": "2027-02-02T21:00:00",
+              "arrivalLocal": "2027-02-03T01:00:00",
+              "durationMinutes": 240
+            }
+          ],
+          "durationMinutes": 2135,
+          "stops": 2,
+          "providerOfferId": "191d94120bdf6a601cd735cdb57ba8da",
+          "observedAt": "2026-12-02T15:50:28.003Z"
+        },
+        {
+          "provider": "ignav",
+          "priceAmount": 427,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Condor",
+              "flightNumber": "DE 2552",
+              "originIata": "BER",
+              "destinationIata": "AUH",
+              "departureLocal": "2027-02-01T10:00:00",
+              "arrivalLocal": "2027-02-01T19:10:00",
+              "durationMinutes": 370
+            },
+            {
+              "airline": "Etihad",
+              "flightNumber": "EY 669",
+              "originIata": "AUH",
+              "destinationIata": "DOH",
+              "departureLocal": "2027-02-01T20:45:00",
+              "arrivalLocal": "2027-02-01T20:50:00",
+              "durationMinutes": 65
+            }
+          ],
+          "durationMinutes": 530,
+          "stops": 1,
+          "providerOfferId": "cdda1d684160fb8d21b1140936f4bed4",
+          "observedAt": "2026-12-02T15:50:28.003Z"
+        },
+        {
+          "provider": "ignav",
+          "priceAmount": 445,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Turkish Airlines",
+              "flightNumber": "TK 1726",
+              "originIata": "BER",
+              "destinationIata": "IST",
+              "departureLocal": "2027-02-01T14:35:00",
+              "arrivalLocal": "2027-02-01T19:35:00",
+              "durationMinutes": 180
+            },
+            {
+              "airline": "Turkish Airlines",
+              "flightNumber": "TK 780",
+              "originIata": "IST",
+              "destinationIata": "DOH",
+              "departureLocal": "2027-02-01T20:35:00",
+              "arrivalLocal": "2027-02-02T00:45:00",
+              "durationMinutes": 250
+            }
+          ],
+          "durationMinutes": 490,
+          "stops": 1,
+          "providerOfferId": "832ee0d8df0d367e538c3aaf6bade9b9",
+          "observedAt": "2026-12-02T15:50:28.003Z"
+        },
+        {
+          "provider": "ignav",
+          "priceAmount": 445,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "TK",
+              "flightNumber": "TK 1730",
+              "originIata": "BER",
+              "destinationIata": "IST",
+              "departureLocal": "2027-02-01T13:05:00",
+              "arrivalLocal": "2027-02-01T18:10:00",
+              "durationMinutes": 185
+            },
+            {
+              "airline": "TK",
+              "flightNumber": "TK 780",
+              "originIata": "IST",
+              "destinationIata": "DOH",
+              "departureLocal": "2027-02-01T20:35:00",
+              "arrivalLocal": "2027-02-02T00:45:00",
+              "durationMinutes": 250
+            }
+          ],
+          "durationMinutes": 580,
+          "stops": 1,
+          "providerOfferId": "fcecf2233c74a9556537eaeac40ab397",
+          "observedAt": "2026-12-02T15:50:28.003Z"
+        },
+        {
+          "provider": "ignav",
+          "priceAmount": 445,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "TK",
+              "flightNumber": "TK 1722",
+              "originIata": "BER",
+              "destinationIata": "IST",
+              "departureLocal": "2027-02-01T10:50:00",
+              "arrivalLocal": "2027-02-01T15:55:00",
+              "durationMinutes": 185
+            },
+            {
+              "airline": "TK",
+              "flightNumber": "TK 780",
+              "originIata": "IST",
+              "destinationIata": "DOH",
+              "departureLocal": "2027-02-01T20:35:00",
+              "arrivalLocal": "2027-02-02T00:45:00",
+              "durationMinutes": 250
+            }
+          ],
+          "durationMinutes": 715,
+          "stops": 1,
+          "providerOfferId": "5511e6a4cd944896915cabc5c4103ba1",
+          "observedAt": "2026-12-02T15:50:28.003Z"
+        },
+        {
+          "provider": "ignav",
+          "priceAmount": 450,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Turkish Airlines",
+              "flightNumber": "TK 1724",
+              "originIata": "BER",
+              "destinationIata": "IST",
+              "departureLocal": "2027-02-01T19:20:00",
+              "arrivalLocal": "2027-02-02T00:15:00",
+              "durationMinutes": 175
+            },
+            {
+              "airline": "Turkish Airlines",
+              "flightNumber": "TK 780",
+              "originIata": "IST",
+              "destinationIata": "DOH",
+              "departureLocal": "2027-02-02T20:35:00",
+              "arrivalLocal": "2027-02-03T00:45:00",
+              "durationMinutes": 250
+            }
+          ],
+          "durationMinutes": 1645,
+          "stops": 1,
+          "providerOfferId": "f7c4aea89d9518f91676602b42bc8b45",
+          "observedAt": "2026-12-02T15:50:28.003Z"
+        },
+        {
+          "provider": "ignav",
+          "priceAmount": 451,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Qatar Airways",
+              "flightNumber": "QR 80",
+              "originIata": "BER",
+              "destinationIata": "DOH",
+              "departureLocal": "2027-02-01T08:50:00",
+              "arrivalLocal": "2027-02-01T16:30:00",
+              "durationMinutes": 340
+            }
+          ],
+          "durationMinutes": 340,
+          "stops": 0,
+          "providerOfferId": "c170e5c40be5aa043241991a40adfd19",
+          "observedAt": "2026-12-02T15:50:28.003Z"
+        }
+      ]
+    },
+    "serpapi|BER|DOH|2027-02-01|1|0|0|0|economy|EUR": {
+      "fetchedAt": "2026-12-02T15:50:27.534Z",
+      "offers": [
+        {
+          "provider": "serpapi",
+          "priceAmount": 130,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Pegasus",
+              "flightNumber": "PC 978",
+              "originIata": "BER",
+              "destinationIata": "SAW",
+              "departureLocal": "2027-02-01 12:20",
+              "arrivalLocal": "2027-02-01 17:15",
+              "durationMinutes": 175
+            },
+            {
+              "airline": "Pegasus",
+              "flightNumber": "PC 614",
+              "originIata": "SAW",
+              "destinationIata": "DOH",
+              "departureLocal": "2027-02-01 21:00",
+              "arrivalLocal": "2027-02-02 01:00",
+              "durationMinutes": 240
+            }
+          ],
+          "durationMinutes": 640,
+          "stops": 1,
+          "providerOfferId": "WyJDalJJTjIxM1JpMDViMnhyYkVsQlJUVTVVM2RDUnkwdExTMHRMWFowWW1keE15MXVNVUZCUVVGQlIzTlJVRlEwUlhReWJXOUJFZ3RRUXprM09IeFFRell4TkJvS0NLNWxFQUlhQTBWVlVqZ2NjSWR1IixbWyJCRVIiLCIyMDI3LTAyLTAxIiwiU0FXIixudWxsLCJQQyIsIjk3OCJdLFsiU0FXIiwiMjAyNy0wMi0wMSIsIkRPSCIsbnVsbCwiUEMiLCI2MTQiXV1d",
+          "observedAt": "2026-12-02T15:50:27.534Z"
+        },
+        {
+          "provider": "serpapi",
+          "priceAmount": 203,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Royal Jordanian",
+              "flightNumber": "RJ 138",
+              "originIata": "BER",
+              "destinationIata": "AMM",
+              "departureLocal": "2027-02-01 15:10",
+              "arrivalLocal": "2027-02-01 21:30",
+              "durationMinutes": 260
+            },
+            {
+              "airline": "Royal Jordanian",
+              "flightNumber": "RJ 650",
+              "originIata": "AMM",
+              "destinationIata": "DOH",
+              "departureLocal": "2027-02-02 01:10",
+              "arrivalLocal": "2027-02-02 03:45",
+              "durationMinutes": 155
+            }
+          ],
+          "durationMinutes": 635,
+          "stops": 1,
+          "providerOfferId": "WyJDalJJTjIxM1JpMDViMnhyYkVsQlJUVTVVM2RDUnkwdExTMHRMWFowWW1keE15MXVNVUZCUVVGQlIzTlJVRlEwUlhReWJXOUJFZ3RTU2pFek9IeFNTalkxTUJvTENQMmRBUkFDR2dORlZWSTRISERFcXdFPSIsW1siQkVSIiwiMjAyNy0wMi0wMSIsIkFNTSIsbnVsbCwiUkoiLCIxMzgiXSxbIkFNTSIsIjIwMjctMDItMDIiLCJET0giLG51bGwsIlJKIiwiNjUwIl1dXQ==",
+          "observedAt": "2026-12-02T15:50:27.534Z"
+        },
+        {
+          "provider": "serpapi",
+          "priceAmount": 427,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Condor",
+              "flightNumber": "DE 2552",
+              "originIata": "BER",
+              "destinationIata": "AUH",
+              "departureLocal": "2027-02-01 10:00",
+              "arrivalLocal": "2027-02-01 19:10",
+              "durationMinutes": 370
+            },
+            {
+              "airline": "Etihad",
+              "flightNumber": "EY 669",
+              "originIata": "AUH",
+              "destinationIata": "DOH",
+              "departureLocal": "2027-02-01 20:45",
+              "arrivalLocal": "2027-02-01 20:50",
+              "durationMinutes": 65
+            }
+          ],
+          "durationMinutes": 530,
+          "stops": 1,
+          "providerOfferId": "WyJDalJJTjIxM1JpMDViMnhyYkVsQlJUVTVVM2RDUnkwdExTMHRMWFowWW1keE15MXVNVUZCUVVGQlIzTlJVRlEwUlhReWJXOUJFZ3hFUlRJMU5USjhSVmsyTmprYUN3aVh6UUlRQWhvRFJWVlNPQnh3NCtrQyIsW1siQkVSIiwiMjAyNy0wMi0wMSIsIkFVSCIsbnVsbCwiREUiLCIyNTUyIl0sWyJBVUgiLCIyMDI3LTAyLTAxIiwiRE9IIixudWxsLCJFWSIsIjY2OSJdXV0=",
+          "observedAt": "2026-12-02T15:50:27.534Z"
+        },
+        {
+          "provider": "serpapi",
+          "priceAmount": 445,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Turkish Airlines",
+              "flightNumber": "TK 1726",
+              "originIata": "BER",
+              "destinationIata": "IST",
+              "departureLocal": "2027-02-01 14:35",
+              "arrivalLocal": "2027-02-01 19:35",
+              "durationMinutes": 180
+            },
+            {
+              "airline": "Turkish Airlines",
+              "flightNumber": "TK 780",
+              "originIata": "IST",
+              "destinationIata": "DOH",
+              "departureLocal": "2027-02-01 20:35",
+              "arrivalLocal": "2027-02-02 00:45",
+              "durationMinutes": 250
+            }
+          ],
+          "durationMinutes": 490,
+          "stops": 1,
+          "providerOfferId": "WyJDalJJTjIxM1JpMDViMnhyYkVsQlJUVTVVM2RDUnkwdExTMHRMWFowWW1keE15MXVNVUZCUVVGQlIzTlJVRlEwUlhReWJXOUJFZ3hVU3pFM01qWjhWRXMzT0RBYUN3aWoyd0lRQWhvRFJWVlNPQnh3aXZrQyIsW1siQkVSIiwiMjAyNy0wMi0wMSIsIklTVCIsbnVsbCwiVEsiLCIxNzI2Il0sWyJJU1QiLCIyMDI3LTAyLTAxIiwiRE9IIixudWxsLCJUSyIsIjc4MCJdXV0=",
+          "observedAt": "2026-12-02T15:50:27.534Z"
+        },
+        {
+          "provider": "serpapi",
+          "priceAmount": 450,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Turkish Airlines",
+              "flightNumber": "TK 1724",
+              "originIata": "BER",
+              "destinationIata": "IST",
+              "departureLocal": "2027-02-01 19:20",
+              "arrivalLocal": "2027-02-02 00:15",
+              "durationMinutes": 175
+            },
+            {
+              "airline": "Turkish Airlines",
+              "flightNumber": "TK 780",
+              "originIata": "IST",
+              "destinationIata": "DOH",
+              "departureLocal": "2027-02-02 20:35",
+              "arrivalLocal": "2027-02-03 00:45",
+              "durationMinutes": 250
+            }
+          ],
+          "durationMinutes": 1645,
+          "stops": 1,
+          "providerOfferId": "WyJDalJJTjIxM1JpMDViMnhyYkVsQlJUVTVVM2RDUnkwdExTMHRMWFowWW1keE15MXVNVUZCUVVGQlIzTlJVRlEwUlhReWJXOUJFZ3hVU3pFM01qUjhWRXMzT0RBYUN3aVgzd0lRQWhvRFJWVlNPQnh3cVAwQyIsW1siQkVSIiwiMjAyNy0wMi0wMSIsIklTVCIsbnVsbCwiVEsiLCIxNzI0Il0sWyJJU1QiLCIyMDI3LTAyLTAyIiwiRE9IIixudWxsLCJUSyIsIjc4MCJdXV0=",
+          "observedAt": "2026-12-02T15:50:27.534Z"
+        },
+        {
+          "provider": "serpapi",
+          "priceAmount": 451,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Qatar Airways",
+              "flightNumber": "QR 80",
+              "originIata": "BER",
+              "destinationIata": "DOH",
+              "departureLocal": "2027-02-01 08:50",
+              "arrivalLocal": "2027-02-01 16:30",
+              "durationMinutes": 340
+            }
+          ],
+          "durationMinutes": 340,
+          "stops": 0,
+          "providerOfferId": "WyJDalJJTjIxM1JpMDViMnhyYkVsQlJUVTVVM2RDUnkwdExTMHRMWFowWW1keE15MXVNVUZCUVVGQlIzTlJVRlEwUlhReWJXOUJFZ1JSVWpnd0dnc0loZUFDRUFJYUEwVlZVamdjY0tEK0FnPT0iLFtbIkJFUiIsIjIwMjctMDItMDEiLCJET0giLG51bGwsIlFSIiwiODAiXV1d",
+          "observedAt": "2026-12-02T15:50:27.534Z"
+        },
+        {
+          "provider": "serpapi",
+          "priceAmount": 451,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Qatar Airways",
+              "flightNumber": "QR 82",
+              "originIata": "BER",
+              "destinationIata": "DOH",
+              "departureLocal": "2027-02-01 15:15",
+              "arrivalLocal": "2027-02-01 22:55",
+              "durationMinutes": 340
+            }
+          ],
+          "durationMinutes": 340,
+          "stops": 0,
+          "providerOfferId": "WyJDalJJTjIxM1JpMDViMnhyYkVsQlJUVTVVM2RDUnkwdExTMHRMWFowWW1keE15MXVNVUZCUVVGQlIzTlJVRlEwUlhReWJXOUJFZ1JSVWpneUdnc0loZUFDRUFJYUEwVlZVamdjY0tEK0FnPT0iLFtbIkJFUiIsIjIwMjctMDItMDEiLCJET0giLG51bGwsIlFSIiwiODIiXV1d",
+          "observedAt": "2026-12-02T15:50:27.534Z"
+        },
+        {
+          "provider": "serpapi",
+          "priceAmount": 451,
+          "currency": "EUR",
+          "segments": [
+            {
+              "airline": "Qatar Airways",
+              "flightNumber": "QR 84",
+              "originIata": "BER",
+              "destinationIata": "DOH",
+              "departureLocal": "2027-02-01 21:40",
+              "arrivalLocal": "2027-02-02 05:20",
+              "durationMinutes": 340
+            }
+          ],
+          "durationMinutes": 340,
+          "stops": 0,
+          "providerOfferId": "WyJDalJJTjIxM1JpMDViMnhyYkVsQlJUVTVVM2RDUnkwdExTMHRMWFowWW1keE15MXVNVUZCUVVGQlIzTlJVRlEwUlhReWJXOUJFZ1JSVWpnMEdnc0loZUFDRUFJYUEwVlZVamdjY0tEK0FnPT0iLFtbIkJFUiIsIjIwMjctMDItMDEiLCJET0giLG51bGwsIlFSIiwiODQiXV1d",
+          "observedAt": "2026-12-02T15:50:27.534Z"
+        }
+      ]
+    }
+  }
+}
