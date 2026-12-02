@@ -11,6 +11,7 @@ import type {
 import { bookingStatus, paidAndOpen } from '../domain/saved-routes.js';
 import { airportDisplay, airportLabel } from './airports.js';
 import type { StopoverProposal } from '../domain/stopover.js';
+import type { StopoverPatternResult } from '../domain/stopover-patterns.js';
 import type { StopoverProposalView, StopoverView } from '../app/stopover-selector.js';
 import type { WeeklyPatternReport } from '../app/weekly-pattern-importer.js';
 import { html, raw } from './html.js';
@@ -162,7 +163,7 @@ function layout(title: string, body: string): string {
 <style>${raw(STYLES)}</style>
 </head>
 <body>
-<header><nav><a href="/">Flugplaner</a> <a href="/weekly-schedules">Wochenflugplaene</a> <a href="/segments">Flugsegmente</a> <a href="/connections">Verbindungen</a> <a href="/network">Netzwerk</a> <a href="/settings/airports">Flughaefen</a> <a href="/imports">Importe</a> <a href="/settings/quota">Kontingent</a></nav></header>
+<header><nav><a href="/">Flugplaner</a> <a href="/stopover-patterns">Stopover-Daten</a> <a href="/weekly-schedules">Wochenflugplaene</a> <a href="/segments">Flugsegmente</a> <a href="/connections">Verbindungen</a> <a href="/network">Netzwerk</a> <a href="/settings/airports">Flughaefen</a> <a href="/imports">Importe</a> <a href="/settings/quota">Kontingent</a></nav></header>
 <main>
 ${raw(body)}
 </main>
@@ -642,6 +643,87 @@ export function weeklySchedulesPage(params: {
   ${raw(list)}
   <h2>Wochenflugplan anlegen</h2>
   ${raw(weeklyForm(params.values, params.airports, '/weekly-schedules', 'create', params.error))}`,
+  );
+}
+
+export interface StopoverPatternFormValues {
+  originText: string;
+  hubText: string;
+  destinationText: string;
+  startDate: string;
+  weeks: string;
+  minDays: string;
+  maxDays: string;
+}
+
+export function defaultStopoverPatternValues(startDate: string): StopoverPatternFormValues {
+  return {
+    originText: '',
+    hubText: '',
+    destinationText: '',
+    startDate,
+    weeks: '8',
+    minDays: '1',
+    maxDays: '2',
+  };
+}
+
+export function stopoverPatternsPage(params: {
+  values: StopoverPatternFormValues;
+  result?: StopoverPatternResult;
+  error?: string;
+}): string {
+  const rows = (params.result?.candidates ?? [])
+    .map(
+      (candidate) => html`<tr>
+      <td data-label="Hinflug">${formatDate(candidate.outboundDate)}</td>
+      <td data-label="Ankunft Drehkreuz">${formatDate(candidate.hubArrivalDate)}</td>
+      <td data-label="Rueckflug">${formatDate(candidate.returnDate)}</td>
+      <td data-label="Aufenthaltstage">${candidate.stayDays}</td>
+      <td data-label="Muster">${candidate.outbound.airline} ${candidate.outbound.departureTime} bis ${candidate.outbound.arrivalTime}; ${candidate.inbound.airline} ${candidate.inbound.departureTime} bis ${candidate.inbound.arrivalTime}</td>
+    </tr>`,
+    )
+    .join('');
+  const result =
+    params.result?.candidates && params.result.candidates.length > 0
+      ? html`<table>
+    <caption>Stopover-Kandidaten</caption>
+    <thead><tr><th scope="col">Hinflug</th><th scope="col">Ankunft Drehkreuz</th><th scope="col">Rueckflug</th><th scope="col">Aufenthaltstage</th><th scope="col">Muster</th></tr></thead>
+    <tbody>${raw(rows)}</tbody>
+  </table>`
+      : params.result
+        ? html`<div class="notice" role="status">${params.result.message ?? 'Keine Kandidaten im Aufenthaltsfenster'}</div>`
+        : '';
+  const errorNotice = params.error
+    ? html`<div class="notice error" role="alert"><strong>Fehler:</strong> ${params.error}</div>`
+    : '';
+  return layout(
+    'Stopover-Daten',
+    html`<h1>Stopover-Daten</h1>
+  <p class="lead">Aus zwei Wochenmustern konkrete Datumsvorschlaege fuer einen Stopover berechnen. Die Berechnung ist rein lesend.</p>
+  ${raw(errorNotice)}
+  <form method="post" action="/stopover-patterns">
+    <div class="row">
+      <div class="field"><label for="stopoverOrigin">Startort</label>
+        <input id="stopoverOrigin" name="origin" value="${params.values.originText}" data-airport-input autocomplete="off" required></div>
+      <div class="field"><label for="stopoverHub">Drehkreuz</label>
+        <input id="stopoverHub" name="hub" value="${params.values.hubText}" data-airport-input autocomplete="off" required></div>
+      <div class="field"><label for="stopoverDestination">Ziel</label>
+        <input id="stopoverDestination" name="destination" value="${params.values.destinationText}" data-airport-input autocomplete="off" required></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="stopoverStartDate">Startdatum</label>
+        <input id="stopoverStartDate" name="startDate" type="date" value="${params.values.startDate}" required></div>
+      <div class="field"><label for="stopoverWeeks">Wochen</label>
+        <input id="stopoverWeeks" name="weeks" type="number" min="1" max="52" value="${params.values.weeks}" required></div>
+      <div class="field"><label for="stopoverMinDays">Min. Aufenthaltstage</label>
+        <input id="stopoverMinDays" name="minDays" type="number" min="0" max="30" value="${params.values.minDays}" required></div>
+      <div class="field"><label for="stopoverMaxDays">Max. Aufenthaltstage</label>
+        <input id="stopoverMaxDays" name="maxDays" type="number" min="0" max="30" value="${params.values.maxDays}" required></div>
+    </div>
+    <div class="actions"><button class="primary" type="submit">Stopover-Daten berechnen</button></div>
+  </form>
+  ${raw(result)}`,
   );
 }
 

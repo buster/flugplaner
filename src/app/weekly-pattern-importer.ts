@@ -4,7 +4,7 @@ import {
   localDatePart,
   localTimePart,
   parseApiDate,
-  weekdayOfDate,
+  weekdayOfLocalDate,
   type FidsFlight,
   type FidsProvider,
 } from '../domain/fids.js';
@@ -145,10 +145,6 @@ export class WeeklyPatternImporter {
         }
         continue;
       }
-      const departure = parseApiDate(flight.departureLocal);
-      if (!departure) {
-        continue;
-      }
       const departureTime = localTimePart(flight.departureLocal);
       const arrivalTime = localTimePart(flight.arrivalLocal);
       const key = `${destination.iata}|${flight.airline}|${departureTime}`;
@@ -161,7 +157,7 @@ export class WeeklyPatternImporter {
         durationMinutes: durationMinutes(flight.departureUtc, flight.arrivalUtc),
         weekdays: new Set<string>(),
       };
-      group.weekdays.add(weekdayOfDate(departure));
+      group.weekdays.add(weekdayOfLocalDate(flight.departureLocal));
       groups.set(key, group);
     }
 

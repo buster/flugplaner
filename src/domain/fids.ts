@@ -26,6 +26,11 @@ export function weekdayOfDate(date: Date): string {
   return WEEKDAYS[date.getUTCDay()] ?? 'MO';
 }
 
+export function weekdayOfLocalDate(value: string): string {
+  const date = new Date(`${localDatePart(value)}T00:00:00Z`);
+  return Number.isNaN(date.getTime()) ? 'MO' : weekdayOfDate(date);
+}
+
 export function localDatePart(value: string): string {
   return value.trim().slice(0, 10);
 }

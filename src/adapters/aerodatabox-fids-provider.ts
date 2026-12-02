@@ -87,14 +87,17 @@ export class FixtureFidsProvider implements FidsProvider {
     return this.calls;
   }
 
-  async fetch(_airportIata: string, fromLocal: string, toLocal: string): Promise<FidsFlight[]> {
+  async fetch(airportIata: string, fromLocal: string, toLocal: string): Promise<FidsFlight[]> {
     this.calls += 1;
     const flights = JSON.parse(await readFile(this.fixturePath, 'utf8')) as FidsFlight[];
     const from = parseApiDate(fromLocal);
     const to = parseApiDate(toLocal);
     return flights.filter((flight) => {
       const departure = parseApiDate(flight.departureLocal);
-      return Boolean(from && to && departure && departure >= from && departure <= to);
+      return (
+        flight.originIata === airportIata.toUpperCase() &&
+        Boolean(from && to && departure && departure >= from && departure <= to)
+      );
     });
   }
 }

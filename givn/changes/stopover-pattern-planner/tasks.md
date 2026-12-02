@@ -13,11 +13,11 @@ Owning use case: `givn/specs/plan-stopover-patterns/usecase.md`.
 
 - [x] **Zwei Muster ergeben einen Kandidaten**
   - Design constraints: neuer Abflug ab Startdatum, Ankunft am Drehkreuz, naechster Weiterflug, Aufenthaltstage als Kalenderdifferenz.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: stopover-calculation
+  - [x] COMMIT: 56d9f4e -- Batch: stopover-calculation
 
 - [x] **Zu enges Aufenthaltsfenster ergibt keine Kandidaten**
   - Design constraints: Fenster 3 bis 4 Tage filtert den 2-Tage-Kandidaten aus und meldet den Grund.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: stopover-calculation
+  - [x] COMMIT: 56d9f4e -- Batch: stopover-calculation
 
 ## Batch 2: Web-Oberflaeche (`plan-stopover-patterns`)
 

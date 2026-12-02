@@ -7,5 +7,8 @@
   "departureUtc":"2027-02-19 05:00Z","arrivalUtc":"2027-02-19 20:55Z"},
  {"number":"QF140","airline":"Qantas","originIata":"AKL","destinationIata":"SYD",
   "departureLocal":"2027-02-15 07:00+13:00","arrivalLocal":"2027-02-15 08:35+11:00",
-  "departureUtc":"2027-02-14 18:00Z","arrivalUtc":"2027-02-14 21:35Z"}
+  "departureUtc":"2027-02-14 18:00Z","arrivalUtc":"2027-02-14 21:35Z"},
+ {"number":"QR1146","airline":"Qatar Airways","originIata":"DOH","destinationIata":"BER",
+  "departureLocal":"2027-02-18 02:00+03:00","arrivalLocal":"2027-02-18 06:30+01:00",
+  "departureUtc":"2027-02-17 23:00Z","arrivalUtc":"2027-02-18 05:30Z"}
 ]

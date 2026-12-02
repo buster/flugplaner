@@ -11,6 +11,7 @@ import type { AirportDirectoryImporter } from '../app/airport-directory-importer
 import type { BerDestinationsImporter } from '../app/ber-destinations-importer.js';
 import type { RouteNetworkImporter } from '../app/route-network-importer.js';
 import type { WeeklyPatternImporter } from '../app/weekly-pattern-importer.js';
+import { planStopoverPatterns } from '../domain/stopover-patterns.js';
 import { resolveAirportList, resolveAirportText } from './airports.js';
 import { FAVICON_SVG } from './favicon.js';
 import { ONE_CITY_WARNING, type StopoverSelection } from '../app/stopover-selector.js';
@@ -22,6 +23,8 @@ import {
   planFormPage,
   planListPage,
   stopoverPage,
+  stopoverPatternsPage,
+  defaultStopoverPatternValues,
   weeklySchedulesPage,
   weeklyScheduleEditPage,
   defaultWeeklyValues,
@@ -166,6 +169,18 @@ function parseWeeklyDraft(body: FormBody, directory: HubDirectory): import('../d
     durationMinutes: numberOrNaN(body.durationMinutes),
     nightFlight: body.nightFlight === 'on',
     note: single(body.note),
+  };
+}
+
+function stopoverPatternValuesFromBody(body: FormBody, fallbackStartDate: string) {
+  return {
+    originText: single(body.origin),
+    hubText: single(body.hub),
+    destinationText: single(body.destination),
+    startDate: single(body.startDate) || fallbackStartDate,
+    weeks: single(body.weeks) || '8',
+    minDays: single(body.minDays) || '1',
+    maxDays: single(body.maxDays) || '2',
   };
 }
 
@@ -577,6 +592,63 @@ export function createApp(dependencies: AppDependencies): Express {
         }
         if (error instanceof NotFoundError) {
           response.status(404).type('html').send(errorPage('Wochenflugplan nicht gefunden', error.message, '/weekly-schedules', 'Zur Liste'));
+          return;
+        }
+        throw error;
+      }
+    }),
+  );
+
+  app.get(
+    '/stopover-patterns',
+    handle(async (_request, response) => {
+      response.type('html').send(
+        stopoverPatternsPage({
+          values: defaultStopoverPatternValues(new Date().toISOString().slice(0, 10)),
+        }),
+      );
+    }),
+  );
+
+  app.post(
+    '/stopover-patterns',
+    handle(async (request, response) => {
+      const body = request.body as FormBody;
+      const values = stopoverPatternValuesFromBody(body, new Date().toISOString().slice(0, 10));
+      try {
+        const origin = resolveAirportText(directory, values.originText, 'Startort');
+        const hub = resolveAirportText(directory, values.hubText, 'Drehkreuz');
+        const destination = resolveAirportText(directory, values.destinationText, 'Ziel');
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(values.startDate) || Number.isNaN(Date.parse(`${values.startDate}T00:00:00Z`))) {
+          throw new ValidationError('invalid-date', 'Bitte ein gueltiges Startdatum angeben');
+        }
+        const weeks = Number(values.weeks);
+        if (!Number.isInteger(weeks) || weeks < 1 || weeks > 52) {
+          throw new ValidationError('invalid-weeks', 'Wochen muessen zwischen 1 und 52 liegen');
+        }
+        const minDays = Number(values.minDays);
+        const maxDays = Number(values.maxDays);
+        if (!Number.isInteger(minDays) || minDays < 0 || !Number.isInteger(maxDays) || maxDays > 30) {
+          throw new ValidationError('invalid-days', 'Aufenthaltstage muessen zwischen 0 und 30 liegen');
+        }
+        if (minDays > maxDays) {
+          throw new ValidationError('invalid-window', 'Min. Aufenthaltstage duerfen nicht groesser als Max. Aufenthaltstage sein');
+        }
+        const schedules = await weekly.list();
+        const result = planStopoverPatterns({
+          schedules,
+          origin,
+          hub,
+          destination,
+          startDate: values.startDate,
+          weeks,
+          minDays,
+          maxDays,
+        });
+        response.type('html').send(stopoverPatternsPage({ values, result }));
+      } catch (error) {
+        if (error instanceof ValidationError) {
+          response.status(422).type('html').send(stopoverPatternsPage({ values, error: error.message }));
           return;
         }
         throw error;
