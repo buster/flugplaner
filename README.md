@@ -119,8 +119,8 @@ Proprietary. All rights reserved; no license is granted.
 
 Merged report: [coverage/cobertura-coverage.xml](coverage/cobertura-coverage.xml)
 
-Line coverage: 84% (5512/6537)
-Branch coverage: 74% (953/1292)
+Line coverage: 84% (5521/6546)
+Branch coverage: 74% (961/1300)
 
 Reproduce the result:
 

@@ -1,44 +1,67 @@
 {
   "schema": 4,
   "change": "connected-stopover-list",
-  "status": "pending",
-  "candidate_revision": null,
-  "tested_revision": null,
+  "status": "proven",
+  "candidate_revision": "c52bbb5d5ef5825392d410eed8cab75512fb54c4",
+  "tested_revision": "c52bbb5d5ef5825392d410eed8cab75512fb54c4",
   "test_levels": {
+    "e2e": {
+      "status": "passed",
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 32.813242237
+    },
     "non_e2e": {
       "status": "passed",
       "total": 77,
       "passed": 77,
       "failed": 0,
       "skipped": 0,
-      "seconds": 3.032701826
+      "seconds": 3.016457637
     }
   },
-  "coverage": null,
+  "coverage": {
+    "status": "passed",
+    "line_covered": 5521,
+    "line_valid": 6546,
+    "line_percent": 84
+  },
   "test_level_evidence": {
+    "e2e": {
+      "inputs": {
+        "revision": "c52bbb5d5ef5825392d410eed8cab75512fb54c4",
+        "features_digest": "ef46832f6088fc10f14b671beb45e7576c2f9b9cb177fb85c01a6ec00291ba80",
+        "command_digest": "2e3ce1e7293833df8f699080d094150c3d7cf90d6ec871abf8feee8bc0a05291",
+        "content_digest": "a0b90bcb3fa7b9fcfca4f5b51b997352f35146784c37f5ed9a236d63ac991cca",
+        "test_level": "e2e"
+      },
+      "result_digest": "b0c57b093cbea7c7f6e41294d2c54bb6cc9c4bb4f301cb597e79349e4ae98a90"
+    },
     "non_e2e": {
       "inputs": {
-        "revision": "3b0cc6f960448c461744b40f5c32ca300783d101",
+        "revision": "c52bbb5d5ef5825392d410eed8cab75512fb54c4",
         "features_digest": "ef46832f6088fc10f14b671beb45e7576c2f9b9cb177fb85c01a6ec00291ba80",
         "command_digest": "c109e7d20f97d1405029f2d383ea5241efae9143050635670695a6e1f15d7be8",
-        "content_digest": "e8a9a81b52c43866427bdec1d30ed6feebd3c141656a4f7af0067273c140da2e",
+        "content_digest": "a0b90bcb3fa7b9fcfca4f5b51b997352f35146784c37f5ed9a236d63ac991cca",
         "test_level": "non_e2e"
       },
       "result_digest": "bf9b5fb063c17bcf79444ce1b47076e19d348d99786e08f7d2f6f61cf6950e02"
     }
   },
-  "coverage_inputs": null,
-  "merge_completed": true,
-  "merged_deltas": [
-    "select-halfway-stopovers/select-halfway-stopovers.feature"
-  ],
-  "merge_in_progress": null,
-  "merge_plan": [
-    "select-halfway-stopovers/select-halfway-stopovers.feature"
-  ],
-  "merge_targets": {
-    "select-halfway-stopovers/select-halfway-stopovers.feature": "givn/specs/select-halfway-stopovers/select-halfway-stopovers.feature"
+  "coverage_inputs": {
+    "revision": "c52bbb5d5ef5825392d410eed8cab75512fb54c4",
+    "features_digest": "ef46832f6088fc10f14b671beb45e7576c2f9b9cb177fb85c01a6ec00291ba80",
+    "command_digest": "16b6296c6b3d3f329e8b035453b00bf9212254940aef50d3404ae7f509a74424",
+    "content_digest": "a0b90bcb3fa7b9fcfca4f5b51b997352f35146784c37f5ed9a236d63ac991cca",
+    "test_level": "coverage"
   },
-  "started_at_unix": 1796212763,
-  "finished_at_unix": null
+  "merge_completed": true,
+  "merged_deltas": [],
+  "merge_in_progress": null,
+  "merge_plan": [],
+  "merge_targets": {},
+  "started_at_unix": 1796213116,
+  "finished_at_unix": 1796213195
 }
