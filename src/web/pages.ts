@@ -1340,7 +1340,8 @@ export function connectionSearchPage(params: {
         : html`<h2>Mit einem Stopp</h2><p class="muted">Keine Verbindung mit einem Stopp.</p>`
       : '';
   const resultNotice = params.result?.message
-    ? html`<div class="notice" role="status">${params.result.message}</div>`
+    ? html`<div class="notice" role="status"><strong>${params.result.message}</strong>
+      <p class="help">Die Suche nutzt nur gespeicherte Direktstrecken. Weitere Netze unter <a href="/network">Netzwerk</a> importieren oder Strecken unter <a href="/connections">Verbindungen</a> ergaenzen.</p></div>`
     : '';
   return layout(
     'Verbindungssuche',
@@ -1361,9 +1362,9 @@ export function connectionSearchPage(params: {
     </div>
     <div class="actions"><button class="primary" type="submit">Verbindungen suchen</button></div>
   </form>
-  <p class="help"><strong>abgeleitet</strong> bedeutet: Die Strecke ist nur in der Gegenrichtung gespeichert. Die Anwendung nimmt an, dass sie in beide Richtungen fliegt. Direkte Strecken pflegst du unter <a href="/connections">Verbindungen</a>, Netzdaten importierst du unter <a href="/network">Netzwerk</a>.</p>
   ${raw(resultNotice)}
   ${raw(summary)}
+  <p class="help"><strong>abgeleitet</strong> bedeutet: Die Strecke ist nur in der Gegenrichtung gespeichert. Die Anwendung nimmt an, dass sie in beide Richtungen fliegt. Direkte Strecken pflegst du unter <a href="/connections">Verbindungen</a>, Netzdaten importierst du unter <a href="/network">Netzwerk</a>.</p>
   ${raw(directList)}
   ${raw(oneStopList)}`,
   );
