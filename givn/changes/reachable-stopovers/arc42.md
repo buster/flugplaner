@@ -13,7 +13,7 @@
 | 9 | 09 architecture-decisions | No | No new ADR. |
 | 10 | 10 quality-requirements | Yes | Derived halfway, reachable view and save scenarios. |
 | 11 | 11 risks-and-technical-debt | Yes | Derived direction remains an assumption. |
-| 12 | 12 glossary | No | Existing `Abgeleitete Teilstrecke` covers the term. |
+| 12 | 12 glossary | Yes | Added `Erreichbare Stopover-Stadt`; `Abgeleitete Teilstrecke` already existed. |
 
 ## Status
 
