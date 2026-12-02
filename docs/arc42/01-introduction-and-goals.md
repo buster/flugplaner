@@ -21,6 +21,7 @@
 16. **Streckennetz:** Direktziele eines Flughafens per AeroDataBox importieren und mit Airline, Frequenz und Saison anzeigen.
 17. **Wochenmuster:** Aus einer Beispielwoche Wochentage und Zeiten je Strecke und Airline importieren.
 18. **Stopover-Daten:** Aus zwei Wochenmustern konkrete Datumspaare fuer einen 1- bis 2-taegigen Stopover berechnen.
+19. **Verbindungssuche:** Direkte und Ein-Stopp-Verbindungen zwischen zwei Flughaefen anzeigen und die Richtungsherkunft jeder Teilstrecke kennzeichnen.
 
 Die ausfuehrbare Spezifikation ist `givn/specs/`; fuehrend sind `configure-travel-plan`, `select-halfway-stopovers`, `maintain-weekly-flight-schedule`, `record-flight-segment` und `compare-stopover-routes`.
 

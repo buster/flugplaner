@@ -305,3 +305,21 @@ sequenceDiagram
     D-->>W: Datumspaare oder Hinweis
     W-->>U: sortierte Tabelle
 ```
+
+## Verbindungen suchen
+
+```mermaid
+sequenceDiagram
+    actor U as Urlaubsplaner
+    participant W as WebApp
+    participant D as searchConnections
+    participant S as FileFlightInventoryStore
+
+    U->>W: GET /connection-search
+    W->>S: aktive Flugverbindungen lesen
+    S-->>W: Flugverbindungen
+    W->>D: searchConnections(start, ziel, maxStopps)
+    D->>D: Direkt- und Ein-Stopp-Kandidaten, Richtungsherkunft
+    D-->>W: Kandidaten oder Hinweis
+    W-->>U: Tabellen mit Legs und Kennzeichen
+```

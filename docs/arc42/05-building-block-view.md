@@ -46,6 +46,7 @@ flowchart TB
 | `RouteNetworkImporter` | AeroDataBox-Routen laden, upserten, Kontingent verbrauchen | `import-route-network` |
 | `WeeklyPatternImporter` | 14 FIDS-Fenster laden, Wochentage gruppieren, Wochenflugplaene upserten | `import-weekly-flight-patterns` |
 | `planStopoverPatterns` | aktive Wochenmuster kombinieren, Datumspaare und Aufenthaltstage berechnen | reine Domain-Funktion |
+| `searchConnections` | aktive Flugverbindungen zu Direkt- und Ein-Stopp-Kandidaten kombinieren, Richtungsherkunft bestimmen | reine Domain-Funktion |
 | `StaticHubDirectory` | Flughaefen halten, suchen, neu laden | `HubDirectory` |
 | `DeterministicFlightDataProvider` | Lokaler Zwilling der Flugdaten-Quelle | `FlightDataProvider` |
 | `main.ts` | Konfiguration lesen, Implementierungen verdrahten, Server starten | Prozesseinstieg |
@@ -54,7 +55,7 @@ flowchart TB
 
 ```
 src/
-  domain/       travel-plan.ts, stopover.ts, stopover-patterns.ts, flight-inventory.ts, fids.ts, route-comparison.ts, saved-routes.ts, flight-search.ts, airport-connections.ts, airport-directory.ts, errors.ts
+  domain/       travel-plan.ts, stopover.ts, stopover-patterns.ts, connection-search.ts, flight-inventory.ts, fids.ts, route-comparison.ts, saved-routes.ts, flight-search.ts, airport-connections.ts, airport-directory.ts, errors.ts
   app/          travel-planner.ts, stopover-selector.ts, flight-inventory-services.ts, weekly-pattern-importer.ts, route-network-importer.ts
   adapters/     file-travel-plan-store.ts, file-flight-inventory-store.ts, file-saved-route-store.ts, file-search-state-store.ts, deterministic-flight-data-provider.ts, static-hub-directory.ts, aerodatabox-fids-provider.ts
   web/          app.ts, pages.ts, html.ts

@@ -30,3 +30,5 @@
 | FIDS-Verfuegbarkeit und 14 Calls | `weekly-pattern-importer.ts` | Eine Woche kostet 14 Units; FIDS-Daten fehlen fuer manche Zeitraeume. | Cache pro Woche, Kontingent vor dem Import, Fehlerbericht; leere Wochen werden gemeldet. |
 
 | Stopover rechnet in lokalen Kalendertagen | `src/domain/stopover-patterns.ts` | Die Aufenthaltsdauer ignoriert Zeitzonen und minutengenaue Umsteigezeiten. | Die Anzeige nennt Kalendertage und die Musterzeiten; eine minutengenaue Pruefung bleibt dem Routenvergleich und der Buchung vorbehalten. |
+
+| Abgeleitete Richtung ist eine Annahme | `src/domain/connection-search.ts` | Eine nur in der Gegenrichtung gespeicherte Strecke wird als Rueckflug angenommen; sie kann saisonal oder operativ fehlen. | Die Anzeige kennzeichnet jede abgeleitete Teilstrecke; eine belastbare Pruefung braucht den Import der Gegenrichtung oder eine externe Abfrage. |

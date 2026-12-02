@@ -86,3 +86,7 @@ FIDS-Fluege werden nach Strecke, Airline und Abflugzeit gruppiert. Die Wochentag
 ## Stopover-Berechnung
 
 Die Berechnung ist rein lesend. Sie kombiniert aktive Muster Start -> Drehkreuz und Drehkreuz -> Ziel, sucht ab dem Startdatum den naechsten passenden Wochentag, addiert den Ankunftstag am Drehkreuz und sucht den naechsten Weiterflug. Liegt die Weiterflugzeit am Ankunftstag vor der Ankunft, wird die Folgewoche genommen. Aufenthaltstage sind die Differenz lokaler Kalendertage; Zeitzonen werden nicht minutengenau gerechnet. Doppelte Datumspaare erscheinen einmal. Die Domain prueft Startdatum, Wochen und Aufenthaltstage und lehnt ungueltige Eingaben mit `ValidationError` ab; der Web-Adapter antwortet mit HTTP 422.
+
+## Verbindungssuche und Richtungsherkunft
+
+Die Suche liest nur aktive `Flugverbindung`en. Eine gespeicherte Strecke Start -> Ziel ist `direkt`. Existiert nur Ziel -> Start, zeigt die Suche die umgekehrten Endpunkte und kennzeichnet die Teilstrecke als `abgeleitet`. Ein-Stopp-Kandidaten entstehen aus zwei Teilstrecken ueber dasselbe Drehkreuz; jede Teilstrecke traegt ihre eigene Herkunft. Die Anwendung behauptet nicht, dass eine abgeleitete Richtung real fliegt.

@@ -86,3 +86,12 @@
 35. **Fehlende Muster:** Ohne aktive Muster nennt die Anwendung den Grund und zeigt keine Tabelle.
 36. **Duplikate:** Zwei Muster mit demselben Datumspaar ergeben genau ein Datumspaar.
 37. **Ungueltige Eingaben:** Ungueltiges Startdatum, Wochen oder Aufenthaltstage werden mit HTTP 422 und einem Hinweis abgelehnt.
+
+## Zusaetzliche Szenarien (Verbindungssuche)
+
+38. **Direkt:** BER-DXB wird als Direktverbindung gefunden.
+39. **Ein Stopp:** BER-DXB und AKL-DXB ergeben BER -> DXB -> AKL; die zweite Teilstrecke ist `abgeleitet`.
+40. **Abgeleitet direkt:** Nur AKL-DXB gespeichert, DXB -> AKL erscheint als Direktverbindung mit Kennzeichen `abgeleitet`.
+41. **Ohne Stopp:** Maximal 0 Stopps zeigt keine Ein-Stopp-Verbindung.
+42. **Leer:** Ohne Verbindungen nennt die Anwendung den Grund.
+43. **Ungueltig:** Gleicher Start/Ziel, ungueltige Stoppzahl und unbekannter Flughafen werden mit HTTP 422 abgelehnt.

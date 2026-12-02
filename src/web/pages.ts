@@ -12,6 +12,7 @@ import { bookingStatus, paidAndOpen } from '../domain/saved-routes.js';
 import { airportDisplay, airportLabel } from './airports.js';
 import type { StopoverProposal } from '../domain/stopover.js';
 import type { StopoverPatternResult } from '../domain/stopover-patterns.js';
+import type { ConnectionLeg, ConnectionSearchResult } from '../domain/connection-search.js';
 import type { StopoverProposalView, StopoverView } from '../app/stopover-selector.js';
 import type { WeeklyPatternReport } from '../app/weekly-pattern-importer.js';
 import { html, raw } from './html.js';
@@ -97,6 +98,8 @@ const STYLES = `
   .airport-results button:hover,.airport-results button:focus-visible{background:var(--color-bg)}
   .tag{display:inline-block;background:var(--color-warning-bg);border:1px solid var(--color-warning-border);
     border-radius:var(--radius-sm);padding:0 var(--space-2);font-size:14px}
+  .tag.direct{background:#e8f1f8;border-color:var(--color-accent);color:var(--color-accent-strong)}
+  .tag.derived{background:var(--color-warning-bg);border-color:var(--color-warning-border);color:#5d4300}
   ul.plain{list-style:none;padding:0;margin:0}
   ul.plain li{margin-bottom:var(--space-3)}
   footer{padding:var(--space-12) var(--space-4);color:var(--color-muted);font-size:14px}
@@ -169,7 +172,7 @@ function layout(title: string, body: string): string {
 <style>${raw(STYLES)}</style>
 </head>
 <body>
-<header><nav><a href="/">Flugplaner</a> <a href="/stopover-patterns">Stopover-Daten</a> <a href="/weekly-schedules">Wochenflugplaene</a> <a href="/segments">Flugsegmente</a> <a href="/connections">Verbindungen</a> <a href="/network">Netzwerk</a> <a href="/settings/airports">Flughaefen</a> <a href="/imports">Importe</a> <a href="/settings/quota">Kontingent</a></nav></header>
+<header><nav><a href="/">Flugplaner</a> <a href="/stopover-patterns">Stopover-Daten</a> <a href="/weekly-schedules">Wochenflugplaene</a> <a href="/segments">Flugsegmente</a> <a href="/connections">Verbindungen</a> <a href="/connection-search">Verbindungssuche</a> <a href="/network">Netzwerk</a> <a href="/settings/airports">Flughaefen</a> <a href="/imports">Importe</a> <a href="/settings/quota">Kontingent</a></nav></header>
 <main>
 ${raw(body)}
 </main>
@@ -1171,6 +1174,155 @@ export function connectionsPage(params: {
       <span class="help">Formate: <code>BER-DOH</code>, <code>BER -&gt; DOH</code>, <code>BER-DOH; Qatar Airways</code>. Eine Zeile pro Verbindung.</span></div>
     <div class="actions"><button class="primary" type="submit">Verbindungen speichern</button></div>
   </form>`,
+  );
+}
+
+export interface ConnectionSearchFormValues {
+  originText: string;
+  destinationText: string;
+  maxStops: string;
+}
+
+export function defaultConnectionSearchValues(): ConnectionSearchFormValues {
+  return { originText: '', destinationText: '', maxStops: '1' };
+}
+
+function seasonLabel(season: AirportConnection['season']): string {
+  if (season === 'summer') {
+    return 'Sommer';
+  }
+  if (season === 'winter') {
+    return 'Winter';
+  }
+  return '-';
+}
+
+function durationLabel(minutes?: number): string {
+  if (!minutes) {
+    return '-';
+  }
+  return `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')} h`;
+}
+
+function dailyFlightsLabel(value?: number): string {
+  return value === undefined ? '-' : value.toFixed(1);
+}
+
+function provenanceTag(provenance: ConnectionLeg['provenance']): string {
+  return provenance === 'direct'
+    ? html`<span class="tag direct">direkt</span>`
+    : html`<span class="tag derived">abgeleitet</span>`;
+}
+
+function connectionLegLabel(leg: ConnectionLeg): string {
+  return `${leg.from.city} (${leg.from.iata}) nach ${leg.to.city} (${leg.to.iata})`;
+}
+
+function connectionMeta(connection: AirportConnection): string {
+  const parts: string[] = [];
+  if (connection.airline) {
+    parts.push(connection.airline);
+  }
+  if (connection.dailyFlights !== undefined) {
+    parts.push(`${dailyFlightsLabel(connection.dailyFlights)} Fluege/Tag`);
+  }
+  if (connection.season) {
+    parts.push(seasonLabel(connection.season));
+  }
+  if (connection.durationMinutes) {
+    parts.push(durationLabel(connection.durationMinutes));
+  }
+  return parts.length > 0 ? parts.join(' · ') : '-';
+}
+
+function connectionLegDetails(leg: ConnectionLeg): string {
+  return html`<div><strong>${connectionLegLabel(leg)}</strong></div>
+    <div class="muted">${connectionMeta(leg.connection)}</div>
+    <div>${raw(provenanceTag(leg.provenance))}</div>`;
+}
+
+export function connectionSearchPage(params: {
+  values: ConnectionSearchFormValues;
+  result?: ConnectionSearchResult;
+  error?: string;
+}): string {
+  const errorNotice = params.error
+    ? html`<div class="notice error" role="alert"><strong>Fehler:</strong> ${params.error}</div>`
+    : '';
+  const direct = params.result?.direct ?? [];
+  const oneStop = params.result?.oneStop ?? [];
+  const directRows = direct
+    .map(
+      (entry) => html`<tr>
+      <td data-label="Strecke">${connectionLegLabel(entry.leg)}</td>
+      <td data-label="Airline">${entry.leg.connection.airline || '-'}</td>
+      <td data-label="Taegliche Fluege">${dailyFlightsLabel(entry.leg.connection.dailyFlights)}</td>
+      <td data-label="Saison">${seasonLabel(entry.leg.connection.season)}</td>
+      <td data-label="Dauer">${durationLabel(entry.leg.connection.durationMinutes)}</td>
+      <td data-label="Richtung">${raw(provenanceTag(entry.leg.provenance))}</td>
+    </tr>`,
+    )
+    .join('');
+  const oneStopRows = oneStop
+    .map(
+      (entry) => html`<tr>
+      <td data-label="Stopp"><strong>${entry.hub.city} (${entry.hub.iata})</strong></td>
+      <td data-label="1. Leg">${raw(connectionLegDetails(entry.first))}</td>
+      <td data-label="2. Leg">${raw(connectionLegDetails(entry.second))}</td>
+    </tr>`,
+    )
+    .join('');
+  const hasEntries = direct.length > 0 || oneStop.length > 0;
+  const summary =
+    params.result && hasEntries
+      ? html`<p class="muted">${direct.length} Direktverbindung${direct.length === 1 ? '' : 'en'}, ${oneStop.length} Verbindung${oneStop.length === 1 ? '' : 'en'} mit einem Stopp.</p>`
+      : '';
+  const directList = params.result
+    ? direct.length > 0
+      ? html`<h2>Direktverbindungen</h2>
+    <table>
+      <thead><tr><th scope="col">Strecke</th><th scope="col">Airline</th><th scope="col">Taegliche Fluege</th><th scope="col">Saison</th><th scope="col">Dauer</th><th scope="col">Richtung</th></tr></thead>
+      <tbody>${raw(directRows)}</tbody>
+    </table>`
+      : html`<h2>Direktverbindungen</h2><p class="muted">Keine Direktverbindung.</p>`
+    : '';
+  const oneStopList =
+    params.result && Number(params.values.maxStops) >= 1
+      ? oneStop.length > 0
+        ? html`<h2>Mit einem Stopp</h2>
+    <table>
+      <thead><tr><th scope="col">Stopp</th><th scope="col">1. Leg</th><th scope="col">2. Leg</th></tr></thead>
+      <tbody>${raw(oneStopRows)}</tbody>
+    </table>`
+        : html`<h2>Mit einem Stopp</h2><p class="muted">Keine Verbindung mit einem Stopp.</p>`
+      : '';
+  const resultNotice = params.result?.message
+    ? html`<div class="notice" role="status">${params.result.message}</div>`
+    : '';
+  return layout(
+    'Verbindungssuche',
+    html`<h1>Verbindungssuche</h1>
+  <p class="lead">Direkte und Ein-Stopp-Verbindungen aus dem gespeicherten Streckennetz. Keine Preise, keine Buchung.</p>
+  ${raw(errorNotice)}
+  <form method="get" action="/connection-search">
+    <div class="row">
+      <div class="field"><label for="connectionOrigin">Startort</label>
+        <input id="connectionOrigin" name="origin" value="${params.values.originText}" data-airport-input autocomplete="off" required></div>
+      <div class="field"><label for="connectionDestination">Ziel</label>
+        <input id="connectionDestination" name="destination" value="${params.values.destinationText}" data-airport-input autocomplete="off" required></div>
+      <div class="field"><label for="connectionMaxStops">Max. Stopps</label>
+        <select id="connectionMaxStops" name="maxStops">
+          <option value="0" ${params.values.maxStops === '0' ? raw('selected') : raw('')}>0</option>
+          <option value="1" ${params.values.maxStops !== '0' ? raw('selected') : raw('')}>1</option>
+        </select></div>
+    </div>
+    <div class="actions"><button class="primary" type="submit">Verbindungen suchen</button></div>
+  </form>
+  <p class="help"><strong>abgeleitet</strong> bedeutet: Die Strecke ist nur in der Gegenrichtung gespeichert. Die Anwendung nimmt an, dass sie in beide Richtungen fliegt. Direkte Strecken pflegst du unter <a href="/connections">Verbindungen</a>, Netzdaten importierst du unter <a href="/network">Netzwerk</a>.</p>
+  ${raw(resultNotice)}
+  ${raw(summary)}
+  ${raw(directList)}
+  ${raw(oneStopList)}`,
   );
 }
 

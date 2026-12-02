@@ -12,6 +12,7 @@ import type { BerDestinationsImporter } from '../app/ber-destinations-importer.j
 import type { RouteNetworkImporter } from '../app/route-network-importer.js';
 import type { WeeklyPatternImporter } from '../app/weekly-pattern-importer.js';
 import { planStopoverPatterns } from '../domain/stopover-patterns.js';
+import { searchConnections } from '../domain/connection-search.js';
 import { resolveAirportList, resolveAirportText } from './airports.js';
 import { FAVICON_SVG } from './favicon.js';
 import { ONE_CITY_WARNING, type StopoverSelection } from '../app/stopover-selector.js';
@@ -38,6 +39,8 @@ import {
   quotaPage,
   searchPage,
   connectionsPage,
+  connectionSearchPage,
+  defaultConnectionSearchValues,
   airportDirectoryPage,
   networkPage,
   importsPage,
@@ -1028,6 +1031,39 @@ export function createApp(dependencies: AppDependencies): Express {
     response.json({ airports });
   });
 
+
+  app.get(
+    '/connection-search',
+    handle(async (request, response) => {
+      const defaults = defaultConnectionSearchValues();
+      const values = {
+        originText: queryText(request, 'origin'),
+        destinationText: queryText(request, 'destination'),
+        maxStops: queryText(request, 'maxStops') || defaults.maxStops,
+      };
+      if (values.originText.trim().length === 0 && values.destinationText.trim().length === 0) {
+        response.type('html').send(connectionSearchPage({ values }));
+        return;
+      }
+      try {
+        const origin = resolveAirportText(directory, values.originText, 'Startort');
+        const destination = resolveAirportText(directory, values.destinationText, 'Ziel');
+        const result = searchConnections({
+          connections: await connections.list(),
+          origin,
+          destination,
+          maxStops: Number(values.maxStops),
+        });
+        response.type('html').send(connectionSearchPage({ values, result }));
+      } catch (error) {
+        if (error instanceof ValidationError) {
+          response.status(422).type('html').send(connectionSearchPage({ values, error: error.message }));
+          return;
+        }
+        throw error;
+      }
+    }),
+  );
 
   app.get(
     '/network',

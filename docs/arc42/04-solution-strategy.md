@@ -34,3 +34,4 @@
 
 - **Wochenmuster aus FIDS:** 14 Fenster einer Beispielwoche werden zu Wochentagsmustern je Strecke, Airline und Abflugzeit gruppiert und in `Wochenflugplan` upserted. Der Import verbraucht 14 Anfragen und cached pro Flughafen/Woche 7 Tage.
 - **Stopover-Datumspaare:** Zwei aktive Wochenmuster (Start -> Drehkreuz, Drehkreuz -> Ziel) werden kombiniert. Fuer jede Wochentagskombination berechnet die Domain den naechsten Abflug, die Ankunft am Drehkreuz und den naechsten Weiterflug; nur Kalendertage im Aufenthaltsfenster erscheinen.
+- **Verbindungssuche:** Direkte und Ein-Stopp-Kandidaten entstehen aus aktiven `Flugverbindung`en. Eine Teilstrecke ist `direkt`, wenn die gespeicherte Richtung passt, sonst `abgeleitet` aus der Gegenrichtung. Die Anzeige kennzeichnet diese Annahme.
