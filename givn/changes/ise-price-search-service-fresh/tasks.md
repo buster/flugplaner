@@ -11,19 +11,26 @@
 
 ## Batch 1: PriceSearchService im frischen Kontext neu aufbauen
 
-- [ ] **Quelle entfernen.**
+- [x] **Quelle entfernen.**
   - `givn ise clean src/app/price-search-service.ts`.
-- [ ] **Frischen Subagent-Kontext starten und Service neu schreiben.**
-  - Prompt nur mit Change-ID, Spezifikationspfaden, Testkommandos und Verweis auf `givn instructions ise`.
+  - [x] COMMIT: e914983 -- Batch: ise-price-search-service-fresh
+- [x] **Frischen Subagent-Kontext starten und Service neu schreiben.**
+  - Session `ses_dc71db0acffeF0OzzOTUwA7Qq2`; Prompt nur mit Change-ID, Spezifikationspfaden, Testkommandos und Verweis auf `givn instructions ise`.
   - `quota`, `search`, `cachedSearch`, Cache-Schluessel, Monatswechsel, Kontingent und Summe.
-- [ ] **Component-Testlevel ausfuehren.**
-  - Gesamtes `givn/specs`-Corpus; 92 Szenarien erwartet.
-- [ ] **E2E-Testlevel ausfuehren.**
-  - Retained `e2e`-Paket; 23 Szenarien erwartet.
-- [ ] **Specification-Freeze pruefen.**
-  - `givn ise check --since <base>`; keine Spec- oder E2E-Drift.
-- [ ] **Review und Archive.**
+  - Review-Korrektur: Monatswechsel wird in `quota` und `cachedSearch` gespeichert; fehlender `periodStart` wird toleriert.
+  - [x] COMMIT: e914983 -- Batch: ise-price-search-service-fresh
+- [x] **Component-Testlevel ausfuehren.**
+  - Gesamtes `givn/specs`-Corpus; 92 Szenarien bestanden.
+  - [x] COMMIT: e914983 -- Batch: ise-price-search-service-fresh
+- [x] **E2E-Testlevel ausfuehren.**
+  - Retained `e2e`-Paket; 23 Szenarien bestanden.
+  - [x] COMMIT: e914983 -- Batch: ise-price-search-service-fresh
+- [x] **Specification-Freeze pruefen.**
+  - `givn ise check --since 6a7b6fd`: Specification match, keep match, e2e match, 0 outside scope.
+  - [x] COMMIT: e914983 -- Batch: ise-price-search-service-fresh
+- [x] **Review und Archive.**
   - Rebuild-Ergebnis, Subagent-Session, Testbelege und Review-Entscheidung festhalten.
+  - [x] COMMIT: e914983 -- Batch: ise-price-search-service-fresh
 
 ## Result
 
