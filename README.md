@@ -1,7 +1,7 @@
 # flugplaner
 
 <!-- givn:begin:coverage-badge -->
-[![Line Coverage: 84%](https://img.shields.io/badge/line%20coverage-84%25-brightgreen)](coverage/cobertura-coverage.xml)
+[![Line Coverage: 85%](https://img.shields.io/badge/line%20coverage-85%25-brightgreen)](coverage/cobertura-coverage.xml)
 [![Branch Coverage: 75%](https://img.shields.io/badge/branch%20coverage-75%25-brightgreen)](coverage/cobertura-coverage.xml)
 <!-- givn:end:coverage-badge -->
 
@@ -119,8 +119,8 @@ Proprietary. All rights reserved; no license is granted.
 
 Merged report: [coverage/cobertura-coverage.xml](coverage/cobertura-coverage.xml)
 
-Line coverage: 84% (5601/6632)
-Branch coverage: 75% (1002/1334)
+Line coverage: 85% (5679/6715)
+Branch coverage: 75% (1026/1361)
 
 Reproduce the result:
 
