@@ -42,6 +42,10 @@ Interface: web; viewports 360x780 and 1920x1080; design system unchanged. New sc
 |---|---|---|---|
 | plan-stopover-patterns / Stopover-Datumspaare berechnen | Stopover-Daten fuer Auckland ueber Doha nach Berlin anzeigen | Web UI | Playwright fill route/date/window, submit, read rows |
 
+## Correction during implementation
+
+The E2E fixture exposed that early-morning local departures can fall on the previous UTC day. `WeeklyPatternImporter` now derives the weekday from the local departure date part (`weekdayOfLocalDate`), not from the UTC day. This corrects the existing weekday grouping; the FIDS adapter boundary is unchanged.
+
 ## Decisions
 
 No open proposal question. No new ADR; pure domain calculation.
