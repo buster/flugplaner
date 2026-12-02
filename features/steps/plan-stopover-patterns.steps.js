@@ -92,54 +92,81 @@ Then('enthaelt die Anwendung fuer den {word} genau ein Datumspaar', function (da
   assert.equal(count, 1);
 });
 
+function stopoverApp(world) {
+  return createApp({
+    editing: world.editing,
+    selection: world.selection,
+    weekly: world.weekly,
+    segments: world.segments,
+    comparer: world.comparer,
+    savedRoutes: world.savedRoutes,
+    search: world.search,
+    connections: world.connections,
+    importer: world.importer,
+    berImporter: world.berImporter,
+    networkImporter: world.networkImporter,
+    importLog: world.importLog,
+    weeklyPatterns: world.weeklyPatterns,
+    directory: world.directory,
+  });
+}
+
+async function postStopoverValues(world, valuesList) {
+  const app = stopoverApp(world);
+  const server = await new Promise((resolve) => {
+    const started = app.listen(0, '127.0.0.1', () => resolve(started));
+  });
+  const port = server.address().port;
+  const results = [];
+  try {
+    for (const values of valuesList) {
+      const response = await fetch(`http://127.0.0.1:${port}/stopover-patterns`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          origin: 'AKL',
+          hub: 'DOH',
+          destination: 'BER',
+          ...values,
+        }),
+      });
+      results.push({ status: response.status, text: await response.text() });
+    }
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
+  return results;
+}
+
+When('der Urlaubsplaner Stopover-Daten ohne Muster berechnet', async function () {
+  const [response] = await postStopoverValues(this, [
+    { startDate: '2027-02-15', weeks: '8', minDays: '1', maxDays: '2' },
+  ]);
+  this.stopoverPageResponse = response;
+});
+
+Then('zeigt die Anwendung den Hinweis {string}', function (message) {
+  assert.equal(this.stopoverPageResponse?.status, 200);
+  assert.ok(this.stopoverPageResponse?.text.includes(message), `Hinweis fehlt: ${message}`);
+});
+
 When(
   'der Urlaubsplaner Stopover-Daten mit ungueltigen Eingaben berechnet',
   async function () {
-    const app = createApp({
-      editing: this.editing,
-      selection: this.selection,
-      weekly: this.weekly,
-      segments: this.segments,
-      comparer: this.comparer,
-      savedRoutes: this.savedRoutes,
-      search: this.search,
-      connections: this.connections,
-      importer: this.importer,
-      berImporter: this.berImporter,
-      networkImporter: this.networkImporter,
-      importLog: this.importLog,
-      weeklyPatterns: this.weeklyPatterns,
-      directory: this.directory,
-    });
-    const server = await new Promise((resolve) => {
-      const started = app.listen(0, '127.0.0.1', () => resolve(started));
-    });
-    const port = server.address().port;
     const cases = [
       { values: { startDate: 'ungueltig', weeks: '8', minDays: '1', maxDays: '2' }, message: 'Bitte ein gueltiges Startdatum angeben' },
       { values: { startDate: '2027-02-15', weeks: '0', minDays: '1', maxDays: '2' }, message: 'Wochen muessen zwischen 1 und 52 liegen' },
       { values: { startDate: '2027-02-15', weeks: '8', minDays: '-1', maxDays: '2' }, message: 'Aufenthaltstage muessen zwischen 0 und 30 liegen' },
       { values: { startDate: '2027-02-15', weeks: '8', minDays: '3', maxDays: '2' }, message: 'Min. Aufenthaltstage duerfen nicht groesser als Max. Aufenthaltstage sein' },
     ];
-    const results = [];
-    try {
-      for (const entry of cases) {
-        const response = await fetch(`http://127.0.0.1:${port}/stopover-patterns`, {
-          method: 'POST',
-          headers: { 'content-type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams({
-            origin: 'AKL',
-            hub: 'DOH',
-            destination: 'BER',
-            ...entry.values,
-          }),
-        });
-        results.push({ status: response.status, text: await response.text(), message: entry.message });
-      }
-    } finally {
-      await new Promise((resolve) => server.close(resolve));
-    }
-    this.stopoverValidationResponses = results;
+    const responses = await postStopoverValues(
+      this,
+      cases.map((entry) => entry.values),
+    );
+    this.stopoverValidationResponses = responses.map((response, index) => ({
+      ...response,
+      message: cases[index].message,
+    }));
   },
 );
 

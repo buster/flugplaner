@@ -23,8 +23,8 @@ Feature: Stopover-Daten berechnen
   @givn.added
   Scenario: Fehlende Muster nennen den Grund
     Given keine Wochenmuster fuer Auckland nach Doha und Doha nach Berlin existieren
-    When der Urlaubsplaner die Datumspaare ab dem 15.02.2027 fuer 1 bis 2 Tage berechnet
-    Then meldet die Anwendung fuer den Stopover "Keine Wochenmuster fuer Start, Drehkreuz und Ziel"
+    When der Urlaubsplaner Stopover-Daten ohne Muster berechnet
+    Then zeigt die Anwendung den Hinweis "Keine Wochenmuster fuer Start, Drehkreuz und Ziel"
 
   @givn.added
   Scenario: Doppelte Datumspaare werden zusammengefasst
