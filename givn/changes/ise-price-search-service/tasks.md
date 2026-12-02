@@ -4,24 +4,27 @@
 
 - [x] **Base: Spezifikation und Rebuild-Entscheidung festhalten.**
   - Proposal, Design, Design-Review, Arc42 und Tasks committed; `.givn-skip` enthaelt `specs`.
-  - Base revision: COMMIT: eb7af62
+  - Base revision: c0fb391
 - [x] **Rebuild-Grenze bestaetigen.**
   - Nur `src/app/price-search-service.ts` wird ersetzt; Provider, State Store, Typen, Seiten und Tests bleiben unveraendert.
 
 ## Batch 1: PriceSearchService neu aufbauen
 
-- [ ] **Quelle entfernen.**
+- [x] **Quelle entfernen.**
   - `givn ise clean src/app/price-search-service.ts`.
-- [ ] **Service aus der Spezifikation neu schreiben.**
+  - [x] COMMIT: a04b06d -- Batch: ise-price-search-service
+- [x] **Service aus der Spezifikation neu schreiben.**
   - `quota`, `search`, `cachedSearch`, Cache-Schluessel, Monatswechsel, Kontingent und Summe.
-- [ ] **Component-Testlevel ausfuehren.**
-  - Gesamtes `givn/specs`-Corpus; 92 Szenarien erwartet.
-- [ ] **E2E-Testlevel ausfuehren.**
-  - Retained `e2e`-Paket; 23 Szenarien erwartet.
-- [ ] **Specification-Freeze pruefen.**
-  - `givn ise check --since <base>`; keine Spec- oder E2E-Drift.
-- [ ] **Review und Archive.**
-  - Rebuild-Ergebnis, Testbelege und Review-Entscheidung festhalten.
+  - [x] COMMIT: a04b06d -- Batch: ise-price-search-service
+- [x] **Component-Testlevel ausfuehren.**
+  - Gesamtes `givn/specs`-Corpus; 92 Szenarien bestanden.
+  - [x] COMMIT: a04b06d -- Batch: ise-price-search-service
+- [x] **E2E-Testlevel ausfuehren.**
+  - Retained `e2e`-Paket; 23 Szenarien bestanden.
+  - [x] COMMIT: a04b06d -- Batch: ise-price-search-service
+- [x] **Specification-Freeze pruefen.**
+  - `givn ise check --since c0fb391`: Specification match, keep match, e2e match, 0 outside scope.
+  - [x] COMMIT: a04b06d -- Batch: ise-price-search-service
 
 ## Result
 
