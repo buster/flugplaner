@@ -20,7 +20,7 @@
 15. **BER-Zielliste:** Die BER-Destinationen als Verbindungen ab Berlin mit Airline und Flugzeit importieren.
 16. **Streckennetz:** Direktziele eines Flughafens per AeroDataBox importieren und mit Airline, Frequenz und Saison anzeigen.
 17. **Wochenmuster:** Aus einer Beispielwoche Wochentage und Zeiten je Strecke und Airline importieren.
-18. **Stopover-Daten:** Aus zwei Wochenmustern konkrete Datumsvorschlaege fuer einen 1- bis 2-taegigen Stopover berechnen.
+18. **Stopover-Daten:** Aus zwei Wochenmustern konkrete Datumspaare fuer einen 1- bis 2-taegigen Stopover berechnen.
 
 Die ausfuehrbare Spezifikation ist `givn/specs/`; fuehrend sind `configure-travel-plan`, `select-halfway-stopovers`, `maintain-weekly-flight-schedule`, `record-flight-segment` und `compare-stopover-routes`.
 

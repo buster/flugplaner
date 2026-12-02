@@ -6,7 +6,7 @@
 | 2 | 02 architecture-constraints | No | Same stack. |
 | 3 | 03 context-and-scope | Yes | New read-only screen. |
 | 4 | 04 solution-strategy | Yes | Pattern combination algorithm. |
-| 5 | 05 building-block-view | No | Domain calculation, no new component. |
+| 5 | 05 building-block-view | Yes | Added `planStopoverPatterns` and updated the source layout. |
 | 6 | 06 runtime-view | Yes | Calculation flow. |
 | 7 | 07 deployment-view | No | No deployment change. |
 | 8 | 08 crosscutting-concepts | Yes | Local-date approximation. |

@@ -54,7 +54,7 @@ Given(
 );
 
 When(
-  'der Urlaubsplaner die Kandidaten ab dem {word} fuer {int} bis {int} Tage berechnet',
+  'der Urlaubsplaner die Datumspaare ab dem {word} fuer {int} bis {int} Tage berechnet',
   function (date, minDays, maxDays) {
     this.stopoverResult = planStopoverPatterns({
       schedules: this.stopoverSchedules,
@@ -70,25 +70,25 @@ When(
 );
 
 Then(
-  'enthaelt der Kandidat den Hinflug am {word} und den Rueckflug am {word} mit {int} Aufenthaltstagen',
-  function (outboundDate, returnDate, stayDays) {
-    const candidate = this.stopoverResult?.candidates.find(
+  'enthaelt das Datumspaar den Hinflug am {word} und den Weiterflug am {word} mit {int} Aufenthaltstagen',
+  function (outboundDate, onwardDate, stayDays) {
+    const datePair = this.stopoverResult?.datePairs.find(
       (entry) =>
-        entry.outboundDate === toIsoDate(outboundDate) && entry.returnDate === toIsoDate(returnDate),
+        entry.outboundDate === toIsoDate(outboundDate) && entry.onwardDate === toIsoDate(onwardDate),
     );
-    assert.ok(candidate, `Kein Kandidat ${outboundDate} bis ${returnDate}`);
-    assert.equal(candidate.stayDays, stayDays);
+    assert.ok(datePair, `Kein Datumspaar ${outboundDate} bis ${onwardDate}`);
+    assert.equal(datePair.stayDays, stayDays);
   },
 );
 
 Then('meldet die Anwendung fuer den Stopover {string}', function (message) {
-  assert.equal(this.stopoverResult?.candidates.length, 0);
+  assert.equal(this.stopoverResult?.datePairs.length, 0);
   assert.equal(this.stopoverResult?.message, message);
 });
 
-Then('enthaelt die Anwendung fuer den {word} genau einen Kandidaten', function (date) {
+Then('enthaelt die Anwendung fuer den {word} genau ein Datumspaar', function (date) {
   const iso = toIsoDate(date);
-  const count = this.stopoverResult?.candidates.filter((entry) => entry.outboundDate === iso).length;
+  const count = this.stopoverResult?.datePairs.filter((entry) => entry.outboundDate === iso).length;
   assert.equal(count, 1);
 });
 

@@ -2,7 +2,7 @@
 
 ## Release note
 
-Aus zwei Wochenmustern berechnet die App konkrete Datumsvorschlaege fuer einen 1- bis 2-taegigen Stopover zwischen Start, Drehkreuz und Ziel.
+Aus zwei Wochenmustern berechnet die App konkrete Datumspaare fuer einen 1- bis 2-taegigen Stopover zwischen Start, Drehkreuz und Ziel.
 
 ## Use-Case Context
 
@@ -24,7 +24,7 @@ Die Wochenmuster zeigen "AKL-DOH Dienstag, DOH-BER Donnerstag", aber der Planer 
 
 - **Eingabe:** Startort, Drehkreuz, Ziel, Startdatum, Zeitfenster (Standard 1 bis 2 Tage) und Horizont (Standard 8 Wochen).
 - **Berechnung:** Alle aktiven Wochenmuster Start -> Drehkreuz und Drehkreuz -> Ziel werden kombiniert. Fuer jede passende Wochentagskombination wird der naechste Abflug ab Startdatum, die Ankunft am Drehkreuz (inkl. Tageswechsel) und der naechste Weiterflug ab Ankunft berechnet.
-- **Ergebnis:** Tabelle mit Hinflugdatum, Ankunft am Drehkreuz, Rueckflugdatum, Aufenthaltstagen, Airlines und Zeiten. Keine Preise, keine Buchung.
+- **Ergebnis:** Tabelle mit Hinflugdatum, Ankunft am Drehkreuz, Weiterflugdatum und Aufenthaltstagen, Airlines und Zeiten. Keine Preise, keine Buchung.
 - **Filter:** Nur Kombinationen im Aufenthaltsfenster; doppelte Datumspaare werden zusammengefasst.
 
 ## Capability Routing

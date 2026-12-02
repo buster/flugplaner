@@ -14,17 +14,17 @@ export interface StopoverPatternQuery {
   maxDays: number;
 }
 
-export interface StopoverPatternCandidate {
+export interface StopoverPatternDatePair {
   outboundDate: string;
   hubArrivalDate: string;
-  returnDate: string;
+  onwardDate: string;
   stayDays: number;
   outbound: WeeklySchedule;
-  inbound: WeeklySchedule;
+  onward: WeeklySchedule;
 }
 
 export interface StopoverPatternResult {
-  candidates: StopoverPatternCandidate[];
+  datePairs: StopoverPatternDatePair[];
   message?: string;
 }
 
@@ -75,59 +75,59 @@ export function planStopoverPatterns(query: StopoverPatternQuery): StopoverPatte
       schedule.origin.iata === query.origin &&
       schedule.destination.iata === query.hub,
   );
-  const inboundPatterns = query.schedules.filter(
+  const onwardPatterns = query.schedules.filter(
     (schedule) =>
       !schedule.archived &&
       schedule.origin.iata === query.hub &&
       schedule.destination.iata === query.destination,
   );
-  if (outboundPatterns.length === 0 || inboundPatterns.length === 0) {
-    return { candidates: [], message: 'Keine Wochenmuster fuer Start, Drehkreuz und Ziel' };
+  if (outboundPatterns.length === 0 || onwardPatterns.length === 0) {
+    return { datePairs: [], message: 'Keine Wochenmuster fuer Start, Drehkreuz und Ziel' };
   }
   const seen = new Set<string>();
-  const candidates: StopoverPatternCandidate[] = [];
+  const datePairs: StopoverPatternDatePair[] = [];
   for (const outbound of outboundPatterns) {
     for (const outWeekday of outbound.weekdays) {
       const firstOutbound = nextWeekday(query.startDate, outWeekday);
       for (let week = 0; week < query.weeks; week += 1) {
         const outboundDate = addDays(firstOutbound, week * 7);
         const hubArrivalDate = addDays(outboundDate, outbound.arrivalDayOffset);
-        for (const inbound of inboundPatterns) {
-          for (const inWeekday of inbound.weekdays) {
-            let returnDate = nextWeekday(hubArrivalDate, inWeekday);
-            if (returnDate === hubArrivalDate && inbound.departureTime <= outbound.arrivalTime) {
-              returnDate = addDays(returnDate, 7);
+        for (const onward of onwardPatterns) {
+          for (const onwardWeekday of onward.weekdays) {
+            let onwardDate = nextWeekday(hubArrivalDate, onwardWeekday);
+            if (onwardDate === hubArrivalDate && onward.departureTime <= outbound.arrivalTime) {
+              onwardDate = addDays(onwardDate, 7);
             }
             const stayDays = Math.round(
-              (Date.parse(`${returnDate}T00:00:00Z`) - Date.parse(`${hubArrivalDate}T00:00:00Z`)) /
+              (Date.parse(`${onwardDate}T00:00:00Z`) - Date.parse(`${hubArrivalDate}T00:00:00Z`)) /
                 86_400_000,
             );
             if (stayDays < query.minDays || stayDays > query.maxDays) {
               continue;
             }
-            const key = `${outboundDate}|${returnDate}`;
+            const key = `${outboundDate}|${onwardDate}`;
             if (seen.has(key)) {
               continue;
             }
             seen.add(key);
-            candidates.push({
+            datePairs.push({
               outboundDate,
               hubArrivalDate,
-              returnDate,
+              onwardDate,
               stayDays,
               outbound,
-              inbound,
+              onward,
             });
           }
         }
       }
     }
   }
-  candidates.sort(
-    (a, b) => a.outboundDate.localeCompare(b.outboundDate) || a.returnDate.localeCompare(b.returnDate),
+  datePairs.sort(
+    (a, b) => a.outboundDate.localeCompare(b.outboundDate) || a.onwardDate.localeCompare(b.onwardDate),
   );
-  if (candidates.length === 0) {
-    return { candidates: [], message: 'Keine Kandidaten im Aufenthaltsfenster' };
+  if (datePairs.length === 0) {
+    return { datePairs: [], message: 'Keine Datumspaare im Aufenthaltsfenster' };
   }
-  return { candidates };
+  return { datePairs };
 }

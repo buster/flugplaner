@@ -41,11 +41,11 @@ When(
 );
 
 Then(
-  'zeigt die Anwendung einen Kandidaten mit Hinflug am {word} und Rueckflug am {word}',
-  async function (outboundDate, returnDate) {
+  'zeigt die Anwendung ein Datumspaar mit Hinflug am {word} und Weiterflug am {word}',
+  async function (outboundDate, onwardDate) {
     const row = this.page.getByRole('row', {
       name: new RegExp(outboundDate.replaceAll('.', '\\.')),
     });
-    await expect(row).toContainText(returnDate);
+    await expect(row).toContainText(onwardDate);
   },
 );

@@ -302,6 +302,6 @@ sequenceDiagram
     S-->>W: Wochenmuster
     W->>D: planStopoverPatterns(route, start, fenster)
     D->>D: Muster kombinieren, Aufenthaltstage filtern
-    D-->>W: Kandidaten oder Hinweis
+    D-->>W: Datumspaare oder Hinweis
     W-->>U: sortierte Tabelle
 ```

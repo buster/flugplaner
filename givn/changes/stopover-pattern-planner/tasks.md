@@ -11,18 +11,18 @@
 
 Owning use case: `givn/specs/plan-stopover-patterns/usecase.md`.
 
-- [x] **Zwei Muster ergeben einen Kandidaten**
+- [x] **Zwei Muster ergeben ein Datumspaar**
   - Design constraints: neuer Abflug ab Startdatum, Ankunft am Drehkreuz, naechster Weiterflug, Aufenthaltstage als Kalenderdifferenz.
   - [x] COMMIT: 56d9f4e -- Batch: stopover-calculation
 
-- [x] **Zu enges Aufenthaltsfenster ergibt keine Kandidaten**
-  - Design constraints: Fenster 3 bis 4 Tage filtert den 2-Tage-Kandidaten aus und meldet den Grund.
+- [x] **Zu enges Aufenthaltsfenster ergibt keine Datumspaare**
+  - Design constraints: Fenster 3 bis 4 Tage filtert das 2-Tage-Datumspaar aus und meldet den Grund.
   - [x] COMMIT: 56d9f4e -- Batch: stopover-calculation
 
 ## Batch 2: Web-Oberflaeche (`plan-stopover-patterns`)
 
 - [x] **Stopover-Daten fuer Auckland ueber Doha nach Berlin anzeigen** (E2E)
-  - Design constraints: Formular auf `/stopover-patterns`, Muster per Wochenmuster-Import anlegen, Kandidat in der Tabelle.
+  - Design constraints: Formular auf `/stopover-patterns`, Muster per Wochenmuster-Import anlegen, Datumspaar in der Tabelle.
   - [x] COMMIT: f096dd6 -- Batch: stopover-ui
 
 ## Batch 3: Randfaelle und Eingabepruefung (`plan-stopover-patterns`)
@@ -32,7 +32,7 @@ Owning use case: `givn/specs/plan-stopover-patterns/usecase.md`.
   - [x] COMMIT: d63c4ea -- Batch: stopover-edge-cases
 
 - [x] **Doppelte Datumspaare werden zusammengefasst**
-  - Design constraints: zwei Muster mit demselben Datumspaar ergeben genau einen Kandidaten.
+  - Design constraints: zwei Muster mit demselben Datumspaar ergeben genau ein Datumspaar.
   - [x] COMMIT: d63c4ea -- Batch: stopover-edge-cases
 
 - [x] **Ungueltige Eingaben werden abgelehnt**

@@ -2,7 +2,7 @@
 
 ## Scope
 
-Read-only combination of two weekly patterns into concrete date candidates for a stopover.
+Read-only combination of two weekly patterns into concrete date pairs for a stopover.
 
 ## Domain
 
@@ -24,12 +24,12 @@ planStopoverPatterns({ schedules, origin, hub, destination, startDate, weeks, mi
 
 ## UI
 
-`/stopover-patterns` with origin/hub/destination airport inputs, start date, weeks (default 8), min/max days (default 1/2), button `Stopover-Daten berechnen`. Table: Hinflug, Ankunft Hub, Rueckflug, Aufenthaltstage, Muster (airlines/times). Nav `Stopover-Daten`.
+`/stopover-patterns` with origin/hub/destination airport inputs, start date, weeks (default 8), min/max days (default 1/2), button `Stopover-Daten berechnen`. Table: Hinflug, Ankunft Hub, Weiterflug, Aufenthaltstage, Muster (airlines/times). Nav `Stopover-Daten`.
 
 ## Tests
 
-- Component: synthetic weekly schedules; candidate 16.02/18.02 with 2 days; 3-4 day window yields none; missing patterns and duplicate date pairs; invalid input via HTTP returns 422.
-- E2E: seed AKL-DOH Tue/Fri and DOH-BER Thu through the weekly import UI (fixture provider), then calculate; assert the candidate.
+- Component: synthetic weekly schedules; date pair 16.02/18.02 with 2 days; 3-4 day window yields none; missing patterns and duplicate date pairs; invalid input via HTTP returns 422.
+- E2E: seed AKL-DOH Tue/Fri and DOH-BER Thu through the weekly import UI (fixture provider), then calculate; assert the date pair.
 - Fixture provider must filter by origin airport; add DOH-BER Thursday flight to `e2e/fixtures/fids-akl.json` (origin DOH).
 
 ## Visual Design Contract

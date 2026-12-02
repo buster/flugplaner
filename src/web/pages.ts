@@ -673,26 +673,26 @@ export function stopoverPatternsPage(params: {
   result?: StopoverPatternResult;
   error?: string;
 }): string {
-  const rows = (params.result?.candidates ?? [])
+  const rows = (params.result?.datePairs ?? [])
     .map(
       (candidate) => html`<tr>
       <td data-label="Hinflug">${formatDate(candidate.outboundDate)}</td>
       <td data-label="Ankunft Drehkreuz">${formatDate(candidate.hubArrivalDate)}</td>
-      <td data-label="Rueckflug">${formatDate(candidate.returnDate)}</td>
+      <td data-label="Weiterflug">${formatDate(candidate.onwardDate)}</td>
       <td data-label="Aufenthaltstage">${candidate.stayDays}</td>
-      <td data-label="Muster">${candidate.outbound.airline} ${candidate.outbound.departureTime} bis ${candidate.outbound.arrivalTime}; ${candidate.inbound.airline} ${candidate.inbound.departureTime} bis ${candidate.inbound.arrivalTime}</td>
+      <td data-label="Muster">${candidate.outbound.airline} ${candidate.outbound.departureTime} bis ${candidate.outbound.arrivalTime}; ${candidate.onward.airline} ${candidate.onward.departureTime} bis ${candidate.onward.arrivalTime}</td>
     </tr>`,
     )
     .join('');
   const result =
-    params.result?.candidates && params.result.candidates.length > 0
+    params.result?.datePairs && params.result.datePairs.length > 0
       ? html`<table>
-    <caption>Stopover-Kandidaten</caption>
-    <thead><tr><th scope="col">Hinflug</th><th scope="col">Ankunft Drehkreuz</th><th scope="col">Rueckflug</th><th scope="col">Aufenthaltstage</th><th scope="col">Muster</th></tr></thead>
+    <caption>Stopover-Datumspaare</caption>
+    <thead><tr><th scope="col">Hinflug</th><th scope="col">Ankunft Drehkreuz</th><th scope="col">Weiterflug</th><th scope="col">Aufenthaltstage</th><th scope="col">Muster</th></tr></thead>
     <tbody>${raw(rows)}</tbody>
   </table>`
       : params.result
-        ? html`<div class="notice" role="status">${params.result.message ?? 'Keine Kandidaten im Aufenthaltsfenster'}</div>`
+        ? html`<div class="notice" role="status">${params.result.message ?? 'Keine Datumspaare im Aufenthaltsfenster'}</div>`
         : '';
   const errorNotice = params.error
     ? html`<div class="notice error" role="alert"><strong>Fehler:</strong> ${params.error}</div>`

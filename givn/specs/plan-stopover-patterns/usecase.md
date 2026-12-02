@@ -10,7 +10,7 @@
 
 ## Goal
 
-`Urlaubsplaner` erhaelt konkrete Datumsvorschlaege fuer einen Stopover aus zwei Wochenmustern.
+`Urlaubsplaner` erhaelt konkrete Datumspaare fuer einen Stopover aus zwei Wochenmustern.
 
 ## Trigger
 
@@ -32,14 +32,14 @@
 
 ## Examples
 
-- **AKL-DOH-BER:** AKL-DOH Dienstag 18:00, Ankunft Dienstag 23:55; DOH-BER Donnerstag 02:00 -> Aufenthalt 1 Tag, Kandidat.
-- **Zu eng:** Fenster 3 bis 4 Tage -> derselbe Kandidat fehlt.
+- **AKL-DOH-BER:** AKL-DOH Dienstag 18:00, Ankunft Dienstag 23:55; DOH-BER Donnerstag 02:00 -> Aufenthalt 2 Tage, Datumspaar.
+- **Zu eng:** Fenster 3 bis 4 Tage -> dasselbe Datumspaar fehlt.
 - **Ungueltig:** Startdatum `ungueltig` -> Ablehnung mit Hinweis, keine Tabelle.
 
 ## Main flow
 
 1. `Urlaubsplaner` gibt Start, Drehkreuz, Ziel, Startdatum und Fenster ein.
-2. System liest die Wochenmuster und berechnet Kandidaten.
+2. System liest die Wochenmuster und berechnet Datumspaare.
 3. System zeigt die sortierte Tabelle.
 
 ## Extensions
@@ -66,7 +66,7 @@ Alle Muster-Kombinationen im Aufenthaltsfenster sind mit Datumspaaren und Aufent
 
 | Capability | Consumer action | E2E scenario |
 |---|---|---|
-| plan-stopover-patterns | Stopover-Daten berechnen | Stopover-Daten fuer Auckland ueber Doha nach Berlin anzeigen |
+| plan-stopover-patterns | Stopover-Datumspaare berechnen | Stopover-Daten fuer Auckland ueber Doha nach Berlin anzeigen |
 
 ## Includes
 
