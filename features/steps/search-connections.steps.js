@@ -24,7 +24,22 @@ function iata(city) {
 }
 
 Given('die Verbindung Berlin nach Dubai existiert', async function () {
-  await this.connections.importList('BER-DXB; Eurowings');
+  const origin = this.directory.find('BER');
+  const destination = this.directory.find('DXB');
+  await this.inventory.saveConnection({
+    id: 'test-ber-dxb',
+    origin,
+    destination,
+    airline: 'Eurowings',
+    note: '',
+    durationMinutes: 390,
+    source: 'aerodatabox',
+    season: 'winter',
+    seasonDate: '2027-02-01',
+    dailyFlights: 1.14,
+    lastSeen: '2026-12-02T10:57:11.354Z',
+    archived: false,
+  });
 });
 
 Given('die Verbindung Auckland nach Dubai existiert', async function () {
@@ -95,6 +110,9 @@ Then(
       'Direktverbindung fehlt auf der Seite',
     );
     assert.ok(this.connectionSearchPage.text.includes('direkt'));
+    assert.ok(this.connectionSearchPage.text.includes('1.1'));
+    assert.ok(this.connectionSearchPage.text.includes('Winter'));
+    assert.ok(this.connectionSearchPage.text.includes('6:30 h'));
   },
 );
 
