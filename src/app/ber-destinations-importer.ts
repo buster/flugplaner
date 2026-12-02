@@ -22,7 +22,12 @@ export class BerDestinationsImporter {
     let html: string;
     try {
       html = source.startsWith('http://') || source.startsWith('https://')
-        ? await (await fetch(source)).text()
+        ? await (
+            await fetch(source, {
+              headers: { 'user-agent': 'Mozilla/5.0', accept: 'text/html,*/*' },
+              signal: AbortSignal.timeout(30_000),
+            })
+          ).text()
         : await readFile(source, 'utf8');
     } catch (error) {
       return { ...report, errors: [`Import fehlgeschlagen: ${String(error)}`] };

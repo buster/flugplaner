@@ -22,7 +22,12 @@ export class AirportDirectoryImporter {
     let text: string;
     try {
       text = source.startsWith('http://') || source.startsWith('https://')
-        ? await (await fetch(source)).text()
+        ? await (
+            await fetch(source, {
+              headers: { 'user-agent': 'Mozilla/5.0', accept: 'text/csv,*/*' },
+              signal: AbortSignal.timeout(60_000),
+            })
+          ).text()
         : await readFile(source, 'utf8');
     } catch (error) {
       return { created: 0, updated: 0, total: this.directory.all().length, hubs: this.directory.hubs().length, error: `Import fehlgeschlagen: ${String(error)}` };
