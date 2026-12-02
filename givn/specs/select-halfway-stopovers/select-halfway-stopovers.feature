@@ -7,6 +7,7 @@ Feature: Halbweg-Stopovers freigeben
     When  der Urlaubsplaner die Stopover-Vorschlaege fuer Bangkok oeffnet
     Then  zeigt die Anwendung Doha mit einem Streckenanteil von 45 Prozent und Dubai mit einem Streckenanteil von 48 Prozent an
     And  zeigt die Anwendung Istanbul nicht als Halbweg-Vorschlag an
+    And  zeigt die Anwendung fuer Doha keine Verbindung im Bestand an
 
   @e2e @select-halfway-stopovers
   Scenario: Stopover-Staedte fuer Bangkok freigeben
@@ -60,3 +61,11 @@ Feature: Halbweg-Stopovers freigeben
     When  der Urlaubsplaner die Stopover-Vorschlaege fuer Miami oeffnet
     Then  meldet die Anwendung "Kein bekanntes Drehkreuz liegt im Streckenmitte-Korridor"
     And  zeigt die Anwendung Doha als naechstgelegenes Drehkreuz mit einem Umweg von 109 Prozent an
+
+  @select-halfway-stopovers
+  Scenario: Verbindungsstatus je Stopover-Vorschlag anzeigen
+    Given  ein Reiseplan "Fruehjahr 2027" ab Berlin mit dem Zielkandidaten Bangkok und freigegebenen Stopovers Doha und Dubai existiert
+    And  aktive Flugsegmente von Berlin nach Doha und von Doha nach Bangkok existieren
+    When  der Urlaubsplaner die Stopover-Vorschlaege fuer Bangkok oeffnet
+    Then  kennzeichnet die Anwendung Doha als verbunden
+    And  kennzeichnet die Anwendung Dubai als nicht verbunden
