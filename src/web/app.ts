@@ -7,6 +7,8 @@ import type { RouteComparison, RouteSort } from '../domain/route-comparison.js';
 import type { BookingTracking, SavedRouteEditing } from '../app/saved-route-organizer.js';
 import type { FlightSegmentSearch, QueryQuotaEditing } from '../app/flight-search-service.js';
 import type { AirportConnectionEditing } from '../app/airport-connection-service.js';
+import type { AirportDirectoryImporter } from '../app/airport-directory-importer.js';
+import { resolveAirportList, resolveAirportText } from './airports.js';
 import { ONE_CITY_WARNING, type StopoverSelection } from '../app/stopover-selector.js';
 import {
   defaultFormValues,
@@ -29,6 +31,7 @@ import {
   quotaPage,
   searchPage,
   connectionsPage,
+  airportDirectoryPage,
   type PlanFormValues,
 } from './pages.js';
 
@@ -41,6 +44,7 @@ export interface AppDependencies {
   savedRoutes: SavedRouteEditing & BookingTracking;
   search: QueryQuotaEditing & FlightSegmentSearch;
   connections: AirportConnectionEditing;
+  importer: AirportDirectoryImporter;
   directory: HubDirectory;
 }
 
@@ -85,10 +89,10 @@ function optionalInteger(value: unknown): number | null {
   return Number(text);
 }
 
-function parseDraft(body: FormBody): TravelPlanDraft {
+function parseDraft(body: FormBody, directory: HubDirectory): TravelPlanDraft {
   return {
     name: single(body.name),
-    originIata: single(body.origin),
+    originIata: resolveAirportText(directory, single(body.origin), 'Startort'),
     earliestDeparture: single(body.earliestDeparture),
     latestReturn: single(body.latestReturn),
     minTripDays: optionalInteger(body.minTripDays),
@@ -102,7 +106,7 @@ function parseDraft(body: FormBody): TravelPlanDraft {
     corridorMaxShare: numberOrNaN(body.corridorMaxShare),
     maxDetourPercent: numberOrNaN(body.maxDetourPercent),
     nightFlightMinHours: numberOrNaN(body.nightFlightMinHours),
-    candidateIatas: many(body.candidates),
+    candidateIatas: resolveAirportList(directory, single(body.candidates)),
   };
 }
 
@@ -124,7 +128,10 @@ function formValuesFromBody(body: FormBody, airports: Airport[]): PlanFormValues
     corridorMaxShare: single(body.corridorMaxShare) || defaults.corridorMaxShare,
     maxDetourPercent: single(body.maxDetourPercent) || defaults.maxDetourPercent,
     nightFlightMinHours: single(body.nightFlightMinHours) || defaults.nightFlightMinHours,
-    candidateIatas: many(body.candidates),
+    candidateIatas: single(body.candidates)
+      .split(',')
+      .map((part) => part.trim())
+      .filter((part) => part.length > 0),
   };
 }
 
@@ -137,11 +144,11 @@ function handle(handler: AsyncHandler) {
 }
 
 
-function parseWeeklyDraft(body: FormBody): import('../domain/types.js').WeeklyScheduleDraft {
+function parseWeeklyDraft(body: FormBody, directory: HubDirectory): import('../domain/types.js').WeeklyScheduleDraft {
   return {
     airline: single(body.airline),
-    originIata: single(body.origin),
-    destinationIata: single(body.destination),
+    originIata: resolveAirportText(directory, single(body.origin), 'Startort'),
+    destinationIata: resolveAirportText(directory, single(body.destination), 'Zielflughafen'),
     weekdays: many(body.weekdays),
     departureTime: single(body.departureTime),
     arrivalTime: single(body.arrivalTime),
@@ -169,12 +176,12 @@ function weeklyValuesFromBody(body: FormBody, airports: Airport[]) {
   };
 }
 
-function parseSegmentDraft(body: FormBody): import('../domain/types.js').FlightSegmentDraft {
+function parseSegmentDraft(body: FormBody, directory: HubDirectory): import('../domain/types.js').FlightSegmentDraft {
   return {
     airline: single(body.airline),
     flightNumber: single(body.flightNumber),
-    originIata: single(body.origin),
-    destinationIata: single(body.destination),
+    originIata: resolveAirportText(directory, single(body.origin), 'Startort'),
+    destinationIata: resolveAirportText(directory, single(body.destination), 'Zielflughafen'),
     departureDate: single(body.departureDate),
     departureTime: single(body.departureTime),
     arrivalDate: single(body.arrivalDate),
@@ -206,7 +213,7 @@ function segmentValuesFromBody(body: FormBody, airports: Airport[]) {
 }
 
 export function createApp(dependencies: AppDependencies): Express {
-  const { editing, selection, weekly, segments, comparer, savedRoutes, search, connections, directory } = dependencies;
+  const { editing, selection, weekly, segments, comparer, savedRoutes, search, connections, importer, directory } = dependencies;
   const airports = directory.all();
   const app = express();
   app.use(express.urlencoded({ extended: true }));
@@ -236,7 +243,7 @@ export function createApp(dependencies: AppDependencies): Express {
   app.post(
     '/plans',
     handle(async (request, response) => {
-      const draft = parseDraft(request.body as FormBody);
+      const draft = parseDraft(request.body as FormBody, directory);
       try {
         const plan = await editing.create(draft);
         response.redirect(303, `/plans/${plan.id}`);
@@ -307,7 +314,7 @@ export function createApp(dependencies: AppDependencies): Express {
     '/plans/:id',
     handle(async (request, response) => {
       const planId = pathParam(request, 'id');
-      const draft = parseDraft(request.body as FormBody);
+      const draft = parseDraft(request.body as FormBody, directory);
       try {
         const plan = await editing.update(planId, draft);
         response.redirect(303, `/plans/${plan.id}`);
@@ -369,7 +376,8 @@ export function createApp(dependencies: AppDependencies): Express {
       const candidate = pathParam(request, 'candidate');
       const body = request.body as FormBody;
       const approved = many(body.approved);
-      const manual = single(body.manual);
+      const manualText = single(body.manual);
+      const manual = manualText.trim().length > 0 ? resolveAirportText(directory, manualText, 'Stopover-Stadt') : '';
       try {
         const result = await selection.save(planId, candidate, approved, manual);
         const suffix = result.warning ? '?hinweis=one-city' : '';
@@ -414,7 +422,7 @@ export function createApp(dependencies: AppDependencies): Express {
   app.post(
     '/weekly-schedules',
     handle(async (request, response) => {
-      const draft = parseWeeklyDraft(request.body as FormBody);
+      const draft = parseWeeklyDraft(request.body as FormBody, directory);
       try {
         await weekly.create(draft);
         response.redirect(303, '/weekly-schedules');
@@ -462,7 +470,7 @@ export function createApp(dependencies: AppDependencies): Express {
     '/weekly-schedules/:id',
     handle(async (request, response) => {
       const id = pathParam(request, 'id');
-      const draft = parseWeeklyDraft(request.body as FormBody);
+      const draft = parseWeeklyDraft(request.body as FormBody, directory);
       try {
         await weekly.update(id, draft, (request.body as FormBody).archived === 'on');
         response.redirect(303, '/weekly-schedules');
@@ -501,7 +509,7 @@ export function createApp(dependencies: AppDependencies): Express {
   app.post(
     '/segments',
     handle(async (request, response) => {
-      const draft = parseSegmentDraft(request.body as FormBody);
+      const draft = parseSegmentDraft(request.body as FormBody, directory);
       try {
         await segments.create(draft);
         response.redirect(303, '/segments');
@@ -545,7 +553,7 @@ export function createApp(dependencies: AppDependencies): Express {
     '/segments/:id',
     handle(async (request, response) => {
       const id = pathParam(request, 'id');
-      const draft = parseSegmentDraft(request.body as FormBody);
+      const draft = parseSegmentDraft(request.body as FormBody, directory);
       try {
         await segments.update(id, draft, (request.body as FormBody).archived === 'on');
         response.redirect(303, '/segments');
@@ -809,6 +817,34 @@ export function createApp(dependencies: AppDependencies): Express {
       response.redirect(303, '/connections');
     }),
   );
+
+
+  app.get(
+    '/settings/airports',
+    handle(async (_request, response) => {
+      response.type('html').send(airportDirectoryPage({ total: directory.all().length, hubs: directory.hubs().length }));
+    }),
+  );
+
+  app.post(
+    '/settings/airports',
+    handle(async (_request, response) => {
+      const report = await importer.import();
+      response.type('html').send(airportDirectoryPage({ total: directory.all().length, hubs: directory.hubs().length, report }));
+    }),
+  );
+
+  app.get('/airports/search', (request, response) => {
+    const q = queryText(request, 'q');
+    const limit = Number(queryText(request, 'limit') || '20');
+    const airports = directory.search(q, Number.isFinite(limit) ? limit : 20).map((airport) => ({
+      iata: airport.iata,
+      city: airport.city,
+      country: airport.country,
+      label: `${airport.city} (${airport.iata})`,
+    }));
+    response.json({ airports });
+  });
 
   app.use((_request, response) => {
     response.status(404).type('html').send(errorPage('Seite nicht gefunden', 'Diese Seite existiert nicht.', '/', 'Zur Startseite'));

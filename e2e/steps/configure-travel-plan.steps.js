@@ -1,5 +1,6 @@
 import { expect } from '@playwright/test';
 import { Given, Then, When } from '@cucumber/cucumber';
+import { airportText } from '../support/fixtures.js';
 
 function isoFromGerman(germanDate) {
   const [day, month, year] = germanDate.split('.');
@@ -9,11 +10,11 @@ function isoFromGerman(germanDate) {
 async function fillPlanForm(page, options) {
   await page.goto('/plans/new');
   await page.getByLabel('Name des Reiseplans').fill(options.name);
-  await page.getByLabel('Startort').selectOption('BER');
+  await page.getByLabel('Startort').fill(airportText('BER'));
   await page.getByLabel('Frueheste Hinreise').fill(isoFromGerman(options.departure ?? '20.03.2027'));
   await page.getByLabel('Spaeteste Rueckkehr').fill(isoFromGerman(options.returnDate ?? '25.04.2027'));
   await page.getByLabel('Personenzahl').fill(String(options.travelers ?? 4));
-  await page.getByLabel('Zielkandidaten').selectOption(options.candidates);
+  await page.getByLabel('Zielkandidaten').fill(options.candidates.map(airportText).join(', '));
   await Promise.all([
     page.waitForURL(/\/plans\/[0-9a-f-]+$/),
     page.getByRole('button', { name: 'Reiseplan speichern' }).click(),

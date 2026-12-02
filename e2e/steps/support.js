@@ -1,4 +1,4 @@
-import { mkdir } from 'node:fs/promises';
+import { copyFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { mkdtemp, rm } from 'node:fs/promises';
@@ -31,12 +31,16 @@ setWorldConstructor(BrowserWorld);
 
 async function startServer() {
   const dataDir = await mkdtemp(path.join(tmpdir(), 'flugplaner-e2e-'));
+  await mkdir(dataDir, { recursive: true });
+  const airportsFile = path.join(dataDir, 'airports.json');
+  await copyFile(path.resolve('data', 'airports.json'), airportsFile);
   const server = spawn(process.execPath, ['dist/main.js'], {
     env: {
       ...process.env,
       PORT: String(SERVER_PORT),
       DATA_DIR: dataDir,
-      AIRPORTS_FILE: path.resolve('data', 'airports.json'),
+      AIRPORTS_FILE: airportsFile,
+      AIRPORT_IMPORT_SOURCE: path.resolve('e2e', 'fixtures', 'airports.csv'),
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   });

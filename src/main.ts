@@ -8,6 +8,7 @@ import { FlightSegmentRecorder, WeeklySchedulePlanner } from './app/flight-inven
 import { SavedRouteOrganizer } from './app/saved-route-organizer.js';
 import { FlightSearchService } from './app/flight-search-service.js';
 import { AirportConnectionService } from './app/airport-connection-service.js';
+import { AirportDirectoryImporter } from './app/airport-directory-importer.js';
 import { StopoverSelector } from './app/stopover-selector.js';
 import { RouteComparer } from './domain/route-comparison.js';
 import { TravelPlanner } from './app/travel-planner.js';
@@ -35,6 +36,11 @@ async function main(): Promise<void> {
   const comparer = new RouteComparer(store, inventory);
   const savedRoutes = new SavedRouteOrganizer(savedRouteStore, store, inventory);
   const connections = new AirportConnectionService(inventory, directory);
+  const importer = new AirportDirectoryImporter(
+    directory,
+    airportsFile,
+    process.env.AIRPORT_IMPORT_SOURCE ?? 'https://davidmegginson.github.io/ourairports-data/airports.csv',
+  );
   const search = new FlightSearchService(
     searchStateStore,
     inventory,
@@ -42,7 +48,7 @@ async function main(): Promise<void> {
     directory,
     new DeterministicFlightDataProvider(),
   );
-  const app = createApp({ editing, selection, weekly, segments, comparer, savedRoutes, search, connections, directory });
+  const app = createApp({ editing, selection, weekly, segments, comparer, savedRoutes, search, connections, importer, directory });
 
   const server = app.listen(port, () => {
     console.log(`flugplaner listening on http://127.0.0.1:${port}`);

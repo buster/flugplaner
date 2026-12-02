@@ -80,6 +80,7 @@ export interface HubDirectory {
   all(): Airport[];
   hubs(): Airport[];
   find(iata: string): Airport | undefined;
+  search(query: string, limit?: number): Airport[];
 }
 
 export type Weekday = 'MO' | 'DI' | 'MI' | 'DO' | 'FR' | 'SA' | 'SO';

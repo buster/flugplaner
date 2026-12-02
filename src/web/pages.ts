@@ -9,6 +9,7 @@ import type {
   WeeklyScheduleDraft,
 } from '../domain/types.js';
 import { bookingStatus, paidAndOpen } from '../domain/saved-routes.js';
+import { airportDisplay, airportLabel } from './airports.js';
 import type { StopoverProposal } from '../domain/stopover.js';
 import type { StopoverProposalView, StopoverView } from '../app/stopover-selector.js';
 import { html, raw } from './html.js';
@@ -81,6 +82,13 @@ const STYLES = `
   th,td{text-align:left;padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--color-border);vertical-align:top}
   th{font-weight:700}
   .muted{color:var(--color-muted)}
+  .field{position:relative}
+  .airport-results{position:absolute;top:100%;left:0;right:0;z-index:20;margin:0;padding:0;list-style:none;
+    background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-sm);
+    box-shadow:0 4px 12px rgb(0 0 0 / .12);max-height:240px;overflow:auto}
+  .airport-results button{width:100%;text-align:left;background:none;border:0;padding:var(--space-2) var(--space-3);
+    font:inherit;cursor:pointer;min-height:0}
+  .airport-results button:hover,.airport-results button:focus-visible{background:var(--color-bg)}
   .tag{display:inline-block;background:var(--color-warning-bg);border:1px solid var(--color-warning-border);
     border-radius:var(--radius-sm);padding:0 var(--space-2);font-size:14px}
   ul.plain{list-style:none;padding:0;margin:0}
@@ -98,6 +106,49 @@ const STYLES = `
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 `;
 
+const AIRPORT_SEARCH_SCRIPT = `(function(){
+  var inputs = document.querySelectorAll('[data-airport-input]');
+  inputs.forEach(function(input){
+    var list = null;
+    var timer = null;
+    function close(){ if(list){ list.remove(); list = null; } }
+    input.addEventListener('input', function(){
+      clearTimeout(timer);
+      var q = input.value.trim();
+      if(q.length < 2){ close(); return; }
+      timer = setTimeout(function(){
+        fetch('/airports/search?q=' + encodeURIComponent(q)).then(function(r){ return r.json(); }).then(function(data){
+          close();
+          if(!data.airports || data.airports.length === 0){ return; }
+          list = document.createElement('ul');
+          list.className = 'airport-results';
+          data.airports.forEach(function(a){
+            var li = document.createElement('li');
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = a.label;
+            btn.addEventListener('click', function(){
+              if(input.dataset.multi === 'true'){
+                var parts = input.value.split(',').map(function(s){ return s.trim(); }).filter(Boolean);
+                if(parts.indexOf(a.label) === -1){ parts.push(a.label); }
+                input.value = parts.join(', ');
+              } else {
+                input.value = a.label;
+              }
+              close();
+              input.focus();
+            });
+            li.appendChild(btn);
+            list.appendChild(li);
+          });
+          input.parentElement.appendChild(list);
+        });
+      }, 200);
+    });
+    input.addEventListener('blur', function(){ setTimeout(close, 150); });
+  });
+})();`;
+
 function layout(title: string, body: string): string {
   return html`<!DOCTYPE html>
 <html lang="de">
@@ -108,11 +159,12 @@ function layout(title: string, body: string): string {
 <style>${raw(STYLES)}</style>
 </head>
 <body>
-<header><nav><a href="/">Flugplaner</a> <a href="/weekly-schedules">Wochenflugplaene</a> <a href="/segments">Flugsegmente</a> <a href="/connections">Verbindungen</a> <a href="/settings/quota">Kontingent</a></nav></header>
+<header><nav><a href="/">Flugplaner</a> <a href="/weekly-schedules">Wochenflugplaene</a> <a href="/segments">Flugsegmente</a> <a href="/connections">Verbindungen</a> <a href="/settings/airports">Flughaefen</a> <a href="/settings/quota">Kontingent</a></nav></header>
 <main>
 ${raw(body)}
 </main>
 <footer>Flugplaner - persoenliche Familien-Reiseplanung</footer>
+<script>${raw(AIRPORT_SEARCH_SCRIPT)}</script>
 </body>
 </html>`;
 }
@@ -168,14 +220,6 @@ export function formValuesFromPlan(plan: TravelPlan): PlanFormValues {
   };
 }
 
-function airportOptions(airports: Airport[], selected: string[]): string {
-  return airports
-    .map(
-      (airport) =>
-        html`<option value="${airport.iata}" ${selected.includes(airport.iata) ? raw('selected') : raw('')}>${airport.city} (${airport.iata})</option>`,
-    )
-    .join('');
-}
 
 export function planListPage(plans: TravelPlan[]): string {
   const content =
@@ -226,7 +270,7 @@ export function planFormPage(params: {
       <div class="field"><label for="name">Name des Reiseplans</label>
         <input id="name" name="name" value="${values.name}" required></div>
       <div class="field"><label for="origin">Startort</label>
-        <select id="origin" name="origin">${raw(airportOptions(airports, [values.originIata]))}</select></div>
+        <input id="origin" name="origin" value="${airportDisplay(airports, values.originIata)}" data-airport-input autocomplete="off" required></div>
       <div class="row">
         <div class="field"><label for="earliestDeparture">Frueheste Hinreise</label>
           <input id="earliestDeparture" name="earliestDeparture" type="date" value="${values.earliestDeparture}" required></div>
@@ -246,8 +290,8 @@ export function planFormPage(params: {
     <fieldset>
       <legend>Zielkandidaten</legend>
       <div class="field"><label for="candidates">Zielkandidaten</label>
-        <select id="candidates" name="candidates" multiple size="8">${raw(airportOptions(airports, values.candidateIatas))}</select>
-        <span class="help">Mindestens ein Ziel. Der Startort kann nicht Ziel sein.</span></div>
+        <input id="candidates" name="candidates" value="${values.candidateIatas.map((code) => airportDisplay(airports, code)).join(', ')}" data-airport-input data-multi="true" autocomplete="off" required>
+        <span class="help">Kommagetrennt. Mindestens ein Ziel. Der Startort kann nicht Ziel sein.</span></div>
     </fieldset>
     <fieldset>
       <legend>Stopover-Regeln</legend>
@@ -401,14 +445,6 @@ export function stopoverPage(params: {
     </tbody>
   </table>`
       : '';
-  const manualOptions = airports
-    .filter((airport) => airport.iata !== plan.origin.iata && airport.iata !== candidate.iata)
-    .filter((airport) => !proposalCodes.has(airport.iata) && !approvalByCode.has(airport.iata))
-    .map(
-      (airport) =>
-        html`<option value="${airport.iata}" ${manualIata === airport.iata ? raw('selected') : raw('')}>${airport.city} (${airport.iata})</option>`,
-    )
-    .join('');
   const content = html`<h1>Stopovers fuer ${candidate.city}</h1>
   <p class="lead">Reiseplan ${plan.name}, Startort ${plan.origin.city}. Streckenmitte-Korridor ${plan.corridorMinShare} bis ${plan.corridorMaxShare} Prozent, Umweg hoechstens ${plan.maxDetourPercent} Prozent.</p>
   ${raw(errorNotice)}
@@ -419,8 +455,8 @@ export function stopoverPage(params: {
     ${raw(outsideSection)}
     <h2>Eigene Stadt ergaenzen</h2>
     <div class="field"><label for="manual">Weitere Stopover-Stadt</label>
-      <select id="manual" name="manual"><option value="">Keine weitere Stadt</option>${raw(manualOptions)}</select>
-      <span class="help">Staedte ausserhalb des Korridors werden als manuelle Ergaenzung gekennzeichnet.</span></div>
+      <input id="manual" name="manual" value="${manualIata ? airportLabel(airports, manualIata) : ''}" data-airport-input autocomplete="off">
+      <span class="help">Leer lassen oder Stadt suchen. Staedte ausserhalb des Korridors werden als manuelle Ergaenzung gekennzeichnet.</span></div>
     <div class="actions">
       <button class="primary" type="submit">Stopover speichern</button>
       <a href="/plans/${plan.id}">Zurueck zum Reiseplan</a>
@@ -511,9 +547,9 @@ function weeklyForm(values: WeeklyFormValues, airports: Airport[], action: strin
         <input id="airline" name="airline" value="${values.airline}" required></div>
       <div class="row">
         <div class="field"><label for="origin">Startort</label>
-          <select id="origin" name="origin">${raw(airportOptions(airports, [values.originIata]))}</select></div>
+          <input id="origin" name="origin" value="${airportDisplay(airports, values.originIata)}" data-airport-input autocomplete="off" required></div>
         <div class="field"><label for="destination">Zielflughafen</label>
-          <select id="destination" name="destination">${raw(airportOptions(airports, [values.destinationIata]))}</select></div>
+          <input id="destination" name="destination" value="${airportDisplay(airports, values.destinationIata)}" data-airport-input autocomplete="off" required></div>
       </div>
       <div class="field"><span>Wochentage</span><div class="row">${raw(weekdayBoxes)}</div></div>
     </fieldset>
@@ -661,9 +697,9 @@ function segmentForm(values: SegmentFormValues, airports: Airport[], action: str
       </div>
       <div class="row">
         <div class="field"><label for="origin">Startort</label>
-          <select id="origin" name="origin">${raw(airportOptions(airports, [values.originIata]))}</select></div>
+          <input id="origin" name="origin" value="${airportDisplay(airports, values.originIata)}" data-airport-input autocomplete="off" required></div>
         <div class="field"><label for="destination">Zielflughafen</label>
-          <select id="destination" name="destination">${raw(airportOptions(airports, [values.destinationIata]))}</select></div>
+          <input id="destination" name="destination" value="${airportDisplay(airports, values.destinationIata)}" data-airport-input autocomplete="off" required></div>
       </div>
       <div class="row">
         <div class="field"><label for="departureDate">Abflugdatum</label>
@@ -1009,5 +1045,27 @@ export function connectionsPage(params: {
       <span class="help">Formate: <code>BER-DOH</code>, <code>BER -&gt; DOH</code>, <code>BER-DOH; Qatar Airways</code>. Eine Zeile pro Verbindung.</span></div>
     <div class="actions"><button class="primary" type="submit">Verbindungen speichern</button></div>
   </form>`,
+  );
+}
+
+export function airportDirectoryPage(params: {
+  total: number;
+  hubs: number;
+  report?: { created: number; updated: number; total: number; hubs: number; error?: string };
+}): string {
+  const report = params.report
+    ? params.report.error
+      ? html`<div class="notice error" role="alert"><strong>Fehler:</strong> ${params.report.error}</div>`
+      : html`<div class="notice" role="status"><strong>Import abgeschlossen:</strong> ${params.report.created} neu, ${params.report.updated} aktualisiert, ${params.report.total} gesamt, ${params.report.hubs} Hubs.</div>`
+    : '';
+  return layout(
+    'Flughaefen',
+    html`<h1>Flughaefen</h1>
+  <p class="lead">${params.total} Flughaefen im Verzeichnis, davon ${params.hubs} Stopover-Hubs. Quelle: OurAirports, grosse planmaessige Flughaefen mit IATA-Code.</p>
+  ${raw(report)}
+  <form method="post" action="/settings/airports">
+    <div class="actions"><button class="primary" type="submit">Flughaefen importieren</button></div>
+  </form>
+  <p class="help">Der Import laedt die CSV, behaelt bestehende Hubs und ergaenzt neue Flughaefen ohne Hub-Kennzeichen.</p>`,
   );
 }

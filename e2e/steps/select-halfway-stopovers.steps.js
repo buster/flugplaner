@@ -1,14 +1,15 @@
 import { expect } from '@playwright/test';
 import { Given, Then, When } from '@cucumber/cucumber';
+import { airportText } from '../support/fixtures.js';
 
 async function createBangkokPlan(page, name) {
   await page.goto('/plans/new');
   await page.getByLabel('Name des Reiseplans').fill(name);
-  await page.getByLabel('Startort').selectOption('BER');
+  await page.getByLabel('Startort').fill(airportText('BER'));
   await page.getByLabel('Frueheste Hinreise').fill('2027-03-20');
   await page.getByLabel('Spaeteste Rueckkehr').fill('2027-04-25');
   await page.getByLabel('Personenzahl').fill('4');
-  await page.getByLabel('Zielkandidaten').selectOption(['BKK']);
+  await page.getByLabel('Zielkandidaten').fill(airportText('BKK'));
   await Promise.all([
     page.waitForURL(/\/plans\/[0-9a-f-]+$/),
     page.getByRole('button', { name: 'Reiseplan speichern' }).click(),

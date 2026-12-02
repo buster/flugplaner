@@ -64,6 +64,7 @@ The application has five screens:
 | Weekly flight schedules | `/weekly-schedules` |
 | Dated flight segments | `/segments` |
 | Flight connections | `/connections` |
+| Airport directory | `/settings/airports` |
 | Route comparison | `/plans/:id/compare` |
 | Saved route detail | `/plans/:planId/routes/:routeId` |
 | Quota settings | `/settings/quota` |
@@ -73,7 +74,7 @@ Create a plan with name, origin, date range, family size and destination candida
 
 Validation messages are returned with HTTP 422 and leave the stored plan unchanged. Saved plans survive a restart.
 
-Flugverbindungen halten direkte Strecken zwischen Flughaefen ohne Datum, Wochentag oder Preis fest, als einfache Liste im Textfeld. Wochenflugplaene halten wiederkehrende Flugtage fest. Flugsegmente speichern datierte Direktfluege mit Preis, Waehrung und Snapshot-Zeitpunkt. Der Routenvergleich verbindet aktive Segmente zu gueltigen Hin- und Rueckrouten und sortiert nach Familienpreis oder Gesamtbewertung; gemischte Waehrungen werden ausgeschlossen. Eine Vergleichszeile laesst sich als Flugroute speichern, favorisieren, kommentieren und verwerfen; je Segment wird der externe Buchungsstatus mit PNR und gezahltem Betrag bis zum Abschluss nachgehalten. Das monatliche Abfragekontingent begrenzt automatische Suchen; Direktfluege werden als externe Segmente mit Preis-Snapshot uebernommen. Die Flugdaten-Quelle ist durch einen lokalen deterministischen Zwilling abgebildet.
+Die Flughafenliste laesst sich unter `Flughaefen` aus OurAirports importieren (grosse planmaessige Flughaefen mit IATA-Code); bestehende Hubs bleiben erhalten. Alle Flughafenfelder nutzen eine serverseitige Suche mit `Stadt (IATA)` oder IATA-Code. Flugverbindungen halten direkte Strecken zwischen Flughaefen ohne Datum, Wochentag oder Preis fest, als einfache Liste im Textfeld. Wochenflugplaene halten wiederkehrende Flugtage fest. Flugsegmente speichern datierte Direktfluege mit Preis, Waehrung und Snapshot-Zeitpunkt. Der Routenvergleich verbindet aktive Segmente zu gueltigen Hin- und Rueckrouten und sortiert nach Familienpreis oder Gesamtbewertung; gemischte Waehrungen werden ausgeschlossen. Eine Vergleichszeile laesst sich als Flugroute speichern, favorisieren, kommentieren und verwerfen; je Segment wird der externe Buchungsstatus mit PNR und gezahltem Betrag bis zum Abschluss nachgehalten. Das monatliche Abfragekontingent begrenzt automatische Suchen; Direktfluege werden als externe Segmente mit Preis-Snapshot uebernommen. Die Flugdaten-Quelle ist durch einen lokalen deterministischen Zwilling abgebildet.
 
 ## Development
 

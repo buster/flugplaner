@@ -1,5 +1,6 @@
 import { expect } from '@playwright/test';
 import { When, Then } from '@cucumber/cucumber';
+import { airportText } from '../support/fixtures.js';
 
 When(
   'der Urlaubsplaner ein Flugsegment fuer Qatar Airways QR82 von Berlin nach Doha am 06.04.2027 um 21:40 mit Ankunft am 07.04.2027 um 04:55 fuer 430 EUR pro Person anlegt',
@@ -7,8 +8,8 @@ When(
     await this.page.goto('/segments');
     await this.page.getByLabel('Airline').fill('Qatar Airways');
     await this.page.getByLabel('Flugnummer').fill('QR82');
-    await this.page.getByLabel('Startort').selectOption('BER');
-    await this.page.getByLabel('Zielflughafen').selectOption('DOH');
+    await this.page.getByLabel('Startort').fill(airportText('BER'));
+    await this.page.getByLabel('Zielflughafen').fill(airportText('DOH'));
     await this.page.getByLabel('Abflugdatum').fill('2027-04-06');
     await this.page.getByLabel('Abflugzeit').fill('21:40');
     await this.page.getByLabel('Ankunftsdatum').fill('2027-04-07');

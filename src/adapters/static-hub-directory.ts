@@ -36,13 +36,24 @@ function parseAirport(file: string, raw: unknown, index: number): Airport {
 }
 
 export class StaticHubDirectory implements HubDirectory {
-  private readonly byCode: Map<string, Airport>;
+  private airports: Airport[];
+  private byCode: Map<string, Airport>;
+  private readonly filePath: string;
 
-  private constructor(private readonly airports: Airport[]) {
+  private constructor(airports: Airport[], filePath: string) {
+    this.airports = airports;
+    this.filePath = filePath;
     this.byCode = new Map(airports.map((airport) => [airport.iata, airport]));
   }
 
   static async load(file: string): Promise<StaticHubDirectory> {
+    const directory = new StaticHubDirectory([], file);
+    await directory.reload();
+    return directory;
+  }
+
+  async reload(): Promise<void> {
+    const file = this.filePath;
     let text: string;
     try {
       text = await readFile(file, 'utf8');
@@ -68,7 +79,8 @@ export class StaticHubDirectory implements HubDirectory {
       }
       seen.add(airport.iata);
     }
-    return new StaticHubDirectory(airports);
+    this.airports = airports;
+    this.byCode = new Map(airports.map((airport) => [airport.iata, airport]));
   }
 
   all(): Airport[] {
@@ -81,5 +93,21 @@ export class StaticHubDirectory implements HubDirectory {
 
   find(iata: string): Airport | undefined {
     return this.byCode.get(iata.toUpperCase());
+  }
+
+  search(query: string, limit = 20): Airport[] {
+    const needle = query.trim().toLowerCase();
+    if (needle.length === 0) {
+      return [];
+    }
+    return this.airports
+      .filter(
+        (airport) =>
+          airport.iata.toLowerCase().includes(needle) ||
+          airport.city.toLowerCase().includes(needle) ||
+          airport.country.toLowerCase().includes(needle),
+      )
+      .sort((a, b) => a.iata.localeCompare(b.iata))
+      .slice(0, Math.min(Math.max(limit, 1), 50));
   }
 }

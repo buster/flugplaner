@@ -1,3 +1,16 @@
+export const AIRPORT_LABELS = {
+  BER: 'Berlin (BER)',
+  MIA: 'Miami (MIA)',
+  BKK: 'Bangkok (BKK)',
+  AKL: 'Auckland (AKL)',
+  DOH: 'Doha (DOH)',
+  DXB: 'Dubai (DXB)',
+};
+
+export function airportText(code) {
+  return AIRPORT_LABELS[code] ?? code;
+}
+
 export const SEGMENTS = [
   { airline: 'Qatar Airways', flightNumber: 'QR82', origin: 'BER', destination: 'DOH', departureDate: '2027-04-06', departureTime: '21:40', arrivalDate: '2027-04-07', arrivalTime: '04:55', price: '430' },
   { airline: 'Qatar Airways', flightNumber: 'QR84', origin: 'DOH', destination: 'BKK', departureDate: '2027-04-09', departureTime: '10:00', arrivalDate: '2027-04-09', arrivalTime: '20:40', price: '390' },
@@ -12,11 +25,11 @@ export const SEGMENTS = [
 export async function createPlan(page) {
   await page.goto('/plans/new');
   await page.getByLabel('Name des Reiseplans').fill('Fruehjahr 2027');
-  await page.getByLabel('Startort').selectOption('BER');
+  await page.getByLabel('Startort').fill(airportText('BER'));
   await page.getByLabel('Frueheste Hinreise').fill('2027-03-20');
   await page.getByLabel('Spaeteste Rueckkehr').fill('2027-04-28');
   await page.getByLabel('Personenzahl').fill('4');
-  await page.getByLabel('Zielkandidaten').selectOption(['BKK']);
+  await page.getByLabel('Zielkandidaten').fill(airportText('BKK'));
   await Promise.all([
     page.waitForURL(/\/plans\/[0-9a-f-]+$/),
     page.getByRole('button', { name: 'Reiseplan speichern' }).click(),
@@ -42,8 +55,8 @@ export async function createSegment(page, segment) {
   await page.goto('/segments');
   await page.getByLabel('Airline').fill(segment.airline);
   await page.getByLabel('Flugnummer').fill(segment.flightNumber);
-  await page.getByLabel('Startort').selectOption(segment.origin);
-  await page.getByLabel('Zielflughafen').selectOption(segment.destination);
+  await page.getByLabel('Startort').fill(airportText(segment.origin));
+  await page.getByLabel('Zielflughafen').fill(airportText(segment.destination));
   await page.getByLabel('Abflugdatum').fill(segment.departureDate);
   await page.getByLabel('Abflugzeit').fill(segment.departureTime);
   await page.getByLabel('Ankunftsdatum').fill(segment.arrivalDate);

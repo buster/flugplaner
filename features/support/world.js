@@ -1,4 +1,4 @@
-import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,6 +12,7 @@ import { FlightSegmentRecorder, WeeklySchedulePlanner } from '../../dist/app/fli
 import { SavedRouteOrganizer } from '../../dist/app/saved-route-organizer.js';
 import { FlightSearchService } from '../../dist/app/flight-search-service.js';
 import { AirportConnectionService } from '../../dist/app/airport-connection-service.js';
+import { AirportDirectoryImporter } from '../../dist/app/airport-directory-importer.js';
 import { StopoverSelector } from '../../dist/app/stopover-selector.js';
 import { RouteComparer } from '../../dist/domain/route-comparison.js';
 import { TravelPlanner } from '../../dist/app/travel-planner.js';
@@ -62,11 +63,13 @@ export class FlugplanerWorld {
   async reset(airportEntries = null) {
     await this.cleanup();
     this.dataDir = await mkdtemp(path.join(tmpdir(), 'flugplaner-'));
-    let airportsFile = DEFAULT_AIRPORTS_FILE;
+    const airportsFile = path.join(this.dataDir, 'airports.json');
     if (airportEntries) {
-      airportsFile = path.join(this.dataDir, 'airports.json');
       await writeFile(airportsFile, `${JSON.stringify({ airports: airportEntries }, null, 2)}\n`, 'utf8');
+    } else {
+      await copyFile(DEFAULT_AIRPORTS_FILE, airportsFile);
     }
+    this.airportsFile = airportsFile;
     this.directory = await StaticHubDirectory.load(airportsFile);
     const store = new FileTravelPlanStore(this.dataDir);
     await store.init();
@@ -86,6 +89,7 @@ export class FlugplanerWorld {
     await searchStateStore.init();
     this.searchState = searchStateStore;
     this.connections = new AirportConnectionService(inventory, this.directory);
+    this.importer = new AirportDirectoryImporter(this.directory, this.airportsFile, 'unused');
     this.search = new FlightSearchService(
       searchStateStore,
       inventory,

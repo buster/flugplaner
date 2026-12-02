@@ -1,13 +1,14 @@
 import { expect } from '@playwright/test';
 import { When, Then } from '@cucumber/cucumber';
+import { airportText } from '../support/fixtures.js';
 
 When(
   'der Urlaubsplaner einen Wochenflugplan fuer Qatar Airways von Berlin nach Doha am Dienstag, Donnerstag und Samstag um 21:40 mit Ankunft 04:55 am Folgetag anlegt',
   async function () {
     await this.page.goto('/weekly-schedules');
     await this.page.getByLabel('Airline').fill('Qatar Airways');
-    await this.page.getByLabel('Startort').selectOption('BER');
-    await this.page.getByLabel('Zielflughafen').selectOption('DOH');
+    await this.page.getByLabel('Startort').fill(airportText('BER'));
+    await this.page.getByLabel('Zielflughafen').fill(airportText('DOH'));
     await this.page.getByLabel('Dienstag').check();
     await this.page.getByLabel('Donnerstag').check();
     await this.page.getByLabel('Samstag').check();
