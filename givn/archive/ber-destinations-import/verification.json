@@ -1,24 +1,67 @@
 {
   "schema": 4,
   "change": "ber-destinations-import",
-  "status": "pending",
-  "candidate_revision": null,
-  "tested_revision": null,
-  "test_levels": {},
-  "coverage": null,
-  "test_level_evidence": {},
-  "coverage_inputs": null,
-  "merge_completed": true,
-  "merged_deltas": [
-    "import-ber-destinations/import-ber-destinations.feature"
-  ],
-  "merge_in_progress": null,
-  "merge_plan": [
-    "import-ber-destinations/import-ber-destinations.feature"
-  ],
-  "merge_targets": {
-    "import-ber-destinations/import-ber-destinations.feature": "givn/specs/import-ber-destinations/import-ber-destinations.feature"
+  "status": "proven",
+  "candidate_revision": "77a632e1e602244881aa2b21d41f1d32618cb1fa",
+  "tested_revision": "77a632e1e602244881aa2b21d41f1d32618cb1fa",
+  "test_levels": {
+    "e2e": {
+      "status": "passed",
+      "total": 14,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 21.498831057
+    },
+    "non_e2e": {
+      "status": "passed",
+      "total": 55,
+      "passed": 55,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 2.152455835
+    }
   },
+  "coverage": {
+    "status": "passed",
+    "line_covered": 4106,
+    "line_valid": 4904,
+    "line_percent": 83
+  },
+  "test_level_evidence": {
+    "e2e": {
+      "inputs": {
+        "revision": "77a632e1e602244881aa2b21d41f1d32618cb1fa",
+        "features_digest": "ab862135ebac1ef7b6c568ffbf05cb36897161a72802d4a1e76cbee7c11f0887",
+        "command_digest": "2e3ce1e7293833df8f699080d094150c3d7cf90d6ec871abf8feee8bc0a05291",
+        "content_digest": "c523d462a9a645128549ed2120c3a4c00f97579eb5557c7f80c97d90ad108735",
+        "test_level": "e2e"
+      },
+      "result_digest": "dde8a0bc075ce3b6f71da72962e5f0cba4aa26096f46ed1d0a372367c51fd6f9"
+    },
+    "non_e2e": {
+      "inputs": {
+        "revision": "77a632e1e602244881aa2b21d41f1d32618cb1fa",
+        "features_digest": "ab862135ebac1ef7b6c568ffbf05cb36897161a72802d4a1e76cbee7c11f0887",
+        "command_digest": "c109e7d20f97d1405029f2d383ea5241efae9143050635670695a6e1f15d7be8",
+        "content_digest": "c523d462a9a645128549ed2120c3a4c00f97579eb5557c7f80c97d90ad108735",
+        "test_level": "non_e2e"
+      },
+      "result_digest": "b8d6648c3f621cde2950ccc5df43de4c625c76bc8946e1d75c89d0eb57258a44"
+    }
+  },
+  "coverage_inputs": {
+    "revision": "77a632e1e602244881aa2b21d41f1d32618cb1fa",
+    "features_digest": "ab862135ebac1ef7b6c568ffbf05cb36897161a72802d4a1e76cbee7c11f0887",
+    "command_digest": "16b6296c6b3d3f329e8b035453b00bf9212254940aef50d3404ae7f509a74424",
+    "content_digest": "c523d462a9a645128549ed2120c3a4c00f97579eb5557c7f80c97d90ad108735",
+    "test_level": "coverage"
+  },
+  "merge_completed": true,
+  "merged_deltas": [],
+  "merge_in_progress": null,
+  "merge_plan": [],
+  "merge_targets": {},
   "started_at_unix": 1796200882,
-  "finished_at_unix": null
+  "finished_at_unix": 1796200936
 }
