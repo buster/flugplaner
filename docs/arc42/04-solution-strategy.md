@@ -18,3 +18,5 @@
 
 - **Kontingent vor dem Aufruf:** Die Anfragezahl wird aus dem Datumsfenster (optional nach Wochenflugplan gefiltert) berechnet und vor dem Anbieteraufruf gegen das Monatslimit geprueft; der Verbrauch wird vor dem Aufruf erhoeht, damit auch Fehler kostenwirksam sind.
 - **Anbieter-Zwilling:** Die externe Quelle ist eine Component interface; der deterministische lokale Anbieter bildet sie in Tests und lokalem Betrieb ab. Ein echter HTTP-Anbieter ersetzt nur den Adapter.
+
+- **Verbindungsstatus aus dem Bestand:** Die Stopover-Seite kennzeichnet einen Vorschlag als `verbunden`, wenn beide Teilstrecken (Startort -> Hub, Hub -> Ziel) als aktive Segmente vorliegen. Das ist eine Anzeige, kein Filter; konkrete Flugdaten und Datumspruefung bleiben im `Routenvergleich`.

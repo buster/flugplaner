@@ -43,6 +43,43 @@ Given(
 );
 
 Given(
+  'ein Reiseplan {string} ab Berlin mit dem Zielkandidaten Bangkok und freigegebenen Stopovers Doha und Dubai existiert',
+  async function (name) {
+    const plan = await this.createPlan({ name, candidateIatas: ['BKK'] });
+    this.currentPlanId = plan.id;
+    await this.selection.save(plan.id, 'BKK', ['DOH', 'DXB']);
+  },
+);
+
+Given(
+  'aktive Flugsegmente von Berlin nach Doha und von Doha nach Bangkok existieren',
+  async function () {
+    await this.segments.create(
+      this.segmentDraft({
+        flightNumber: 'QR82',
+        originIata: 'BER',
+        destinationIata: 'DOH',
+        departureDate: '2027-04-06',
+        departureTime: '21:40',
+        arrivalDate: '2027-04-07',
+        arrivalTime: '04:55',
+      }),
+    );
+    await this.segments.create(
+      this.segmentDraft({
+        flightNumber: 'QR84',
+        originIata: 'DOH',
+        destinationIata: 'BKK',
+        departureDate: '2027-04-09',
+        departureTime: '10:00',
+        arrivalDate: '2027-04-09',
+        arrivalTime: '20:40',
+      }),
+    );
+  },
+);
+
+Given(
   'ein Reiseplan {string} ab Berlin mit dem Zielkandidaten Bangkok existiert',
   async function (name) {
     const plan = await this.createPlan({ name, candidateIatas: ['BKK'] });
@@ -147,6 +184,16 @@ Then(
     assert.equal(byCode.get('DXB')?.sharePercent, 49);
   },
 );
+
+Then('kennzeichnet die Anwendung Doha als verbunden', function () {
+  const doha = this.lastView?.proposals.find((proposal) => proposal.hub.iata === 'DOH');
+  assert.equal(doha?.connected, true);
+});
+
+Then('kennzeichnet die Anwendung Dubai als nicht verbunden', function () {
+  const dubai = this.lastView?.proposals.find((proposal) => proposal.hub.iata === 'DXB');
+  assert.equal(dubai?.connected, false);
+});
 
 Then('zeigt die Anwendung Istanbul nicht als Halbweg-Vorschlag an', function () {
   assert.ok(this.lastView, 'Es wurden keine Stopover-Vorschlaege geladen');

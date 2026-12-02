@@ -59,6 +59,11 @@ Then('zeigt die Anwendung Istanbul nicht als Halbweg-Vorschlag an', async functi
   await expect(this.page.getByRole('row', { name: /Istanbul/ })).toHaveCount(0);
 });
 
+Then('zeigt die Anwendung fuer Doha keine Verbindung im Bestand an', async function () {
+  const row = this.page.getByRole('row', { name: /Doha \(DOH\)/ });
+  await expect(row).toContainText('keine Verbindung im Bestand');
+});
+
 When(
   'der Urlaubsplaner Doha und Dubai als Stopover fuer Bangkok freigibt',
   async function () {

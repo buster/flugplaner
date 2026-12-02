@@ -28,7 +28,7 @@ async function main(): Promise<void> {
   await searchStateStore.init();
 
   const editing = new TravelPlanner(store, directory);
-  const selection = new StopoverSelector(store, directory);
+  const selection = new StopoverSelector(store, directory, inventory);
   const weekly = new WeeklySchedulePlanner(inventory, directory);
   const segments = new FlightSegmentRecorder(inventory, directory);
   const comparer = new RouteComparer(store, inventory);

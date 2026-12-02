@@ -13,3 +13,5 @@
 
 | Nur lokaler Anbieter-Zwilling | `deterministic-flight-data-provider.ts` | Reale Verfuegbarkeit und Tarifvielfalt sind nicht geprueft. | Der Zwilling ist explizit als Test- und Lokaladapter deklariert; ein echter Anbieter ist ein eigener Change mit eigener Twin-Konfiguration. |
 | Kontingent umgehbar durch neuen Prozess | `search-state.json` | Ein zweiter Prozess mit anderem Datenverzeichnis hat ein eigenes Kontingent. | Ein Datenverzeichnis pro Instanz; ein Mehrinstanzbetrieb braucht zentrale Kontingentfuehrung. |
+
+| Verbindungsstatus kann veralten | `src/app/stopover-selector.ts` | `verbunden` sagt nichts ueber Datum, Preis oder reale Verfuegbarkeit. | Die Spalte ist eine Bestandsanzeige; der Routenvergleich prueft Datum und Anschluss, die automatische Suche aktualisiert den Bestand. |

@@ -54,3 +54,7 @@ Jede Segmentbuchung traegt Status, PNR, Plattform und gezahlten Betrag. Der Rout
 ## Kontingent und Suchlaeufe
 
 Das Monatskontingent wird bei Monatswechsel zurueckgesetzt. Der Verbrauch wird vor dem Anbieteraufruf erhoeht; blockierte Laeufe senden keine Anfrage. Jeder Lauf traegt Route, Fenster, Anfragezahl, Status und erzeugte/aktualisierte Segmente. Externe Segmente tragen Herkunft `extern` und einen Preis-Snapshot.
+
+## Verbindungsstatus
+
+`verbunden` bedeutet: ein aktives Segment Startort -> Hub und ein aktives Segment Hub -> Zielkandidat existieren. Archivierte Segmente zaehlen nicht. Die Pruefung ist rein lesend, ohne Datum, Preis oder Rueckrichtung; sie erzeugt keine externen Abfragen.

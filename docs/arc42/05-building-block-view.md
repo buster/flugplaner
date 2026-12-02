@@ -28,7 +28,7 @@ flowchart TB
 | Baustein | Verantwortung | Schnittstelle |
 |---|---|---|
 | `TravelPlanner` | Reiseplan anlegen/aendern, Kandidaten pflegen, Kaskadenregel | `TravelPlanEditing` |
-| `StopoverSelector` | Vorschlaege berechnen, Auswahl speichern, Hinweise erzeugen | `StopoverSelection` |
+| `StopoverSelector` | Vorschlaege berechnen, Verbindungsstatus aus dem Flugbestand, Auswahl speichern | `StopoverSelection` |
 | `FileTravelPlanStore` | Plaene laden und atomar speichern | `TravelPlanStore` |
 | `StaticHubDirectory` | Flughaefen und Hubs aus validierter JSON-Datei liefern | `HubDirectory` |
 | `WebApp` | Routen, Formulare, HTML, Fehlerseiten, Healthcheck | Produktoberflaeche (HTTP) |

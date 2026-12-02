@@ -30,6 +30,7 @@
 - **R5 (Gueltigkeit):** Eine `Stopover`-Stadt darf weder der Startort noch der `Zielkandidat` selbst sein.
 - **R6 (Leere Vorschlagsliste):** Liegt kein Drehkreuz im Korridor, meldet das System `Kein bekanntes Drehkreuz liegt im Streckenmitte-Korridor` und zeigt die drei Drehkreuze mit dem kleinsten Umweg samt Umweg an.
 - **R7 (Abwahl):** Eine abgewaehlte `Stopover`-Stadt wird aus den Freigaben des `Zielkandidat`en entfernt; andere Freigaben bleiben erhalten.
+- **R8 (Verbindungsstatus):** Ein Vorschlag gilt als `verbunden`, wenn im aktiven Flugbestand sowohl ein Segment Startort -> Drehkreuz als auch ein Segment Drehkreuz -> `Zielkandidat` existiert. Sonst kennzeichnet die Anwendung den Vorschlag als `keine Verbindung im Bestand`. Die Pruefung betrachtet nur die Hinrichtung und kein Datum; der Status filtert nicht und erzeugt keine Abfragekosten.
 
 ## Examples
 
@@ -54,7 +55,7 @@ Bei Ablehnung einer ungueltigen Stadt bleiben die bisher freigegebenen `Stopover
 
 ## Success guarantee
 
-Die vom `Urlaubsplaner` fuer den `Zielkandidat` gewaehlten `Stopover`-Staedte sind im `Reiseplan` konsistent gespeichert, inklusive Kennzeichnung manueller Ergaenzungen ausserhalb des Korridors, und bleiben ueber einen Neustart der Anwendung erhalten.
+Die vom `Urlaubsplaner` fuer den `Zielkandidat` gewaehlten `Stopover`-Staedte sind im `Reiseplan` konsistent gespeichert, inklusive Kennzeichnung manueller Ergaenzungen ausserhalb des Korridors, und bleiben ueber einen Neustart der Anwendung erhalten. Jeder Vorschlag traegt den Verbindungsstatus aus dem aktiven Flugbestand.
 
 ## Personas
 

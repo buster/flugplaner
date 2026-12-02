@@ -42,4 +42,5 @@ flowchart LR
 | Routenbestand | JSON-Datei `saved-routes.json`, atomar geschrieben | lesend und schreibend |
 | Suchzustand | JSON-Datei `search-state.json` (Kontingent, Laeufe) | lesend und schreibend |
 | Flugdaten-Anbieter | `FlightDataProvider` mit lokalem deterministischem Zwilling | ausgehend |
+| Stopover-Verbindungsstatus | liest den aktiven Flugbestand beim Anzeigen der Vorschlaege | lesend |
 | Flugdaten-Quelle | noch nicht angebunden (spaeterer Change) | spaeter ausgehend |

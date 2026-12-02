@@ -6,18 +6,23 @@ import {
 } from '../domain/stopover.js';
 import type {
   Candidate,
+  FlightInventoryStore,
   HubDirectory,
   StopoverApproval,
   TravelPlan,
   TravelPlanStore,
 } from '../domain/types.js';
 
+export interface StopoverProposalView extends StopoverProposal {
+  connected: boolean;
+}
+
 export interface StopoverView {
   plan: TravelPlan;
   candidate: Candidate;
-  proposals: StopoverProposal[];
+  proposals: StopoverProposalView[];
   message?: string;
-  fallback: StopoverProposal[];
+  fallback: StopoverProposalView[];
 }
 
 export interface StopoverSelectionResult {
@@ -44,6 +49,7 @@ export class StopoverSelector implements StopoverSelection {
   constructor(
     private readonly store: TravelPlanStore,
     private readonly directory: HubDirectory,
+    private readonly inventory: FlightInventoryStore,
   ) {}
 
   private async requirePlan(planId: string): Promise<TravelPlan> {
@@ -70,8 +76,28 @@ export class StopoverSelector implements StopoverSelection {
       maxShare: plan.corridorMaxShare,
       maxDetourPercent: plan.maxDetourPercent,
     };
-    const proposals = proposalsFor(plan.origin, candidate, this.directory.hubs(), corridor);
-    const fallback = proposals.length === 0 ? nearestFallback(plan.origin, candidate, this.directory.hubs()) : [];
+    const segments = await this.inventory.listSegments();
+    const withConnection = (proposal: StopoverProposal): StopoverProposalView => ({
+      ...proposal,
+      connected:
+        segments.some(
+          (segment) =>
+            !segment.archived &&
+            segment.origin.iata === plan.origin.iata &&
+            segment.destination.iata === proposal.hub.iata,
+        ) &&
+        segments.some(
+          (segment) =>
+            !segment.archived &&
+            segment.origin.iata === proposal.hub.iata &&
+            segment.destination.iata === candidate.iata,
+        ),
+    });
+    const proposals = proposalsFor(plan.origin, candidate, this.directory.hubs(), corridor).map(withConnection);
+    const fallback =
+      proposals.length === 0
+        ? nearestFallback(plan.origin, candidate, this.directory.hubs()).map(withConnection)
+        : [];
     return {
       plan,
       candidate,

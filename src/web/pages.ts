@@ -9,7 +9,7 @@ import type {
 } from '../domain/types.js';
 import { bookingStatus, paidAndOpen } from '../domain/saved-routes.js';
 import type { StopoverProposal } from '../domain/stopover.js';
-import type { StopoverView } from '../app/stopover-selector.js';
+import type { StopoverProposalView, StopoverView } from '../app/stopover-selector.js';
 import { html, raw } from './html.js';
 
 export interface PlanFormValues {
@@ -325,7 +325,7 @@ export function planDetailPage(plan: TravelPlan, warning?: string, routes: Saved
   return layout(plan.name, content);
 }
 
-function proposalRows(proposals: StopoverProposal[]): string {
+function proposalRows(proposals: StopoverProposalView[]): string {
   return proposals
     .map(
       (proposal) => html`<tr>
@@ -333,6 +333,7 @@ function proposalRows(proposals: StopoverProposal[]): string {
       <td data-label="Streckenanteil">${proposal.sharePercent} Prozent</td>
       <td data-label="Umweg">${proposal.detourPercent} Prozent</td>
       <td data-label="Teilstrecken">${proposal.firstLegKm.toFixed(0)} km / ${proposal.secondLegKm.toFixed(0)} km</td>
+      <td data-label="Verbindung">${proposal.connected ? 'verbunden' : 'keine Verbindung im Bestand'}</td>
     </tr>`,
     )
     .join('');
@@ -360,7 +361,7 @@ export function stopoverPage(params: {
     view.proposals.length > 0
       ? html`<table>
     <caption>Halbweg-Vorschlaege fuer ${candidate.city}</caption>
-    <thead><tr><th scope="col">Auswahl</th><th scope="col">Drehkreuz</th><th scope="col">Streckenanteil</th><th scope="col">Umweg</th><th scope="col">Teilstrecken</th></tr></thead>
+    <thead><tr><th scope="col">Auswahl</th><th scope="col">Drehkreuz</th><th scope="col">Streckenanteil</th><th scope="col">Umweg</th><th scope="col">Teilstrecken</th><th scope="col">Verbindung</th></tr></thead>
     <tbody>
       ${raw(view.proposals.map(
         (proposal) => html`<tr>
@@ -369,6 +370,7 @@ export function stopoverPage(params: {
         <td data-label="Streckenanteil">${proposal.sharePercent} Prozent</td>
         <td data-label="Umweg">${proposal.detourPercent} Prozent</td>
         <td data-label="Teilstrecken">${proposal.firstLegKm.toFixed(0)} km / ${proposal.secondLegKm.toFixed(0)} km</td>
+        <td data-label="Verbindung">${proposal.connected ? 'verbunden' : 'keine Verbindung im Bestand'}</td>
       </tr>`,
       ).join(''))}
     </tbody>
@@ -378,7 +380,7 @@ export function stopoverPage(params: {
     view.fallback.length > 0
       ? html`<table>
     <caption>Naechstgelegene Drehkreuze ausserhalb des Korridors</caption>
-    <thead><tr><th scope="col">Drehkreuz</th><th scope="col">Streckenanteil</th><th scope="col">Umweg</th><th scope="col">Teilstrecken</th></tr></thead>
+    <thead><tr><th scope="col">Drehkreuz</th><th scope="col">Streckenanteil</th><th scope="col">Umweg</th><th scope="col">Teilstrecken</th><th scope="col">Verbindung</th></tr></thead>
     <tbody>${raw(proposalRows(view.fallback))}</tbody>
   </table>`
       : '';

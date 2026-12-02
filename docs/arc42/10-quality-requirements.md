@@ -38,3 +38,7 @@
 12. **Kontingentblockade:** Bei Limit 2 und Bedarf 3 wird kein externer Aufruf gesendet; der Lauf ist blockiert und der Segmentbestand unveraendert.
 13. **Anbieterfehler:** Ein fehlschlagender Anbieter laesst das manuelle Segment unveraendert und protokolliert den Lauf als fehlgeschlagen.
 14. **Wochenfilter:** Berlin-Bangkok Di/Do/Sa im Fenster 01.04. bis 07.04.2027 verbraucht 3 Anfragen.
+
+## Zusaetzliches Szenario (Verbindungsstatus)
+
+15. **Verbindungsanzeige:** Fuer Bangkok zeigt die Stopover-Seite Doha als `verbunden`, wenn BER-DOH und DOH-BKK aktiv sind; Dubai ohne passende Segmente zeigt `keine Verbindung im Bestand`.

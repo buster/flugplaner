@@ -154,3 +154,20 @@ sequenceDiagram
             F->>S: save completed run
         end
     end
+
+## Stopover-Vorschlaege mit Verbindungsstatus
+
+```mermaid
+sequenceDiagram
+    actor U as Urlaubsplaner
+    participant W as WebApp
+    participant S as StopoverSelector
+    participant I as FlightInventoryStore
+
+    U->>W: GET /plans/:id/stopovers/:candidate
+    W->>S: view(...)
+    S->>I: listSegments()
+    S->>S: Korridor-Vorschlaege und Verbindungsstatus berechnen
+    S-->>W: Vorschlaege mit connected-Flag
+    W-->>U: Tabelle mit Verbindungsspalte
+```

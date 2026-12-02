@@ -71,10 +71,10 @@ export class FlugplanerWorld {
     await store.init();
     this.store = store;
     this.editing = new TravelPlanner(store, this.directory);
-    this.selection = new StopoverSelector(store, this.directory);
     const inventory = new FileFlightInventoryStore(this.dataDir);
     await inventory.init();
     this.inventory = inventory;
+    this.selection = new StopoverSelector(store, this.directory, inventory);
     this.weekly = new WeeklySchedulePlanner(inventory, this.directory);
     this.segments = new FlightSegmentRecorder(inventory, this.directory);
     this.comparer = new RouteComparer(store, inventory);
