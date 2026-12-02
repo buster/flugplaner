@@ -23,7 +23,7 @@ Owning use case: `givn/specs/plan-stopover-patterns/usecase.md`.
 
 - [x] **Stopover-Daten fuer Auckland ueber Doha nach Berlin anzeigen** (E2E)
   - Design constraints: Formular auf `/stopover-patterns`, Muster per Wochenmuster-Import anlegen, Kandidat in der Tabelle.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: stopover-ui
+  - [x] COMMIT: f096dd6 -- Batch: stopover-ui
 
 ## Result
 
