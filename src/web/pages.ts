@@ -416,6 +416,8 @@ export function stopoverPage(params: {
 }): string {
   const { view, airports, selected, manualIata, error } = params;
   const { plan, candidate } = view;
+  const searchHref = (fromIata: string, toIata: string): string =>
+    `/connection-search?origin=${encodeURIComponent(airportLabel(airports, fromIata))}&destination=${encodeURIComponent(airportLabel(airports, toIata))}&maxStops=1`;
   const errorNotice = error
     ? html`<div class="notice error" role="alert"><strong>Fehler:</strong> ${error}</div>`
     : '';
@@ -498,6 +500,7 @@ export function stopoverPage(params: {
       : '';
   const content = html`<h1>Stopovers fuer ${candidate.city}</h1>
   <p class="lead">Reiseplan ${plan.name}, Startort ${plan.origin.city}. Streckenmitte-Korridor ${plan.corridorMinShare} bis ${plan.corridorMaxShare} Prozent, Umweg hoechstens ${plan.maxDetourPercent} Prozent. Angeboten werden nur Halbweg-Vorschlaege und erreichbare Staedte mit einer Verbindung im Bestand.</p>
+  <p class="help">Weitere Verbindungen suchen: <a href="${searchHref(plan.origin.iata, candidate.iata)}">Start -> Ziel suchen</a> oder <a href="${searchHref(candidate.iata, plan.origin.iata)}">Ziel -> Start suchen</a>.</p>
   ${raw(errorNotice)}
   ${raw(messageNotice)}
   <form method="post" action="/plans/${plan.id}/stopovers/${candidate.iata}">
