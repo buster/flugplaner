@@ -13,16 +13,16 @@ Owning use case: `givn/specs/import-route-network/usecase.md`.
 
 - [x] **Netzwerk aus der Verbindungssuche laden** (E2E)
   - Design constraints: BER-CHC ohne Treffer, CHC importieren, Direktziele inklusive Sydney anzeigen.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: network-expansion
+  - [x] COMMIT: ccbb3c4 -- Batch: network-expansion
 - [x] **Netzwerk von einem Direktziel aus erweitern** (E2E)
   - Design constraints: CHC importieren, SYD-Zeile laden, Ziele ab SYD inklusive Melbourne anzeigen.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: network-expansion
+  - [x] COMMIT: ccbb3c4 -- Batch: network-expansion
 - [x] **Verbindungssuche bietet Netzwerk-Knoepfe bei fehlenden Treffern**
   - Design constraints: Kein Treffer, `Netzwerk erweitern` und CHC-Knopf sichtbar.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: network-expansion
+  - [x] COMMIT: ccbb3c4 -- Batch: network-expansion
 - [x] **Netzwerkseite bietet Ladeknopf je Direktziel**
   - Design constraints: BER-DOH-Verbindung, Doha-Zeile mit `Netzwerk laden`.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: network-expansion
+  - [x] COMMIT: ccbb3c4 -- Batch: network-expansion
 
 ## Result
 
