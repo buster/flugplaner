@@ -4,7 +4,7 @@
 
 - [x] **Base: Spezifikation und Rebuild-Entscheidung festhalten.**
   - Proposal, Design, Design-Review, Arc42 und Tasks committed; `.givn-skip` enthaelt `specs`.
-  - Base revision: COMMIT: BASE
+  - Base revision: COMMIT: eb7af62
 - [x] **Rebuild-Grenze bestaetigen.**
   - Nur `src/app/price-search-service.ts` wird ersetzt; Provider, State Store, Typen, Seiten und Tests bleiben unveraendert.
 
