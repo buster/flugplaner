@@ -13,16 +13,16 @@ Owning use case: `givn/specs/select-halfway-stopovers/usecase.md`.
 
 - [x] **Abgeleitete Verbindung macht einen Halbweg-Vorschlag verbunden**
   - Design constraints: BER-JFK direkt, AKL-JFK nur in der Gegenrichtung; Status `verbunden (abgeleitet)`.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: reachable-stopovers
+  - [x] COMMIT: f304470 -- Batch: reachable-stopovers
 - [x] **Erreichbare Stadt ausserhalb des Korridors wird angeboten**
   - Design constraints: BER-DXB und AKL-DXB ergeben DXB im Abschnitt `Erreichbare Stopover-Staedte`.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: reachable-stopovers
+  - [x] COMMIT: f304470 -- Batch: reachable-stopovers
 - [x] **Erreichbare Stadt wird freigegeben**
   - Design constraints: DXB wird ueber die Checkbox im Reiseplan gespeichert.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: reachable-stopovers
+  - [x] COMMIT: f304470 -- Batch: reachable-stopovers
 - [x] **Erreichbare Stopover-Stadt auswaehlen** (E2E)
   - Design constraints: Plan anlegen, Verbindungen anlegen, DXB auswaehlen, speichern, Seite erneut pruefen.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: reachable-stopovers
+  - [x] COMMIT: f304470 -- Batch: reachable-stopovers
 
 ## Result
 
