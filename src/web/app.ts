@@ -1109,8 +1109,17 @@ export function createApp(dependencies: AppDependencies): Express {
         throw error;
       }
       const tomorrow = datePlusDays(new Date().toISOString().slice(0, 10), 1);
-      const dates = legs.map((_, index) => datePlusDays(tomorrow, index));
-      const values = defaultPriceSearchValues(legs, dates);
+      const queryDates = many(request.query.date);
+      const dates = legs.map(
+        (_, index) => queryDates[index] || datePlusDays(tomorrow, index),
+      );
+      const providerValue = queryText(request, 'providers');
+      const values = {
+        ...defaultPriceSearchValues(legs, dates),
+        adults: queryText(request, 'adults') || '1',
+        maxStopsPerLeg: queryText(request, 'maxStopsPerLeg') || '0',
+        providers: ['serpapi', 'ignav', 'both'].includes(providerValue) ? providerValue : 'serpapi',
+      };
       const quota = await priceSearch.quota();
       response.type('html').send(priceSearchPage({ values, legs, airports, quota }));
     }),

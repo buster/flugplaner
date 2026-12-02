@@ -25,7 +25,7 @@
 ## Rules
 
 - **R1:** Die Preissuche ist rein lesend gegenueber dem Flugbestand; sie ruft externe Preisquellen auf.
-- **R2:** Jedes Leg wird als One-Way-Suche mit eigenem Datum abgefragt.
+- **R2:** Jedes Leg wird als One-Way-Suche mit eigenem Datum abgefragt; eine Suche kann bis zu sechs Legs enthalten, zum Beispiel Hin- und Rueckrichtung mit je einem Stopover.
 - **R3:** Anbieter sind SerpApi und Ignav; ausgewaehlt wird `SerpApi`, `Ignav` oder `Beide`.
 - **R4:** Jede Abfrage traegt Datum, Erwachsene, Kinder, Handgepaeck, Aufgabegepaeck, Kabinenklasse und maximale Verbindungen je Leg (0 bis 2).
 - **R5:** Ergebnisse werden 12 Stunden pro Anbieter, Leg, Datum, Passagieren, Gepaeck, Kabine und maximalen Verbindungen je Leg gecacht; `Neu abrufen` umgeht den Cache.
@@ -43,6 +43,7 @@
 - **Cache:** Eine zweite identische Suche innerhalb von 12 Stunden verbraucht keine Anfrage.
 - **Kontingent:** SerpApi ist aufgebraucht; Ignav liefert weiterhin Preise, SerpApi wird mit Hinweis uebersprungen.
 - **Nonstop:** Mit maximal 0 Verbindungen je Leg erscheint BER-DOH nonstop; mit maximal 1 erscheint zusaetzlich Pegasus via Istanbul.
+- **Hin und Rueck:** BER-DXB, DXB-AKL, AKL-PEK und PEK-BER werden in einer Preissuche als vier Legs summiert.
 
 ## Main flow
 

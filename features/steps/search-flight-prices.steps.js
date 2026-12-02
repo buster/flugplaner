@@ -4,6 +4,7 @@ import { ValidationError } from '../../dist/domain/errors.js';
 import { currentMonth } from '../../dist/domain/flight-search.js';
 import { SerpApiPriceProvider } from '../../dist/adapters/serpapi-price-provider.js';
 import { IgnavPriceProvider } from '../../dist/adapters/ignav-price-provider.js';
+import { createApp } from '../../dist/web/app.js';
 
 function twoLegInput(overrides = {}) {
   return {
@@ -33,6 +34,89 @@ Given('eine Route mit einem Leg existiert', function () {
     legs: [{ originIata: 'BER', destinationIata: 'AMS', date: '2027-02-01' }],
   });
 });
+
+Given('eine Route mit vier Legs existiert', function () {
+  this.priceInput = twoLegInput({
+    legs: [
+      { originIata: 'BER', destinationIata: 'DXB', date: '2027-02-01' },
+      { originIata: 'DXB', destinationIata: 'AKL', date: '2027-02-03' },
+      { originIata: 'AKL', destinationIata: 'PEK', date: '2027-02-18' },
+      { originIata: 'PEK', destinationIata: 'BER', date: '2027-02-20' },
+    ],
+  });
+});
+
+Given(
+  'ein Reiseplan mit drei freigegebenen Stopover-Staedten existiert',
+  async function () {
+    const plan = await this.createPlan({
+      name: 'Preisplan',
+      candidateIatas: ['AKL'],
+      travelers: 3,
+      earliestDeparture: '2027-02-01',
+      latestReturn: '2027-03-28',
+      minTripDays: 15,
+      maxTripDays: 25,
+      distinctReturnStopover: true,
+    });
+    this.currentPlanId = plan.id;
+    await this.selection.save(plan.id, 'AKL', ['DXB', 'PEK', 'JFK']);
+  },
+);
+
+async function appPage(world, path) {
+  const app = createApp({
+    editing: world.editing,
+    selection: world.selection,
+    weekly: world.weekly,
+    segments: world.segments,
+    comparer: world.comparer,
+    savedRoutes: world.savedRoutes,
+    search: world.search,
+    connections: world.connections,
+    importer: world.importer,
+    berImporter: world.berImporter,
+    networkImporter: world.networkImporter,
+    importLog: world.importLog,
+    weeklyPatterns: world.weeklyPatterns,
+    priceSearch: world.priceSearch,
+    directory: world.directory,
+  });
+  const server = await new Promise((resolve) => {
+    const started = app.listen(0, '127.0.0.1', () => resolve(started));
+  });
+  const port = server.address().port;
+  try {
+    const response = await fetch(`http://127.0.0.1:${port}${path}`);
+    return { status: response.status, text: await response.text() };
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
+}
+
+When('der Urlaubsplaner die Planseite oeffnet', async function () {
+  this.planPage = await appPage(this, `/plans/${this.currentPlanId}`);
+});
+
+Then(
+  'zeigt die Planseite sechs Preislinks mit drei Personen und vier Legs',
+  function () {
+    assert.equal(this.planPage?.status, 200);
+    const text = this.planPage.text;
+    assert.ok(text.includes('Preise fuer Stopover-Routen'));
+    assert.equal((text.match(/href="\/price-search\?/g) ?? []).length, 6);
+    assert.ok(
+      text.includes('legs=BER-DXB%2CDXB-AKL%2CAKL-PEK%2CPEK-BER'),
+      'Preislink fuer DXB/PEK fehlt',
+    );
+    assert.ok(text.includes('adults=3'));
+    assert.ok(text.includes('maxStopsPerLeg=0'));
+    assert.ok(text.includes('providers=both'));
+    for (const date of ['2027-02-01', '2027-02-03', '2027-02-18', '2027-02-20']) {
+      assert.ok(text.includes(`date=${date}`), `Datum ${date} fehlt`);
+    }
+  },
+);
 
 Given('das SerpApi-Kontingent ist aufgebraucht', async function () {
   const state = await this.priceStateStore.load();

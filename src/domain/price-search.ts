@@ -91,8 +91,8 @@ export function parseLegsParam(value: string): PriceLeg[] {
   if (parts.length === 0) {
     throw new ValidationError('missing-legs', 'Bitte mindestens ein Leg angeben');
   }
-  if (parts.length > 3) {
-    throw new ValidationError('too-many-legs', 'Hoechstens drei Legs sind erlaubt');
+  if (parts.length > 6) {
+    throw new ValidationError('too-many-legs', 'Hoechstens sechs Legs sind erlaubt');
   }
   return parts.map((part) => {
     const match = /^([A-Za-z]{3})-([A-Za-z]{3})$/.exec(part);
@@ -112,8 +112,8 @@ export function legsToParam(legs: PriceLeg[]): string {
 }
 
 export function validatePriceSearchInput(input: PriceSearchInput): void {
-  if (input.legs.length < 1 || input.legs.length > 3) {
-    throw new ValidationError('invalid-leg-count', 'Die Route braucht ein bis drei Legs');
+  if (input.legs.length < 1 || input.legs.length > 6) {
+    throw new ValidationError('invalid-leg-count', 'Die Route braucht ein bis sechs Legs');
   }
   for (const leg of input.legs) {
     if (!IATA.test(leg.originIata) || !IATA.test(leg.destinationIata)) {

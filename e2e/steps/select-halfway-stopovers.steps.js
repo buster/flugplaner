@@ -83,7 +83,7 @@ Then(
   'zeigt die Anwendung Doha und Dubai als freigegebene Stopover fuer Bangkok an',
   async function () {
     const card = this.page.locator('.card', { hasText: 'Bangkok (BKK)' });
-    await expect(card.getByText('Doha (DOH)')).toBeVisible();
-    await expect(card.getByText('Dubai (DXB)')).toBeVisible();
+    await expect(card.locator('ul.plain').getByText('Doha (DOH)')).toBeVisible();
+    await expect(card.locator('ul.plain').getByText('Dubai (DXB)')).toBeVisible();
   },
 );

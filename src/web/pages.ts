@@ -348,6 +348,73 @@ export function planFormPage(params: {
   return layout(title, content);
 }
 
+
+function shiftDate(iso: string, days: number): string {
+  const time = Date.parse(`${iso}T00:00:00Z`) + days * 86_400_000;
+  return new Date(time).toISOString().slice(0, 10);
+}
+
+function planPriceSearchLinks(
+  plan: TravelPlan,
+  candidate: TravelPlan['candidates'][number],
+): string {
+  if (plan.maxStopoversPerDirection < 1 || candidate.approvedStopovers.length === 0) {
+    return '';
+  }
+  const windowDays =
+    Math.round(
+      (Date.parse(`${plan.latestReturn}T00:00:00Z`) -
+        Date.parse(`${plan.earliestDeparture}T00:00:00Z`)) /
+        86_400_000,
+    ) + 1;
+  const minTripDays = plan.minTripDays ?? 15;
+  const maxTripDays = plan.maxTripDays ?? 25;
+  const tripDays = Math.min(maxTripDays, windowDays, Math.max(minTripDays, 20));
+  const outboundDate = plan.earliestDeparture;
+  const outboundHubDate = shiftDate(outboundDate, 2);
+  const returnStart = shiftDate(outboundDate, Math.max(2, tripDays - 3));
+  const returnEnd = shiftDate(outboundDate, Math.max(3, tripDays - 1));
+  const rows: string[] = [];
+  for (const outbound of candidate.approvedStopovers) {
+    for (const returning of candidate.approvedStopovers) {
+      if (plan.distinctReturnStopover && outbound.iata === returning.iata) {
+        continue;
+      }
+      const legs = [
+        `${plan.origin.iata}-${outbound.iata}`,
+        `${outbound.iata}-${candidate.iata}`,
+        `${candidate.iata}-${returning.iata}`,
+        `${returning.iata}-${plan.origin.iata}`,
+      ].join(',');
+      const query = new URLSearchParams({
+        legs,
+        adults: String(plan.travelers),
+        maxStopsPerLeg: '0',
+        providers: 'both',
+      });
+      for (const date of [outboundDate, outboundHubDate, returnStart, returnEnd]) {
+        query.append('date', date);
+      }
+      rows.push(
+        html`<tr>
+        <td data-label="Hin">${outbound.city} (${outbound.iata})</td>
+        <td data-label="Zurueck">${returning.city} (${returning.iata})</td>
+        <td data-label="Preise"><a href="/price-search?${query.toString()}">Preise suchen</a></td>
+      </tr>`,
+      );
+    }
+  }
+  if (rows.length === 0) {
+    return html`<p class="help">Fuer Hin- und Rueckrichtung sind mindestens zwei verschiedene Stopover-Staedte erforderlich.</p>`;
+  }
+  return html`<h3>Preise fuer Stopover-Routen</h3>
+  <p class="help">Hin- und Rueckrichtung als getrennte One-Way-Legs, ${plan.travelers} Personen, nonstop Teilstrecken und 2 Tage Stopover. Die Daten sind Vorschlaege und im Formular aenderbar.</p>
+  <table>
+    <thead><tr><th scope="col">Hin</th><th scope="col">Zurueck</th><th scope="col">Preise</th></tr></thead>
+    <tbody>${raw(rows.join(''))}</tbody>
+  </table>`;
+}
+
 export function planDetailPage(plan: TravelPlan, warning?: string, routes: SavedRoute[] = []): string {
   const warningNotice = warning
     ? html`<div class="notice" role="status"><strong>Hinweis:</strong> ${warning}</div>`
@@ -363,6 +430,7 @@ export function planDetailPage(plan: TravelPlan, warning?: string, routes: Saved
       return html`<div class="card">
         <h2>${candidate.city} (${candidate.iata})</h2>
         ${raw(approvals)}
+        ${raw(planPriceSearchLinks(plan, candidate))}
         <p><a href="/plans/${plan.id}/stopovers/${candidate.iata}">Stopovers waehlen</a></p>
       </div>`;
     })
@@ -1573,7 +1641,7 @@ export function priceSearchPage(params: {
     : '';
   const totalNotice = params.result
     ? params.result.total !== null
-      ? html`<div class="notice" role="status"><strong>Gesamtsumme: ${priceFormat(params.result.total, params.result.currency)}</strong> <span class="tag direct">getrennte Buchungen</span><p class="help">${params.values.adults} Erwachsene, ${params.values.children} Kinder, ${params.values.carryOnBags} Handgepaeck, ${params.values.checkedBags} Aufgabegepaeck, One-Way, max. ${params.values.maxStopsPerLeg} Verbindungen je Leg. Der Stopover in der Stadt zaehlt nicht als Verbindung. Summe der guenstigsten Leg-Angebote; keine durchgehende Buchung und keine Anschlussgarantie.</p></div>`
+      ? html`<div class="notice" role="status"><strong>Gesamtsumme: ${priceFormat(params.result.total, params.result.currency)}</strong> <span class="tag direct">getrennte Buchungen</span><p class="help">${params.values.adults} Erwachsene, ${params.values.children} Kinder, ${params.values.carryOnBags} Handgepaeck, ${params.values.checkedBags} Aufgabegepaeck, ${params.result.legs.length} Legs je one-way, max. ${params.values.maxStopsPerLeg} Verbindungen je Leg. Der Stopover in der Stadt zaehlt nicht als Verbindung. Summe der guenstigsten Leg-Angebote; keine durchgehende Buchung und keine Anschlussgarantie.</p></div>`
       : html`<div class="notice error" role="alert"><strong>Keine vollstaendige Preissumme:</strong> Fuer mindestens ein Leg fehlt ein Angebot.</div>`
     : '';
   const resultSections = params.result
@@ -1582,7 +1650,7 @@ export function priceSearchPage(params: {
   return layout(
     'Preissuche',
     html`<h1>Preissuche</h1>
-  <p class="lead">Getrennte One-Way-Preise je Leg fuer die eingegebenen Reisenden und Gepaeckmengen. Max. Verbindungen je Leg filtert Umstiege innerhalb einer Teilstrecke; der Stopover in der Stadt zaehlt nicht. Die Gesamtsumme ist keine durchgehende Buchung.</p>
+  <p class="lead">Getrennte One-Way-Preise je Leg fuer die eingegebenen Reisenden und Gepaeckmengen, auch fuer Hin- und Rueckrichtung zusammen. Max. Verbindungen je Leg filtert Umstiege innerhalb einer Teilstrecke; der Stopover in der Stadt zaehlt nicht. Die Gesamtsumme ist keine durchgehende Buchung.</p>
   ${raw(errorNotice)}
   <form method="post" action="/price-search">
     <input type="hidden" name="legs" value="${params.values.legs}">

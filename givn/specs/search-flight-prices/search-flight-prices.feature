@@ -44,3 +44,16 @@ Feature: Flugpreise suchen
     Then haben alle Angebote 0 Verbindungen im Leg
     When der Urlaubsplaner die Preise mit maximal 1 Verbindung je Leg sucht
     Then gibt es ein Angebot mit 1 Verbindung im Leg
+
+  @search-flight-prices
+  Scenario: Hin- und Rueckrichtung werden summiert
+    Given eine Route mit vier Legs existiert
+    When der Urlaubsplaner die Preise mit beiden Anbietern sucht
+    Then enthaelt jedes Leg Angebote von SerpApi und Ignav
+    And ist die Gesamtsumme die Summe der guenstigsten Leg-Angebote
+
+  @search-flight-prices
+  Scenario: Planseite verlinkt Hin- und Rueckrichtung
+    Given ein Reiseplan mit drei freigegebenen Stopover-Staedten existiert
+    When der Urlaubsplaner die Planseite oeffnet
+    Then zeigt die Planseite sechs Preislinks mit drei Personen und vier Legs
