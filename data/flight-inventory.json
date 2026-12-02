@@ -1,0 +1,3463 @@
+{
+  "version": 1,
+  "weeklySchedules": [],
+  "segments": [],
+  "connections": [
+    {
+      "id": "74c0361f-28e9-42b7-922f-35d2d030afb2",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "FRA",
+        "city": "Frankfurt am Main",
+        "lat": 50.026706,
+        "lon": 8.55835
+      },
+      "airline": "Lufthansa, Lufthansa City Airlines",
+      "note": "",
+      "durationMinutes": 70,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 18.86,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "4f2ed7e7-42a2-4ba5-8dee-0f8189b3b52c",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "MUC",
+        "city": "Munich",
+        "lat": 48.353802,
+        "lon": 11.7861
+      },
+      "airline": "Lufthansa, Lufthansa City Airlines",
+      "note": "",
+      "durationMinutes": 70,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 10.71,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "64d51c30-f94d-4407-9933-9b60dd1e2aee",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "DUS",
+        "city": "Düsseldorf",
+        "lat": 51.289501,
+        "lon": 6.76678
+      },
+      "airline": "Eurowings",
+      "note": "",
+      "durationMinutes": 65,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 2.86,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "787cdb49-2586-49b2-966c-50d62f0c23ce",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "CGN",
+        "city": "Köln (Cologne)",
+        "lat": 50.865898,
+        "lon": 7.14274
+      },
+      "airline": "Eurowings",
+      "note": "",
+      "durationMinutes": 65,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 2.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "ab6751ff-230d-4dd7-afe4-31c3c1a99957",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "STR",
+        "city": "Stuttgart",
+        "lat": 48.689899,
+        "lon": 9.22196
+      },
+      "airline": "Eurowings",
+      "note": "",
+      "durationMinutes": 70,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 3,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "83250b50-1b7c-4116-8392-73175052dfcc",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "FDH",
+        "city": "Friedrichshafen",
+        "lat": 47.671299,
+        "lon": 9.51149
+      },
+      "airline": "AIR UNIQON",
+      "note": "",
+      "durationMinutes": 90,
+      "archived": false
+    },
+    {
+      "id": "262b6754-cbc4-4b8f-a191-e3ee6c91ebfa",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "BSL",
+        "city": "Bâle / Mulhouse",
+        "lat": 47.60068,
+        "lon": 7.521117
+      },
+      "airline": "easyJet",
+      "note": "",
+      "durationMinutes": 90,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.86,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "b65750b9-514b-4e84-8bcd-ad439d3fc8b7",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "TIA",
+        "city": "Rinas",
+        "lat": 41.4147,
+        "lon": 19.7206
+      },
+      "airline": "Wizz Air",
+      "note": "",
+      "durationMinutes": 135,
+      "archived": false
+    },
+    {
+      "id": "b71b391d-cfdc-4511-bf12-7b10f8cf1cbe",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "ALG",
+        "city": "Algiers",
+        "lat": 36.693886,
+        "lon": 3.214531
+      },
+      "airline": "Air Algérie",
+      "note": "",
+      "durationMinutes": 160,
+      "archived": false
+    },
+    {
+      "id": "72eeb725-7969-40d8-91fd-57201aaae4ae",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "EVN",
+        "city": "Yerevan",
+        "lat": 40.148941,
+        "lon": 44.397887
+      },
+      "airline": "Eurowings",
+      "note": "",
+      "durationMinutes": 230,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "6cae6592-6936-4c21-996a-314559f3cc12",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "VIE",
+        "city": "Vienna",
+        "lat": 48.110298,
+        "lon": 16.5697
+      },
+      "airline": "Austrian",
+      "note": "",
+      "durationMinutes": 75,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1.57,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "0b75a460-576a-4f40-8678-e697bbe62f23",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "SZG",
+        "city": "Salzburg",
+        "lat": 47.793301,
+        "lon": 13.0043
+      },
+      "airline": "Eurowings",
+      "note": "",
+      "durationMinutes": 70,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.71,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "e7195263-1358-4f8f-806c-80ebeea6a524",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "GRZ",
+        "city": "Feldkirchen bei Graz",
+        "lat": 46.9911,
+        "lon": 15.4396
+      },
+      "airline": "Eurowings",
+      "note": "",
+      "durationMinutes": 80,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.86,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "d7aad3cd-3c4f-4a01-b625-dd3f984f949e",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "GYD",
+        "city": "Baku",
+        "lat": 40.47278,
+        "lon": 50.050931
+      },
+      "airline": "AZAL Azerbaijan Airlines",
+      "note": "",
+      "durationMinutes": 270,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.57,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "8181e2d0-ba0f-4d8c-993e-40d1e13fb316",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "BRU",
+        "city": "Zaventem",
+        "lat": 50.901402,
+        "lon": 4.48444
+      },
+      "airline": "Brussels Airlines",
+      "note": "",
+      "durationMinutes": 85,
+      "archived": false
+    },
+    {
+      "id": "63dc5e4c-6ef8-4bb7-a35f-36c6d1068834",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "SJJ",
+        "city": "Sarajevo",
+        "lat": 43.8246,
+        "lon": 18.331499
+      },
+      "airline": "Eurowings",
+      "note": "",
+      "durationMinutes": 115,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "31b45c27-709f-4f3d-8978-d341e0f5c341",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "TZL",
+        "city": "Dubrave Gornje",
+        "lat": 44.459858,
+        "lon": 18.723627
+      },
+      "airline": "Wizz Air",
+      "note": "",
+      "durationMinutes": 105,
+      "archived": false
+    },
+    {
+      "id": "ef5edcb8-7987-40fd-b834-41983bcb059f",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "SOF",
+        "city": "Sofia",
+        "lat": 42.696357,
+        "lon": 23.417671
+      },
+      "airline": "Bulgaria Air, Ryanair, Wizz Air",
+      "note": "",
+      "durationMinutes": 130,
+      "archived": false
+    },
+    {
+      "id": "bdb299ad-1206-4411-a92b-dff04d96ed84",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "VAR",
+        "city": "Varna",
+        "lat": 43.232101,
+        "lon": 27.8251
+      },
+      "airline": "Wizz Air",
+      "note": "",
+      "durationMinutes": 145,
+      "archived": false
+    },
+    {
+      "id": "94acc7f5-0b9b-4817-bb88-e609ea747912",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "BOJ",
+        "city": "Burgas",
+        "lat": 42.569917,
+        "lon": 27.515173
+      },
+      "airline": "easyJet",
+      "note": "",
+      "durationMinutes": 145,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.71,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "b4154545-8434-4db7-b310-711b0a4f400f",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "YUL",
+        "city": "Montréal",
+        "lat": 45.467837,
+        "lon": -73.742294
+      },
+      "airline": "Air Canada",
+      "note": "",
+      "durationMinutes": 520,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "d0697a3b-7db5-48c7-812c-3e35e5f2446b",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "PEK",
+        "city": "Beijing",
+        "lat": 40.077349,
+        "lon": 116.596702
+      },
+      "airline": "Hainan Airlines",
+      "note": "",
+      "durationMinutes": 540,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.86,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "594fbc1b-88ab-4ccf-98e9-26da4c0d45ff",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "ZAG",
+        "city": "Velika Gorica",
+        "lat": 45.742901,
+        "lon": 16.0688
+      },
+      "airline": "Croatia Airlines",
+      "note": "",
+      "durationMinutes": 85,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "ddbf25b5-8a64-45e4-83f7-1d8288ed1c06",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "DBV",
+        "city": "Dubrovnik",
+        "lat": 42.562247,
+        "lon": 18.265543
+      },
+      "airline": "Eurowings",
+      "note": "",
+      "durationMinutes": 130,
+      "archived": false
+    },
+    {
+      "id": "955ec667-fa2b-4d84-8236-717689d3d41b",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "SPU",
+        "city": "Split",
+        "lat": 43.538898,
+        "lon": 16.298
+      },
+      "airline": "Eurowings, easyJet, Croatia Airlines",
+      "note": "",
+      "durationMinutes": 110,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 2.71,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "dccdedd2-e905-488b-b0fe-ee9b841a3f88",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "ZAD",
+        "city": "Zadar",
+        "lat": 44.096986,
+        "lon": 15.353565
+      },
+      "airline": "Ryanair",
+      "note": "",
+      "durationMinutes": 100,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.57,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "2bf4c471-c88a-4edf-a8d8-5a2f155a784a",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "PUY",
+        "city": "Pula",
+        "lat": 44.893501,
+        "lon": 13.9222
+      },
+      "airline": "easyJet",
+      "note": "",
+      "durationMinutes": 95,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.57,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "3c8b404f-6718-4eb3-8127-d0672c6d3242",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "LCA",
+        "city": "Larnaca",
+        "lat": 34.875099,
+        "lon": 33.624901
+      },
+      "airline": "Eurowings, easyJet",
+      "note": "",
+      "durationMinutes": 225,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1.14,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "6cc04c89-d62f-4c41-9c86-2bf0aad76d31",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "PFO",
+        "city": "Paphos",
+        "lat": 34.717999,
+        "lon": 32.485699
+      },
+      "airline": "Ryanair",
+      "note": "",
+      "durationMinutes": 220,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "6df5877c-0a37-4033-a245-bba011e17639",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "CPH",
+        "city": "Copenhagen",
+        "lat": 55.617900848389,
+        "lon": 12.656000137329
+      },
+      "airline": "SAS, Norwegian Air Shuttle, easyJet",
+      "note": "",
+      "durationMinutes": 60,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 4.71,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "bef21966-16cf-4cf4-baa2-243cf0834eb1",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "HRG",
+        "city": "Hurghada",
+        "lat": 27.176776,
+        "lon": 33.796692
+      },
+      "airline": "Air Cairo, easyJet",
+      "note": "",
+      "durationMinutes": 270,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1.71,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "31d62e43-fdd0-4191-9f6c-a7a064d26859",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "CAI",
+        "city": "Cairo",
+        "lat": 30.111534,
+        "lon": 31.396694
+      },
+      "airline": "Egypt Air, easyJet",
+      "note": "",
+      "durationMinutes": 250,
+      "archived": false
+    },
+    {
+      "id": "7f12b54f-e6f9-4392-a327-c87b6bcfe3b7",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "SPX",
+        "city": "Al Jiza",
+        "lat": 30.108179,
+        "lon": 30.895728
+      },
+      "airline": "Egypt Air, easyJet",
+      "note": "",
+      "durationMinutes": 250,
+      "archived": false
+    },
+    {
+      "id": "7ffb40b1-9936-4657-b441-efbb5ac28448",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "RMF",
+        "city": "Marsa Alam",
+        "lat": 25.555548,
+        "lon": 34.59245
+      },
+      "airline": "easyJet, Eurowings",
+      "note": "",
+      "durationMinutes": 290,
+      "archived": false
+    },
+    {
+      "id": "acfc7c77-d40b-47f9-b0fd-8a5f341a7158",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "SSH",
+        "city": "Sharm El Sheikh",
+        "lat": 27.977272,
+        "lon": 34.394717
+      },
+      "airline": "easyJet",
+      "note": "",
+      "durationMinutes": 280,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "54d99b0c-fa57-45e7-a500-a8643ce5edca",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "TLL",
+        "city": "Tallinn",
+        "lat": 59.413246,
+        "lon": 24.83264
+      },
+      "airline": "airBaltic",
+      "note": "",
+      "durationMinutes": 110,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.57,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "70697d6d-2e57-4bb4-b08c-0ffaef3e6d10",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "HEL",
+        "city": "Helsinki (Vantaa)",
+        "lat": 60.318363,
+        "lon": 24.963341
+      },
+      "airline": "Finnair, Eurowings",
+      "note": "",
+      "durationMinutes": 115,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 3.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "40049691-d654-4eb1-b18c-8aa8c2c59bf6",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "KTT",
+        "city": "Kittilä",
+        "lat": 67.700996,
+        "lon": 24.8468
+      },
+      "airline": "Eurowings",
+      "note": "",
+      "durationMinutes": 170,
+      "archived": false
+    },
+    {
+      "id": "25cee833-801d-4387-ae9c-f45bc6b49d88",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "RVN",
+        "city": "Rovaniemi",
+        "lat": 66.563327,
+        "lon": 25.829751
+      },
+      "airline": "Eurowings",
+      "note": "",
+      "durationMinutes": 165,
+      "archived": false
+    },
+    {
+      "id": "01db34d3-8c3c-4744-8624-b61704ef4958",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "CDG",
+        "city": "Paris (Roissy-en-France, Val-d'Oise)",
+        "lat": 49.00896,
+        "lon": 2.554117
+      },
+      "airline": "easyJet, Air France",
+      "note": "",
+      "durationMinutes": 110,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 5.71,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "f2906d1c-0e22-490c-bd73-e6f93a9bce5a",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "ORY",
+        "city": "Paris (Orly, Val-de-Marne)",
+        "lat": 48.729499,
+        "lon": 2.358963
+      },
+      "airline": "Transavia France",
+      "note": "",
+      "durationMinutes": 110,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 3.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "684139c6-c5a1-4249-b5a6-54c9f46445a8",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "MRS",
+        "city": "Marignane, Bouches-du-Rhône",
+        "lat": 43.438088,
+        "lon": 5.2125
+      },
+      "airline": "Ryanair",
+      "note": "",
+      "durationMinutes": 130,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "cc2244d9-263b-4d69-813b-6af905cc9a8c",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "NCE",
+        "city": "Nice, Alpes-Maritimes",
+        "lat": 43.658401,
+        "lon": 7.21587
+      },
+      "airline": "Eurowings, easyJet",
+      "note": "",
+      "durationMinutes": 125,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 3.14,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "75e1d873-81e1-4f77-9786-3b5b56978aa7",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "LYS",
+        "city": "Colombier-Saugnieu, Rhône",
+        "lat": 45.725996,
+        "lon": 5.090139
+      },
+      "airline": "easyJet",
+      "note": "",
+      "durationMinutes": 115,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "4c306533-89d7-4cf0-b96c-d94472b2559c",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "BOD",
+        "city": "Bordeaux",
+        "lat": 44.82865,
+        "lon": -0.715356
+      },
+      "airline": "easyJet",
+      "note": "",
+      "durationMinutes": 140,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.43,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "fb8eadf9-2c2e-468f-9076-f243ad9ace6d",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "NTE",
+        "city": "Nantes",
+        "lat": 47.153198,
+        "lon": -1.61073
+      },
+      "airline": "Transavia",
+      "note": "",
+      "durationMinutes": 135,
+      "archived": false
+    },
+    {
+      "id": "412093bc-3d58-4339-ae3d-0c51de928717",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "BIA",
+        "city": "Bastia",
+        "lat": 42.5527,
+        "lon": 9.48373
+      },
+      "airline": "Eurowings",
+      "note": "",
+      "durationMinutes": 120,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "4b74646a-2372-4f3c-93b2-1fb774bbfc0c",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "TBS",
+        "city": "Tbilisi",
+        "lat": 41.669201,
+        "lon": 44.9547
+      },
+      "airline": "Georgian Airways",
+      "note": "",
+      "durationMinutes": 250,
+      "archived": false
+    },
+    {
+      "id": "f29248df-db0d-4a79-b3e6-4e5f67af3fca",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "KUT",
+        "city": "Kopitnari",
+        "lat": 42.177448,
+        "lon": 42.485353
+      },
+      "airline": "Wizz Air",
+      "note": "",
+      "durationMinutes": 230,
+      "archived": false
+    },
+    {
+      "id": "f274a3be-274b-475b-9daf-2529295ae557",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "ATH",
+        "city": "Spata-Artemida",
+        "lat": 37.936401,
+        "lon": 23.9445
+      },
+      "airline": "Ryanair, Aegean Airlines",
+      "note": "",
+      "durationMinutes": 165,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 2.86,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "da01ae50-f017-4e02-a4f5-3393b497176e",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "SKG",
+        "city": "Thessaloniki",
+        "lat": 40.51928,
+        "lon": 22.970009
+      },
+      "airline": "easyJet, Aegean Airlines, Ryanair",
+      "note": "",
+      "durationMinutes": 145,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 2,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "991ec025-9c75-430c-b377-ffb8fa6d1ee3",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "HER",
+        "city": "Heraklion",
+        "lat": 35.339699,
+        "lon": 25.1803
+      },
+      "airline": "Eurowings, easyJet, Condor",
+      "note": "",
+      "durationMinutes": 190,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 2.43,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "ae1ec52a-f6a3-487b-a000-df178cbcd8a6",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "CHQ",
+        "city": "Souda",
+        "lat": 35.531207,
+        "lon": 24.150673
+      },
+      "airline": "easyJet",
+      "note": "",
+      "durationMinutes": 185,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.86,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "c87d45f4-bb17-4d86-9a2f-e03d98927d51",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "RHO",
+        "city": "Rhodes",
+        "lat": 36.405399,
+        "lon": 28.086201
+      },
+      "airline": "Eurowings, Condor, easyJet",
+      "note": "",
+      "durationMinutes": 185,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 2.14,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "ce57bced-7447-4d25-9a6b-5c3aa7bcbb62",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "CFU",
+        "city": "Kerkyra (Corfu)",
+        "lat": 39.60145,
+        "lon": 19.912179
+      },
+      "airline": "easyJet, Eurowings, Ryanair",
+      "note": "",
+      "durationMinutes": 150,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1.57,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "9ce92575-f042-4a11-8350-55877e18ed35",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "KGS",
+        "city": "Kos Island",
+        "lat": 36.794523,
+        "lon": 27.09115
+      },
+      "airline": "Eurowings, Condor",
+      "note": "",
+      "durationMinutes": 180,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.86,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "5aa43f85-9438-432f-867c-b9644809efbf",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "ZTH",
+        "city": "Zakynthos",
+        "lat": 37.7509,
+        "lon": 20.8843
+      },
+      "airline": "Eurowings",
+      "note": "",
+      "durationMinutes": 165,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.14,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "4921213e-5197-4fc4-9bcb-37ecd3bf73d0",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "BUD",
+        "city": "Budapest",
+        "lat": 47.43018,
+        "lon": 19.262393
+      },
+      "airline": "Ryanair",
+      "note": "",
+      "durationMinutes": 90,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1.14,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "de8fb3bb-ad48-4287-a0bb-4d0c529f3300",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "KEF",
+        "city": "Reykjavík",
+        "lat": 63.985001,
+        "lon": -22.6056
+      },
+      "airline": "Icelandair",
+      "note": "",
+      "durationMinutes": 230,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "7f958700-7cef-4d52-a32a-e3963b0e0934",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "BGW",
+        "city": "Baghdad",
+        "lat": 33.262501,
+        "lon": 44.2346
+      },
+      "airline": "Eurowings",
+      "note": "",
+      "durationMinutes": 280,
+      "archived": false
+    },
+    {
+      "id": "1c193c46-40c8-4799-9319-497da09c2098",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "EBL",
+        "city": "Arbil",
+        "lat": 36.236047,
+        "lon": 43.946615
+      },
+      "airline": "Eurowings",
+      "note": "",
+      "durationMinutes": 210,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.43,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "0ad04ef3-6519-4db9-b74e-015213dcab38",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "DUB",
+        "city": "Dublin",
+        "lat": 53.428713,
+        "lon": -6.262121
+      },
+      "airline": "Aer Lingus, Ryanair",
+      "note": "",
+      "durationMinutes": 150,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 4,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "88b6726e-7b5f-4579-807d-744f3bfddbfa",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "TLV",
+        "city": "Tel Aviv",
+        "lat": 32.011398,
+        "lon": 34.8867
+      },
+      "airline": "El Al, Israir Airlines",
+      "note": "",
+      "durationMinutes": 240,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "e0bbc958-690c-4d4f-ad70-6c7c2d7099c2",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "FCO",
+        "city": "Rome",
+        "lat": 41.804532,
+        "lon": 12.251998
+      },
+      "airline": "Ryanair, Eurowings, easyJet",
+      "note": "",
+      "durationMinutes": 130,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 2.86,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "175da0f9-baf2-416e-8340-7f938393f205",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "BGY",
+        "city": "Orio al Serio (BG)",
+        "lat": 45.669362,
+        "lon": 9.708851
+      },
+      "airline": "Ryanair",
+      "note": "",
+      "durationMinutes": 105,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1.57,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "8b8346dc-ef38-4734-9a0c-5f6927aaff36",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "LIN",
+        "city": "Segrate (MI)",
+        "lat": 45.445099,
+        "lon": 9.27674
+      },
+      "airline": "easyJet",
+      "note": "",
+      "durationMinutes": 105,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "0fbf422f-89fa-4d93-839f-106868fba9de",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "MXP",
+        "city": "Ferno (VA)",
+        "lat": 45.6306,
+        "lon": 8.72811
+      },
+      "airline": "Ryanair",
+      "note": "",
+      "durationMinutes": 105,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1.43,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "649bfb3d-1280-4b33-8baf-3ad6d619a603",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "VCE",
+        "city": "Venezia (VE)",
+        "lat": 45.505299,
+        "lon": 12.3519
+      },
+      "airline": "Ryanair, easyJet",
+      "note": "",
+      "durationMinutes": 100,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1.86,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "668844a2-eb58-4537-9abf-f2ea6f677984",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "TSF",
+        "city": "Treviso (TV)",
+        "lat": 45.648399,
+        "lon": 12.1944
+      },
+      "airline": "easyJet, Ryanair",
+      "note": "",
+      "durationMinutes": 100,
+      "archived": false
+    },
+    {
+      "id": "dc9c8b03-1e5c-4b3b-b15f-85fc5a79d233",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "BLQ",
+        "city": "Bologna",
+        "lat": 44.5354,
+        "lon": 11.2887
+      },
+      "airline": "Ryanair, Eurowings",
+      "note": "",
+      "durationMinutes": 100,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.57,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "50a9138d-5236-49b6-9d92-ee67ef77735e",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "PSA",
+        "city": "Pisa (PI)",
+        "lat": 43.683899,
+        "lon": 10.3927
+      },
+      "airline": "Ryanair, easyJet",
+      "note": "",
+      "durationMinutes": 115,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "36076fa8-ff0f-4316-9fc5-a5b09f2cc76f",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "NAP",
+        "city": "Napoli",
+        "lat": 40.886002,
+        "lon": 14.2908
+      },
+      "airline": "easyJet, Eurowings",
+      "note": "",
+      "durationMinutes": 135,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "80e073ed-8840-4532-8def-3872e3a264a5",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "BRI",
+        "city": "Bari",
+        "lat": 41.138901,
+        "lon": 16.760599
+      },
+      "airline": "Ryanair",
+      "note": "",
+      "durationMinutes": 130,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "e571a36a-8141-4dd9-9aeb-45f22f415f47",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "PMO",
+        "city": "Palermo",
+        "lat": 38.175999,
+        "lon": 13.091
+      },
+      "airline": "Ryanair",
+      "note": "",
+      "durationMinutes": 155,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "0032b30b-e861-486f-98fe-c2f932e8b8a7",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "CTA",
+        "city": "Catania",
+        "lat": 37.466801,
+        "lon": 15.0664
+      },
+      "airline": "Ryanair, easyJet",
+      "note": "",
+      "durationMinutes": 160,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1.14,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "7db3af63-4042-4f3d-9db6-42f787c1e055",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "TRS",
+        "city": "Ronchi dei Legionari/Trieste",
+        "lat": 45.827862,
+        "lon": 13.466672
+      },
+      "airline": "Ryanair",
+      "note": "",
+      "durationMinutes": 95,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.57,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "d30032cb-d46f-4344-a1be-a0fe869d7625",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "OLB",
+        "city": "Olbia (SS)",
+        "lat": 40.898953,
+        "lon": 9.518457
+      },
+      "airline": "easyJet, Eurowings",
+      "note": "",
+      "durationMinutes": 140,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1.86,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "70a5cb3a-5508-4da0-8af9-76dda8b175bc",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "FLR",
+        "city": "Firenze (FI)",
+        "lat": 43.808558,
+        "lon": 11.202822
+      },
+      "airline": "Volotea",
+      "note": "",
+      "durationMinutes": 115,
+      "archived": false
+    },
+    {
+      "id": "f37ab2d3-c52a-418f-8f96-484a6cb90c65",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AMM",
+        "city": "Amman",
+        "lat": 31.7226009369,
+        "lon": 35.9931983948
+      },
+      "airline": "Royal Jordanian",
+      "note": "",
+      "durationMinutes": 260,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.71,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "ea1fa9a9-7694-49d4-85f1-df1b17f3949f",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "PRN",
+        "city": "Prishtina",
+        "lat": 42.5728,
+        "lon": 21.035801
+      },
+      "airline": "easyJet",
+      "note": "",
+      "durationMinutes": 140,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.71,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "f632c200-de4b-44eb-914b-f37693df5476",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "RIX",
+        "city": "Riga",
+        "lat": 56.920752,
+        "lon": 23.970711
+      },
+      "airline": "airBaltic",
+      "note": "",
+      "durationMinutes": 100,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1.71,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "a90fdc1b-da37-4cf6-86dd-b55f159dcf62",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "BEY",
+        "city": "Beirut",
+        "lat": 33.819833,
+        "lon": 35.487443
+      },
+      "airline": "Eurowings",
+      "note": "",
+      "durationMinutes": 230,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "06a2bf59-f766-4ab2-ac31-af4f06f0ee27",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "VNO",
+        "city": "Vilnius",
+        "lat": 54.634102,
+        "lon": 25.285801
+      },
+      "airline": "Ryanair",
+      "note": "",
+      "durationMinutes": 95,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.71,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "909d8acd-a1ac-4ca0-aaec-fc1c6ceae885",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "LUX",
+        "city": "Luxembourg",
+        "lat": 49.626845,
+        "lon": 6.212134
+      },
+      "airline": "Luxair",
+      "note": "",
+      "durationMinutes": 90,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "4913c709-f9f2-4ac9-a8d7-5115f334bb36",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "MLA",
+        "city": "Valletta",
+        "lat": 35.845932,
+        "lon": 14.491546
+      },
+      "airline": "KM Malta Airlines",
+      "note": "",
+      "durationMinutes": 175,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "a6d56e79-67d4-48de-b38e-fe73588da1b9",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "RMO",
+        "city": "Chişinău",
+        "lat": 46.92774,
+        "lon": 28.931704
+      },
+      "airline": "Wizz Air",
+      "note": "",
+      "durationMinutes": 155,
+      "archived": false
+    },
+    {
+      "id": "10906b6a-031e-4091-b441-939a1d4ec1d6",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "RAK",
+        "city": "Marrakesh",
+        "lat": 31.604807,
+        "lon": -8.035788
+      },
+      "airline": "Ryanair",
+      "note": "",
+      "durationMinutes": 260,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.14,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "097f22ff-dc42-443c-b405-ff1d1489f4bc",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AGA",
+        "city": "Agadir (Temsia)",
+        "lat": 30.322478,
+        "lon": -9.412003
+      },
+      "airline": "easyJet",
+      "note": "",
+      "durationMinutes": 280,
+      "archived": false
+    },
+    {
+      "id": "aee1da31-676c-463c-b952-df3bc6d953ab",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AMS",
+        "city": "Amsterdam",
+        "lat": 52.308601,
+        "lon": 4.76389
+      },
+      "airline": "KLM",
+      "note": "",
+      "durationMinutes": 85,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 4.71,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "476f7518-1f4e-4246-a810-896c44007440",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "SKP",
+        "city": "Ilinden",
+        "lat": 41.958087,
+        "lon": 21.622581
+      },
+      "airline": "Wizz Air",
+      "note": "",
+      "durationMinutes": 135,
+      "archived": false
+    },
+    {
+      "id": "fd820262-fce9-40b6-b071-aa82f9ea9b4f",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "OSL",
+        "city": "Oslo (Gardermoen)",
+        "lat": 60.193901,
+        "lon": 11.1004
+      },
+      "airline": "Norwegian Air Shuttle",
+      "note": "",
+      "durationMinutes": 100,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 2,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "5468da03-8448-4233-bbad-828ebe47dc31",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "BGO",
+        "city": "Bergen",
+        "lat": 60.2934,
+        "lon": 5.21814
+      },
+      "airline": "Norwegian Air Shuttle",
+      "note": "",
+      "durationMinutes": 110,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.57,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "630c52c6-83fc-4959-97fb-0007cdb409e1",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "TOS",
+        "city": "Tromsø",
+        "lat": 69.683296,
+        "lon": 18.9189
+      },
+      "airline": "Norwegian, easyJet",
+      "note": "",
+      "durationMinutes": 190,
+      "archived": false
+    },
+    {
+      "id": "486b2141-ff65-4a1d-8a82-fc08fa6fa1f9",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "WAW",
+        "city": "Warsaw",
+        "lat": 52.165699,
+        "lon": 20.9671
+      },
+      "airline": "LOT - Polish Airlines",
+      "note": "",
+      "durationMinutes": 75,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 2,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "84b734fe-b9ad-4cac-99f4-5315f3ab0a1b",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "LIS",
+        "city": "Lisbon",
+        "lat": 38.7813,
+        "lon": -9.13592
+      },
+      "airline": "Ryanair, Eurowings, TAP Air Portugal",
+      "note": "",
+      "durationMinutes": 220,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "4f082453-bfb0-45c1-ac5c-488586a03c6e",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "OPO",
+        "city": "Porto",
+        "lat": 41.2481002808,
+        "lon": -8.68138980865
+      },
+      "airline": "Ryanair, easyJet, Eurowings",
+      "note": "",
+      "durationMinutes": 195,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1.14,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "946d3226-02b9-4b33-a818-3d7bfcadfa2d",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "FAO",
+        "city": "Faro",
+        "lat": 37.015909,
+        "lon": -7.970939
+      },
+      "airline": "Eurowings, Ryanair",
+      "note": "",
+      "durationMinutes": 220,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.86,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "ba28c448-e175-4865-ace3-12ad379d9380",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "FNC",
+        "city": "Funchal",
+        "lat": 32.697812,
+        "lon": -16.774613
+      },
+      "airline": "easyJet",
+      "note": "",
+      "durationMinutes": 285,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.43,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "25e5eb51-07b7-4a22-9285-b0202a68c47d",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "DOH",
+        "city": "Doha",
+        "lat": 25.273056,
+        "lon": 51.608056
+      },
+      "airline": "Qatar Airways",
+      "note": "",
+      "durationMinutes": 340,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 2.86,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "f8cbdd2c-1af1-42b4-bb79-ffad5d678c6b",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "OTP",
+        "city": "Otopeni",
+        "lat": 44.571792,
+        "lon": 26.103285
+      },
+      "airline": "Ryanair",
+      "note": "",
+      "durationMinutes": 130,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.57,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "fe254f9c-6c6d-4693-b3ac-6f9bd0ecf378",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "CLJ",
+        "city": "Cluj-Napoca",
+        "lat": 46.786042,
+        "lon": 23.685733
+      },
+      "airline": "Wizz Air",
+      "note": "",
+      "durationMinutes": 110,
+      "archived": false
+    },
+    {
+      "id": "47585b6a-4790-42e3-85f3-ad447295ace5",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "SCV",
+        "city": "Suceava",
+        "lat": 47.6875,
+        "lon": 26.354099
+      },
+      "airline": "Wizz Air",
+      "note": "",
+      "durationMinutes": 120,
+      "archived": false
+    },
+    {
+      "id": "6b3f07e6-da50-47dd-8246-eba2e784599e",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "JED",
+        "city": "Jeddah",
+        "lat": 21.680241,
+        "lon": 39.157436
+      },
+      "airline": "Eurowings",
+      "note": "",
+      "durationMinutes": 360,
+      "archived": false
+    },
+    {
+      "id": "eeefe64d-8385-4ef1-b143-b5f7cdb8eccf",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "BEG",
+        "city": "Belgrade",
+        "lat": 44.818401,
+        "lon": 20.309099
+      },
+      "airline": "Air Serbia",
+      "note": "",
+      "durationMinutes": 110,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1.14,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "c0ae247b-84aa-43b0-b9a1-5d455b282f9e",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "BTS",
+        "city": "Bratislava",
+        "lat": 48.1702,
+        "lon": 17.2127
+      },
+      "airline": "Wizz Air",
+      "note": "",
+      "durationMinutes": 75,
+      "archived": false
+    },
+    {
+      "id": "0fa3c338-3488-4c0a-8d4d-ce9c052374f7",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "MAD",
+        "city": "Madrid",
+        "lat": 40.493407,
+        "lon": -3.572249
+      },
+      "airline": "Ryanair, Iberia",
+      "note": "",
+      "durationMinutes": 190,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.71,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "53ea01e0-aef4-41b8-a74c-d966b78651aa",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "BCN",
+        "city": "Barcelona",
+        "lat": 41.2971,
+        "lon": 2.07846
+      },
+      "airline": "Vueling, Ryanair, easyJet",
+      "note": "",
+      "durationMinutes": 155,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 5.57,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "df63972b-a26d-4a97-bf65-ab25f6e3cc4c",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "VLC",
+        "city": "Valencia",
+        "lat": 39.489162,
+        "lon": -0.480961
+      },
+      "airline": "easyJet, Ryanair",
+      "note": "",
+      "durationMinutes": 180,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.71,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "c1ddc030-5393-448e-864a-8eb177dc4459",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "PMI",
+        "city": "Palma de Mallorca",
+        "lat": 39.551701,
+        "lon": 2.73881
+      },
+      "airline": "easyJet, Ryanair, Eurowings",
+      "note": "",
+      "durationMinutes": 165,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 10.71,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "8b2eb3e4-e10f-4f4b-a029-218bf52caf68",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AGP",
+        "city": "Málaga",
+        "lat": 36.678234,
+        "lon": -4.500208
+      },
+      "airline": "Eurowings, easyJet, Ryanair",
+      "note": "",
+      "durationMinutes": 215,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 2,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "d1961fed-6dfd-4312-9d2d-44ef7705cc79",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "ALC",
+        "city": "Alicante",
+        "lat": 38.2822,
+        "lon": -0.558156
+      },
+      "airline": "Ryanair",
+      "note": "",
+      "durationMinutes": 185,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "16e7c20b-2936-4b01-b979-3fe92c17ce7c",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "TFS",
+        "city": "Tenerife",
+        "lat": 28.0445,
+        "lon": -16.5725
+      },
+      "airline": "easyJet",
+      "note": "",
+      "durationMinutes": 320,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "3c29f217-ee8c-49bd-acef-729b511d1095",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "LPA",
+        "city": "Gran Canaria Island",
+        "lat": 27.9319,
+        "lon": -15.3866
+      },
+      "airline": "easyJet",
+      "note": "",
+      "durationMinutes": 310,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.14,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "9bf2209b-ac6e-462f-9704-eae9101ce15d",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "FUE",
+        "city": "El Matorral",
+        "lat": 28.4527,
+        "lon": -13.8638
+      },
+      "airline": "easyJet",
+      "note": "",
+      "durationMinutes": 308,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "39fe6af4-4001-47ff-819a-20cb9fd03014",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "ACE",
+        "city": "San Bartolomé",
+        "lat": 28.945499,
+        "lon": -13.6052
+      },
+      "airline": "easyJet, Eurowings",
+      "note": "",
+      "durationMinutes": 300,
+      "archived": false
+    },
+    {
+      "id": "bd738a85-86cb-4c06-9143-1584d77f0c66",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "IBZ",
+        "city": "Ibiza (Eivissa)",
+        "lat": 38.872898,
+        "lon": 1.37312
+      },
+      "airline": "Eurowings, Ryanair",
+      "note": "",
+      "durationMinutes": 175,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.71,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "ca40698c-1b80-4b34-b527-60a02054ec58",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "BIO",
+        "city": "Bilbao",
+        "lat": 43.301102,
+        "lon": -2.91061
+      },
+      "airline": "Eurowings",
+      "note": "",
+      "durationMinutes": 155,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.43,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "0c22a901-4eec-4401-b086-57faf0b71d2f",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "SVQ",
+        "city": "Seville",
+        "lat": 37.417999,
+        "lon": -5.89311
+      },
+      "airline": "easyJet",
+      "note": "",
+      "durationMinutes": 215,
+      "archived": false
+    },
+    {
+      "id": "bfe46f92-915e-4684-8c6d-1b9800160305",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "ARN",
+        "city": "Stockholm",
+        "lat": 59.64849,
+        "lon": 17.928829
+      },
+      "airline": "Norwegian Air Shuttle, Eurowings, SAS",
+      "note": "",
+      "durationMinutes": 100,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 3.86,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "3a8616d6-7db7-40f4-a3fc-06822c1c4a1f",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "GOT",
+        "city": "Göteborg",
+        "lat": 57.6628,
+        "lon": 12.2798
+      },
+      "airline": "Eurowings",
+      "note": "",
+      "durationMinutes": 75,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.86,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "4715a3e7-3d83-4006-b4df-3eb349a6407f",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "ZRH",
+        "city": "Zurich",
+        "lat": 47.458056,
+        "lon": 8.548056
+      },
+      "airline": "SWISS, easyJet, Eurowings",
+      "note": "",
+      "durationMinutes": 90,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 5.71,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "970c4c9b-969e-4e22-8a86-886797a1d33b",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "GVA",
+        "city": "Geneva",
+        "lat": 46.238098,
+        "lon": 6.10895
+      },
+      "airline": "easyJet",
+      "note": "",
+      "durationMinutes": 105,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "5ddf5178-52d3-4d87-8115-54ab443d2295",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "DAM",
+        "city": "Damascus",
+        "lat": 33.4114990234375,
+        "lon": 36.51559829711914
+      },
+      "airline": "SUNDAIR",
+      "note": "",
+      "durationMinutes": 240,
+      "archived": false
+    },
+    {
+      "id": "9d6618eb-5c2a-4628-a9fd-87910f61d873",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "TUN",
+        "city": "Tunis",
+        "lat": 36.851002,
+        "lon": 10.2272
+      },
+      "airline": "Nouvelair Tunisie",
+      "note": "",
+      "durationMinutes": 160,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.57,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "ed94f527-757b-4d35-8105-e200e485298c",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "IST",
+        "city": "Istanbul",
+        "lat": 41.274874,
+        "lon": 28.732136
+      },
+      "airline": "Turkish Airlines",
+      "note": "",
+      "durationMinutes": 180,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 3.14,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "4fb042cc-d96c-43c3-984f-3093bae1c0cf",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "SAW",
+        "city": "Pendik, Istanbul",
+        "lat": 40.898602,
+        "lon": 29.3092
+      },
+      "airline": "Pegasus, AJet",
+      "note": "",
+      "durationMinutes": 180,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 6.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "9944fd8e-e4e5-43ea-b943-ccb9c34203c0",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "ESB",
+        "city": "Ankara",
+        "lat": 40.128101,
+        "lon": 32.995098
+      },
+      "airline": "AJet",
+      "note": "",
+      "durationMinutes": 185,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.71,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "db719ac4-d24a-4a2e-92fc-6d31fb41eadd",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AYT",
+        "city": "Antalya",
+        "lat": 36.898701,
+        "lon": 30.800501
+      },
+      "airline": "Pegasus, Sun Express",
+      "note": "",
+      "durationMinutes": 200,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 6,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "a789ced4-f685-499d-9182-cdce1053f13e",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "ADB",
+        "city": "Gaziemir",
+        "lat": 38.2924,
+        "lon": 27.157
+      },
+      "airline": "Pegasus, Sun Express",
+      "note": "",
+      "durationMinutes": 180,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1.14,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "327fe076-3bab-4f48-9d2e-1d8597699fe8",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "GZT",
+        "city": "Gaziantep",
+        "lat": 36.947201,
+        "lon": 37.478699
+      },
+      "airline": "Sun Express, Pegasus",
+      "note": "",
+      "durationMinutes": 220,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.43,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "06f83cca-b0a9-4635-b81c-1b8a57541449",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "COV",
+        "city": "Tarsus",
+        "lat": 36.891478,
+        "lon": 35.071235
+      },
+      "airline": "Sun Express, Pegasus",
+      "note": "",
+      "durationMinutes": 210,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.57,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "0baa38b6-e318-4af7-ad0e-ac4c55416d2b",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "BJV",
+        "city": "Bodrum",
+        "lat": 37.249314,
+        "lon": 27.66401
+      },
+      "airline": "Sun Express",
+      "note": "",
+      "durationMinutes": 185,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.14,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "f24023a1-c3ee-4cff-953e-cb150d96fbc1",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "DLM",
+        "city": "Dalaman",
+        "lat": 36.7131,
+        "lon": 28.7925
+      },
+      "airline": "Sun Express",
+      "note": "",
+      "durationMinutes": 190,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.43,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "1d4d14c8-054f-4ecc-8051-50fa7e1fa3a1",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "DXB",
+        "city": "Dubai",
+        "lat": 25.24979,
+        "lon": 55.370992
+      },
+      "airline": "Eurowings",
+      "note": "",
+      "durationMinutes": 430,
+      "archived": false
+    },
+    {
+      "id": "76921ce3-ca7f-4828-8001-14632577d0fc",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AUH",
+        "city": "Abu Dhabi",
+        "lat": 24.440966,
+        "lon": 54.649237
+      },
+      "airline": "Condor",
+      "note": "",
+      "durationMinutes": 380,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1.14,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "df340cad-44c6-4171-99e1-2c052f0e79df",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "LGW",
+        "city": "London",
+        "lat": 51.148744,
+        "lon": -0.185739
+      },
+      "airline": "easyJet",
+      "note": "",
+      "durationMinutes": 120,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 2.14,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "63d67249-e260-449d-b552-71a5eb0430d5",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "LHR",
+        "city": "London",
+        "lat": 51.470748,
+        "lon": -0.459909
+      },
+      "airline": "Eurowings, British Airways",
+      "note": "",
+      "durationMinutes": 120,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 7.71,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "3ce84b90-c40c-4147-8b4b-14188bdd5bee",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "LTN",
+        "city": "Luton, Luton",
+        "lat": 51.874699,
+        "lon": -0.368333
+      },
+      "airline": "British Airways, easyJet, Ryanair, Eurowings",
+      "note": "",
+      "durationMinutes": 120,
+      "archived": false
+    },
+    {
+      "id": "9ba8bb93-41dd-4e6c-aeb6-f7571a85e674",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "STN",
+        "city": "London, Essex",
+        "lat": 51.884998,
+        "lon": 0.235
+      },
+      "airline": "Ryanair",
+      "note": "",
+      "durationMinutes": 120,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 3.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "f7c49d47-7d10-4e8f-ad0d-447a48093184",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "MAN",
+        "city": "Manchester, Greater Manchester",
+        "lat": 53.349375,
+        "lon": -2.279521
+      },
+      "airline": "Ryanair, Ryanair UK, easyJet",
+      "note": "",
+      "durationMinutes": 125,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 2.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "becb7e29-3584-4020-8c4d-57acb8f2a03c",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "LPL",
+        "city": "Liverpool",
+        "lat": 53.334863,
+        "lon": -2.849637
+      },
+      "airline": "easyJet",
+      "note": "",
+      "durationMinutes": 130,
+      "archived": false
+    },
+    {
+      "id": "d347afa6-3397-4689-9921-30d70c2e17af",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "EDI",
+        "city": "Ingliston, Edinburgh",
+        "lat": 55.950145,
+        "lon": -3.372288
+      },
+      "airline": "easyJet, Ryanair",
+      "note": "",
+      "durationMinutes": 135,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1.57,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "d777b5d3-b092-476b-b0ae-35d1e66cad78",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "GLA",
+        "city": "Glasgow",
+        "lat": 55.871899,
+        "lon": -4.43306
+      },
+      "airline": "easyJet",
+      "note": "",
+      "durationMinutes": 140,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "47774579-f327-41b8-9741-479a3f3dad48",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "BHX",
+        "city": "Birmingham, West Midlands",
+        "lat": 52.453899,
+        "lon": -1.74803
+      },
+      "airline": "Ryanair, easyJet",
+      "note": "",
+      "durationMinutes": 130,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.57,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "25c153a8-6a2c-4360-b04b-53cc70bdc494",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "BRS",
+        "city": "Bristol",
+        "lat": 51.382326,
+        "lon": -2.716453
+      },
+      "airline": "easyJet",
+      "note": "",
+      "durationMinutes": 125,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "c49e67c5-b1e5-40ab-96ce-2ac895cb754e",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "NCL",
+        "city": "Newcastle upon Tyne, Tyne and Wear",
+        "lat": 55.037958,
+        "lon": -1.689577
+      },
+      "airline": "Eurowings",
+      "note": "",
+      "durationMinutes": 130,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "149e3a78-1527-493a-b044-54087617dbf7",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "EWR",
+        "city": "Newark",
+        "lat": 40.6894,
+        "lon": -74.170545
+      },
+      "airline": "United Airlines",
+      "note": "",
+      "durationMinutes": 540,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1.14,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "8806afb2-64aa-471a-b729-a1a0f053c449",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "JFK",
+        "city": "New York",
+        "lat": 40.639447,
+        "lon": -73.779317
+      },
+      "airline": "Delta Air Lines",
+      "note": "",
+      "durationMinutes": 540,
+      "archived": false,
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 1.14,
+      "lastSeen": "2026-12-02T10:11:28.206Z"
+    },
+    {
+      "id": "6a33c18f-16b7-48a8-9d2e-3a77476320e5",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "LJU",
+        "city": "Zgornji Brnik",
+        "lat": 46.223701,
+        "lon": 14.4576
+      },
+      "airline": "easyJet",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.43,
+      "lastSeen": "2026-12-02T10:11:28.206Z",
+      "archived": false
+    },
+    {
+      "id": "933f463e-d6de-4bf2-9607-c83bb3ad18bb",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "RMI",
+        "city": "Rimini (RN)",
+        "lat": 44.020024,
+        "lon": 12.612198
+      },
+      "airline": "easyJet",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.29,
+      "lastSeen": "2026-12-02T10:11:28.206Z",
+      "archived": false
+    },
+    {
+      "id": "2c242d91-b9c6-4763-83e8-30a873a96012",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "ASR",
+        "city": "Kayseri",
+        "lat": 38.770401,
+        "lon": 35.495399
+      },
+      "airline": "Sun Express",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-07-15",
+      "dailyFlights": 0.14,
+      "lastSeen": "2026-12-02T10:11:28.206Z",
+      "archived": false
+    }
+  ]
+}

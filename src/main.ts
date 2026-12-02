@@ -1,6 +1,7 @@
 import { FileFlightInventoryStore } from './adapters/file-flight-inventory-store.js';
 import { FileSavedRouteStore } from './adapters/file-saved-route-store.js';
 import { FileSearchStateStore } from './adapters/file-search-state-store.js';
+import { FileImportLogStore } from './adapters/file-import-log-store.js';
 import { DeterministicFlightDataProvider } from './adapters/deterministic-flight-data-provider.js';
 import { FileTravelPlanStore } from './adapters/file-travel-plan-store.js';
 import { StaticHubDirectory } from './adapters/static-hub-directory.js';
@@ -30,6 +31,8 @@ async function main(): Promise<void> {
   await savedRouteStore.init();
   const searchStateStore = new FileSearchStateStore(dataDir);
   await searchStateStore.init();
+  const importLog = new FileImportLogStore(dataDir);
+  await importLog.init();
 
   const editing = new TravelPlanner(store, directory);
   const selection = new StopoverSelector(store, directory, inventory);
@@ -59,12 +62,12 @@ async function main(): Promise<void> {
     inventory,
     directory,
     search,
-    process.env.AERODATABOX_API_KEY ?? '',
+    process.env.AERODATABOX_API_KEY ?? process.env.RAPID_API_KEY ?? '',
     process.env.AERODATABOX_BASE_URL ?? 'https://aerodatabox.p.rapidapi.com',
     process.env.AERODATABOX_API_HOST ?? 'aerodatabox.p.rapidapi.com',
     process.env.AERODATABOX_FIXTURE,
   );
-  const app = createApp({ editing, selection, weekly, segments, comparer, savedRoutes, search, connections, importer, berImporter, networkImporter, directory });
+  const app = createApp({ editing, selection, weekly, segments, comparer, savedRoutes, search, connections, importer, berImporter, networkImporter, importLog, directory });
 
   const server = app.listen(port, () => {
     console.log(`flugplaner listening on http://127.0.0.1:${port}`);

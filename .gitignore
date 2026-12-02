@@ -11,3 +11,8 @@ reports/
 coverage/non-e2e-cobertura.xml
 coverage/e2e-cobertura.xml
 .maki/
+
+.env
+data/search-state.json
+data/import-log.json
+data/saved-routes.json

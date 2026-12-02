@@ -16,6 +16,9 @@ export interface RouteNetworkReport {
   updated: number;
   skipped: number;
   errors: string[];
+  cached?: boolean;
+  lastSeen?: string;
+  message?: string;
 }
 
 export class RouteNetworkImporter {
@@ -27,9 +30,10 @@ export class RouteNetworkImporter {
     private readonly baseUrl = 'https://aerodatabox.p.rapidapi.com',
     private readonly host = 'aerodatabox.p.rapidapi.com',
     private readonly fixturePath?: string,
+    private readonly cacheDays = 7,
   ) {}
 
-  async import(airportIata: string, dateLocal: string): Promise<RouteNetworkReport> {
+  async import(airportIata: string, dateLocal: string, force = false): Promise<RouteNetworkReport> {
     const report: RouteNetworkReport = {
       airport: airportIata.toUpperCase(),
       date: dateLocal,
@@ -41,6 +45,28 @@ export class RouteNetworkImporter {
     const airport = this.directory.find(airportIata);
     if (!airport) {
       return { ...report, errors: [`Unbekannter Flughafen: ${airportIata}`] };
+    }
+    const month = Number(dateLocal.slice(5, 7));
+    const season = month >= 4 && month <= 10 ? 'summer' : 'winter';
+    const existing = await this.store.listConnections();
+    const lastSeen = existing
+      .filter(
+        (connection) =>
+          connection.origin.iata === airport.iata &&
+          connection.source === 'aerodatabox' &&
+          connection.season === season &&
+          Boolean(connection.lastSeen),
+      )
+      .map((connection) => connection.lastSeen as string)
+      .sort()
+      .pop();
+    if (!force && lastSeen && Date.now() - Date.parse(lastSeen) < this.cacheDays * 86_400_000) {
+      return {
+        ...report,
+        cached: true,
+        lastSeen,
+        message: `Daten sind aktuell (zuletzt ${lastSeen.slice(0, 10)}); nichts abgerufen.`,
+      };
     }
     if (!this.fixturePath && !this.apiKey) {
       return { ...report, errors: ['AERODATABOX_API_KEY ist nicht gesetzt'] };
@@ -94,9 +120,6 @@ export class RouteNetworkImporter {
     if (routes.length === 0) {
       return { ...report, errors: ['Keine Routendaten fuer diesen Flughafen und Stichtag'] };
     }
-    const month = Number(dateLocal.slice(5, 7));
-    const season = month >= 4 && month <= 10 ? 'summer' : 'winter';
-    const existing = await this.store.listConnections();
     const now = new Date().toISOString();
 
     for (const route of routes) {

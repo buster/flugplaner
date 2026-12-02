@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { FileFlightInventoryStore } from '../../dist/adapters/file-flight-inventory-store.js';
 import { FileSavedRouteStore } from '../../dist/adapters/file-saved-route-store.js';
 import { FileSearchStateStore } from '../../dist/adapters/file-search-state-store.js';
+import { FileImportLogStore } from '../../dist/adapters/file-import-log-store.js';
 import { DeterministicFlightDataProvider, FailingFlightDataProvider } from '../../dist/adapters/deterministic-flight-data-provider.js';
 import { FileTravelPlanStore } from '../../dist/adapters/file-travel-plan-store.js';
 import { StaticHubDirectory } from '../../dist/adapters/static-hub-directory.js';
@@ -89,6 +90,9 @@ export class FlugplanerWorld {
     this.savedRoutes = new SavedRouteOrganizer(savedRouteStore, store, inventory);
     const searchStateStore = new FileSearchStateStore(this.dataDir);
     await searchStateStore.init();
+    const importLog = new FileImportLogStore(this.dataDir);
+    await importLog.init();
+    this.importLog = importLog;
     this.searchState = searchStateStore;
     this.connections = new AirportConnectionService(inventory, this.directory);
     this.importer = new AirportDirectoryImporter(this.directory, this.airportsFile, 'unused');

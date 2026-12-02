@@ -161,7 +161,7 @@ function layout(title: string, body: string): string {
 <style>${raw(STYLES)}</style>
 </head>
 <body>
-<header><nav><a href="/">Flugplaner</a> <a href="/weekly-schedules">Wochenflugplaene</a> <a href="/segments">Flugsegmente</a> <a href="/connections">Verbindungen</a> <a href="/network">Netzwerk</a> <a href="/settings/airports">Flughaefen</a> <a href="/settings/quota">Kontingent</a></nav></header>
+<header><nav><a href="/">Flugplaner</a> <a href="/weekly-schedules">Wochenflugplaene</a> <a href="/segments">Flugsegmente</a> <a href="/connections">Verbindungen</a> <a href="/network">Netzwerk</a> <a href="/settings/airports">Flughaefen</a> <a href="/imports">Importe</a> <a href="/settings/quota">Kontingent</a></nav></header>
 <main>
 ${raw(body)}
 </main>
@@ -1136,15 +1136,28 @@ export function airportDirectoryPage(params: {
 export function networkPage(params: {
   airportText: string;
   date: string;
+  force?: boolean;
   connections: AirportConnection[];
-  report?: { airport: string; date: string; created: number; updated: number; skipped: number; errors: string[] };
+  report?: {
+    airport: string;
+    date: string;
+    created: number;
+    updated: number;
+    skipped: number;
+    errors: string[];
+    cached?: boolean;
+    lastSeen?: string;
+    message?: string;
+  };
   error?: string;
 }): string {
   const errorNotice = params.error
     ? html`<div class="notice error" role="alert"><strong>Fehler:</strong> ${params.error}</div>`
     : '';
   const reportNotice = params.report
-    ? html`<div class="notice" role="status"><strong>Netzwerkimport ${params.report.airport} ${params.report.date}:</strong> ${params.report.created} neu, ${params.report.updated} aktualisiert, ${params.report.skipped} uebersprungen.${params.report.errors.length > 0 ? html` Fehler: ${params.report.errors.join('; ')}` : raw('')}</div>`
+    ? params.report.cached
+      ? html`<div class="notice" role="status"><strong>Netzwerkimport ${params.report.airport} ${params.report.date}:</strong> ${params.report.message ?? 'Daten sind aktuell; nichts abgerufen.'}</div>`
+      : html`<div class="notice" role="status"><strong>Netzwerkimport ${params.report.airport} ${params.report.date}:</strong> ${params.report.created} neu, ${params.report.updated} aktualisiert, ${params.report.skipped} uebersprungen.${params.report.errors.length > 0 ? html` Fehler: ${params.report.errors.join('; ')}` : raw('')}</div>`
     : '';
   const rows = params.connections
     .map(
@@ -1178,9 +1191,41 @@ export function networkPage(params: {
       <div class="field"><label for="date">Stichtag</label>
         <input id="date" name="date" type="date" value="${params.date}" required></div>
     </div>
+    <div class="field"><span class="check"><input id="force" name="force" type="checkbox" ${params.force ? raw('checked') : raw('')}> <label for="force">Neu abrufen (Cache ignorieren)</label></span></div>
     <div class="actions"><button class="primary" type="submit">Strecken importieren</button></div>
   </form>
   <p class="help">Stichtag bestimmt die Saison: April bis Oktober Sommer, sonst Winter.</p>
   ${raw(list)}`,
+  );
+}
+
+export function importsPage(entries: import('../domain/types.js').ImportLogEntry[]): string {
+  const rows = entries
+    .map(
+      (entry) => html`<tr>
+      <td data-label="Zeitpunkt">${entry.at.slice(0, 19).replace('T', ' ')}</td>
+      <td data-label="Typ">${entry.type === 'airports' ? 'Flughaefen' : entry.type === 'ber' ? 'BER-Ziele' : 'Streckennetz'}</td>
+      <td data-label="Subjekt">${entry.subject}</td>
+      <td data-label="Neu">${entry.created}</td>
+      <td data-label="Aktualisiert">${entry.updated}</td>
+      <td data-label="Uebersprungen">${entry.skipped}</td>
+      <td data-label="Cache">${entry.cached ? 'ja' : 'nein'}</td>
+      <td data-label="Fehler">${entry.errors.length > 0 ? entry.errors.join('; ') : '-'}</td>
+    </tr>`,
+    )
+    .join('');
+  const content =
+    entries.length === 0
+      ? html`<p class="muted">Noch kein Import protokolliert.</p>`
+      : html`<table>
+    <caption>Letzte Importe</caption>
+    <thead><tr><th scope="col">Zeitpunkt</th><th scope="col">Typ</th><th scope="col">Subjekt</th><th scope="col">Neu</th><th scope="col">Aktualisiert</th><th scope="col">Uebersprungen</th><th scope="col">Cache</th><th scope="col">Fehler</th></tr></thead>
+    <tbody>${raw(rows)}</tbody>
+  </table>`;
+  return layout(
+    'Importe',
+    html`<h1>Importe</h1>
+  <p class="lead">Letzte Importlaeufe, neueste zuerst. Maximal 50 Eintraege.</p>
+  ${raw(content)}`,
   );
 }

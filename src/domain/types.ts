@@ -177,6 +177,23 @@ export interface AirportConnection {
   archived: boolean;
 }
 
+export interface ImportLogEntry {
+  id: string;
+  at: string;
+  type: 'airports' | 'ber' | 'network';
+  subject: string;
+  created: number;
+  updated: number;
+  skipped: number;
+  errors: string[];
+  cached?: boolean;
+}
+
+export interface ImportLogStore {
+  append(entry: Omit<ImportLogEntry, 'id' | 'at'>): Promise<ImportLogEntry>;
+  list(limit?: number): Promise<ImportLogEntry[]>;
+}
+
 export interface FlightInventoryStore {
   listWeeklySchedules(): Promise<WeeklySchedule[]>;
   findWeeklySchedule(id: string): Promise<WeeklySchedule | undefined>;

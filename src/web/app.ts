@@ -1,6 +1,6 @@
 import express, { type Express, type NextFunction, type Request, type Response } from 'express';
 import { NotFoundError, ValidationError } from '../domain/errors.js';
-import type { Airport, HubDirectory, PriceBasis, TravelPlanDraft } from '../domain/types.js';
+import type { Airport, HubDirectory, ImportLogStore, PriceBasis, TravelPlanDraft } from '../domain/types.js';
 import type { TravelPlanEditing } from '../app/travel-planner.js';
 import type { FlightSegmentEditing, WeeklyScheduleEditing } from '../app/flight-inventory-services.js';
 import type { RouteComparison, RouteSort } from '../domain/route-comparison.js';
@@ -36,6 +36,7 @@ import {
   connectionsPage,
   airportDirectoryPage,
   networkPage,
+  importsPage,
   type PlanFormValues,
 } from './pages.js';
 
@@ -51,6 +52,7 @@ export interface AppDependencies {
   importer: AirportDirectoryImporter;
   berImporter: BerDestinationsImporter;
   networkImporter: RouteNetworkImporter;
+  importLog: ImportLogStore;
   directory: HubDirectory;
 }
 
@@ -219,7 +221,7 @@ function segmentValuesFromBody(body: FormBody, airports: Airport[]) {
 }
 
 export function createApp(dependencies: AppDependencies): Express {
-  const { editing, selection, weekly, segments, comparer, savedRoutes, search, connections, importer, berImporter, networkImporter, directory } = dependencies;
+  const { editing, selection, weekly, segments, comparer, savedRoutes, search, connections, importer, berImporter, networkImporter, importLog, directory } = dependencies;
   const airports = directory.all();
   const app = express();
   app.use(express.urlencoded({ extended: true }));
@@ -827,6 +829,14 @@ export function createApp(dependencies: AppDependencies): Express {
     '/connections/import-ber',
     handle(async (_request, response) => {
       const berReport = await berImporter.import();
+      await importLog.append({
+        type: 'ber',
+        subject: 'BER-Zielliste',
+        created: berReport.created,
+        updated: berReport.updated,
+        skipped: berReport.skipped,
+        errors: berReport.errors,
+      });
       const list = await connections.list();
       response.type('html').send(connectionsPage({ connections: list, text: '', berReport }));
     }),
@@ -862,6 +872,14 @@ export function createApp(dependencies: AppDependencies): Express {
     '/settings/airports',
     handle(async (_request, response) => {
       const report = await importer.import();
+      await importLog.append({
+        type: 'airports',
+        subject: process.env.AIRPORT_IMPORT_SOURCE ? 'konfigurierte CSV' : 'OurAirports',
+        created: report.created,
+        updated: report.updated,
+        skipped: 0,
+        errors: report.error ? [report.error] : [],
+      });
       response.type('html').send(airportDirectoryPage({ total: directory.all().length, hubs: directory.hubs().length, report }));
     }),
   );
@@ -915,11 +933,23 @@ export function createApp(dependencies: AppDependencies): Express {
       const body = request.body as FormBody;
       const airportText = single(body.airport);
       const date = single(body.date) || new Date().toISOString().slice(0, 10);
+      const force = body.force === 'on';
       try {
         const code = resolveAirportText(directory, airportText, 'Flughafen');
-        const report = await networkImporter.import(code, date);
+        const report = await networkImporter.import(code, date, force);
+        await importLog.append({
+          type: 'network',
+          subject: `${code} ${date}`,
+          created: report.created,
+          updated: report.updated,
+          skipped: report.skipped,
+          errors: report.errors,
+          ...(report.cached ? { cached: true } : {}),
+        });
         const networkConnections = await connectionsListFor(code);
-        response.type('html').send(networkPage({ airportText, date, connections: networkConnections, report }));
+        response.type('html').send(
+          networkPage({ airportText, date, force, connections: networkConnections, report }),
+        );
       } catch (error) {
         if (error instanceof ValidationError) {
           response.status(422).type('html').send(networkPage({ airportText, date, connections: [], error: error.message }));
@@ -927,6 +957,15 @@ export function createApp(dependencies: AppDependencies): Express {
         }
         throw error;
       }
+    }),
+  );
+
+
+  app.get(
+    '/imports',
+    handle(async (_request, response) => {
+      const entries = await importLog.list(50);
+      response.type('html').send(importsPage(entries));
     }),
   );
 
