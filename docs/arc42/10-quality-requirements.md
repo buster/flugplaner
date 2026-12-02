@@ -102,3 +102,9 @@
 45. **Erreichbar:** BER-DXB und AKL-DXB zeigen DXB im Abschnitt `Erreichbare Stopover-Staedte`.
 46. **Freigabe:** DXB wird ueber die Checkbox im Reiseplan gespeichert.
 47. **E2E:** Der Planer legt Plan und Verbindungen an, waehlt DXB und sieht die Freigabe nach dem Speichern.
+
+## Zusaetzliche Szenarien (Nur verbundene Halbweg-Vorschlaege)
+
+48. **Ausblenden:** Nairobi erscheint nicht in der Halbweg-Tabelle, wenn keine Verbindung im Bestand liegt.
+49. **Hinweis:** Die Seite nennt die Anzahl der ausgeblendeten Halbweg-Drehkreuze.
+50. **Verbindung:** Doha bleibt sichtbar, wenn beide Legs als Verbindung vorliegen.

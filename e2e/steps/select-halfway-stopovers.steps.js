@@ -14,6 +14,7 @@ async function createBangkokPlan(page, name) {
     page.waitForURL(/\/plans\/[0-9a-f-]+$/),
     page.getByRole('button', { name: 'Reiseplan speichern' }).click(),
   ]);
+  return page.url().split('/').pop();
 }
 
 async function openBangkokStopovers(page) {
@@ -27,14 +28,14 @@ async function openBangkokStopovers(page) {
 Given(
   'der Urlaubsplaner hat den Reiseplan {string} ab Berlin mit dem Zielkandidaten Bangkok angelegt',
   async function (name) {
-    await createBangkokPlan(this.page, name);
+    this.currentPlanId = await createBangkokPlan(this.page, name);
   },
 );
 
 Given(
   'der Urlaubsplaner hat den Reiseplan {string} ab Berlin mit dem Zielkandidaten Bangkok und ohne freigegebene Stopovers angelegt',
   async function (name) {
-    await createBangkokPlan(this.page, name);
+    this.currentPlanId = await createBangkokPlan(this.page, name);
     await expect(this.page.getByText('Noch keine Stopover-Stadt freigegeben.')).toBeVisible();
   },
 );

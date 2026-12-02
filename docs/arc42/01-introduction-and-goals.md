@@ -23,6 +23,7 @@
 18. **Stopover-Daten:** Aus zwei Wochenmustern konkrete Datumspaare fuer einen 1- bis 2-taegigen Stopover berechnen.
 19. **Verbindungssuche:** Direkte und Ein-Stopp-Verbindungen zwischen zwei Flughaefen anzeigen und die Richtungsherkunft jeder Teilstrecke kennzeichnen.
 20. **Erreichbare Stopover:** In der Stopover-Auswahl zusaetzlich erreichbare Staedte aus dem Verbindungsbestand anbieten und abgeleitete Richtungen kennzeichnen.
+21. **Nur verbundene Halbweg-Vorschlaege:** Halbweg-Drehkreuze ohne Verbindung im Bestand nicht zur Auswahl anbieten und die Anzahl der ausgeblendeten nennen.
 
 Die ausfuehrbare Spezifikation ist `givn/specs/`; fuehrend sind `configure-travel-plan`, `select-halfway-stopovers`, `maintain-weekly-flight-schedule`, `record-flight-segment` und `compare-stopover-routes`.
 

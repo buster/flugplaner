@@ -423,18 +423,20 @@ export function stopoverPage(params: {
     ? html`<div class="notice" role="status"><strong>Hinweis:</strong> ${view.message}</div>`
     : '';
   const approvalByCode = new Map(candidate.approvedStopovers.map((stopover) => [stopover.iata, stopover]));
-  const proposalCodes = new Set(view.proposals.map((proposal) => proposal.hub.iata));
+  const connectedProposals = view.proposals.filter((proposal) => proposal.connection !== 'none');
+  const hiddenProposalCount = view.proposals.length - connectedProposals.length;
+  const proposalCodes = new Set(connectedProposals.map((proposal) => proposal.hub.iata));
   const reachableCodes = new Set(view.reachable.map((entry) => entry.hub.iata));
   const outsideApprovals = candidate.approvedStopovers.filter(
     (stopover) => !proposalCodes.has(stopover.iata) && !reachableCodes.has(stopover.iata),
   );
   const proposalSection =
-    view.proposals.length > 0
+    connectedProposals.length > 0
       ? html`<table>
     <caption>Halbweg-Vorschlaege fuer ${candidate.city}</caption>
     <thead><tr><th scope="col">Auswahl</th><th scope="col">Drehkreuz</th><th scope="col">Streckenanteil</th><th scope="col">Umweg</th><th scope="col">Teilstrecken</th><th scope="col">Verbindung</th></tr></thead>
     <tbody>
-      ${raw(view.proposals.map(
+      ${raw(connectedProposals.map(
         (proposal) => html`<tr>
         <td><label><input type="checkbox" name="approved" value="${proposal.hub.iata}" ${selected.includes(proposal.hub.iata) ? raw('checked') : raw('')}> ${proposal.hub.city} (${proposal.hub.iata})</label></td>
         <td data-label="Drehkreuz">${proposal.hub.iata}</td>
@@ -446,6 +448,12 @@ export function stopoverPage(params: {
       ).join(''))}
     </tbody>
   </table>`
+      : hiddenProposalCount > 0
+        ? html`<div class="notice" role="status"><strong>Hinweis:</strong> Kein Halbweg-Vorschlag hat eine Verbindung im Bestand. ${hiddenProposalCount} Halbweg-Drehkreuze ohne Verbindung werden nicht angeboten.</div>`
+        : '';
+  const hiddenProposalNotice =
+    connectedProposals.length > 0 && hiddenProposalCount > 0
+      ? html`<p class="help">${hiddenProposalCount} weitere Halbweg-Drehkreuze ohne Verbindung im Bestand werden nicht angeboten.</p>`
       : '';
   const reachableSection =
     view.reachable.length > 0
@@ -489,12 +497,13 @@ export function stopoverPage(params: {
   </table>`
       : '';
   const content = html`<h1>Stopovers fuer ${candidate.city}</h1>
-  <p class="lead">Reiseplan ${plan.name}, Startort ${plan.origin.city}. Streckenmitte-Korridor ${plan.corridorMinShare} bis ${plan.corridorMaxShare} Prozent, Umweg hoechstens ${plan.maxDetourPercent} Prozent. Zusaetzlich erscheinen erreichbare Staedte aus dem Verbindungsbestand.</p>
+  <p class="lead">Reiseplan ${plan.name}, Startort ${plan.origin.city}. Streckenmitte-Korridor ${plan.corridorMinShare} bis ${plan.corridorMaxShare} Prozent, Umweg hoechstens ${plan.maxDetourPercent} Prozent. Angeboten werden nur Halbweg-Vorschlaege und erreichbare Staedte mit einer Verbindung im Bestand.</p>
   ${raw(errorNotice)}
   ${raw(messageNotice)}
   <form method="post" action="/plans/${plan.id}/stopovers/${candidate.iata}">
     ${raw(reachableSection)}
     ${raw(proposalSection)}
+    ${raw(hiddenProposalNotice)}
     ${raw(fallbackSection)}
     ${raw(outsideSection)}
     <h2>Eigene Stadt ergaenzen</h2>

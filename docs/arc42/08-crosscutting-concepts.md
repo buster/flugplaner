@@ -93,4 +93,4 @@ Die Suche liest nur aktive `Flugverbindung`en. Eine gespeicherte Strecke Start -
 
 ## Stopover-Verbindungsstatus
 
-Die Stopover-Auswahl prueft je Leg aktive Segmente, Wochenmuster und Flugverbindungen in der gespeicherten Richtung. Ist nur die Gegenrichtung als Flugverbindung vorhanden, wird das Leg `abgeleitet`; der Vorschlag erscheint als `verbunden (abgeleitet)`. Erreichbare Staedte ausserhalb des Korridors kommen aus derselben Ein-Stopp-Suche wie die Verbindungssuche und tragen dieselbe Kennzeichnung.
+Die Stopover-Auswahl prueft je Leg aktive Segmente, Wochenmuster und Flugverbindungen in der gespeicherten Richtung. Ist nur die Gegenrichtung als Flugverbindung vorhanden, wird das Leg `abgeleitet`; der Vorschlag erscheint als `verbunden (abgeleitet)`. Erreichbare Staedte ausserhalb des Korridors kommen aus derselben Ein-Stopp-Suche wie die Verbindungssuche und tragen dieselbe Kennzeichnung. Halbweg-Vorschlaege ohne Verbindung werden nicht zur Auswahl angeboten; die Seite nennt die Anzahl der ausgeblendeten Vorschlaege.

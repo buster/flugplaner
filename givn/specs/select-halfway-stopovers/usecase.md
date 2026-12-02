@@ -30,7 +30,7 @@
 - **R5 (Gueltigkeit):** Eine `Stopover`-Stadt darf weder der Startort noch der `Zielkandidat` selbst sein.
 - **R6 (Leere Vorschlagsliste):** Liegt kein Drehkreuz im Korridor, meldet das System `Kein bekanntes Drehkreuz liegt im Streckenmitte-Korridor` und zeigt die drei Drehkreuze mit dem kleinsten Umweg samt Umweg an.
 - **R7 (Abwahl):** Eine abgewaehlte `Stopover`-Stadt wird aus den Freigaben des `Zielkandidat`en entfernt; andere Freigaben bleiben erhalten.
-- **R8 (Verbindungsstatus):** Ein Vorschlag gilt als `verbunden`, wenn fuer beide Legs (Startort -> Drehkreuz und Drehkreuz -> `Zielkandidat`) jeweils mindestens eine aktive Quelle existiert: ein `Flugsegment`, ein `Wochenflugplan` oder eine `Flugverbindung`. Existiert eine Teilstrecke nur in der Gegenrichtung als `Flugverbindung`, gilt der Vorschlag als `verbunden (abgeleitet)`. Sonst kennzeichnet die Anwendung den Vorschlag als `keine Verbindung im Bestand`. Die Pruefung betrachtet kein Datum; der Status filtert nicht und erzeugt keine Abfragekosten.
+- **R8 (Verbindungsstatus und Auswahl):** Ein Vorschlag gilt als `verbunden`, wenn fuer beide Legs (Startort -> Drehkreuz und Drehkreuz -> `Zielkandidat`) jeweils mindestens eine aktive Quelle existiert: ein `Flugsegment`, ein `Wochenflugplan` oder eine `Flugverbindung`. Existiert eine Teilstrecke nur in der Gegenrichtung als `Flugverbindung`, gilt der Vorschlag als `verbunden (abgeleitet)`. Vorschlaege ohne Verbindung werden nicht zur Auswahl angeboten; die Anwendung nennt die Anzahl der ausgeblendeten Halbweg-Drehkreuze. Die Pruefung betrachtet kein Datum, filtert die Auswahl und erzeugt keine Abfragekosten.
 - **R9 (Erreichbare Staedte):** Zusaetzlich zu den Halbweg-Vorschlaegen zeigt das System alle Ein-Stopp-Kandidaten aus aktiven `Flugverbindung`en, die nicht bereits als Halbweg-Vorschlag erscheinen. Jede Stadt ist auswaehlbar und zeigt beide Legs mit Airline, Frequenz, Saison und Dauer, soweit gespeichert.
 - **R10 (Abgeleitete Richtung):** Eine Teilstrecke, die nur in der Gegenrichtung gespeichert ist, wird als `abgeleitet` gekennzeichnet; die Anwendung nimmt Bidirektionalitaet an und behauptet keine bestaetigte Gegenrichtung.
 
@@ -41,6 +41,7 @@
 - **Hinweis bei nur einer Stadt:** Fuer `AKL` (Auckland) wird nur `SIN` (Singapur) freigegeben, obwohl der `Reiseplan` einen abweichenden Rueckflug-`Stopover` verlangt; Ergebnis `SIN` wird gespeichert, und der Hinweis aus `R3` erscheint.
 - **Erreichbar:** BER-DXB und AKL-DXB ergeben `DXB` als erreichbare Stopover-Stadt mit `verbunden (abgeleitet)`.
 - **Halbweg abgeleitet:** AKL-JFK laesst `JFK` als Halbweg-Vorschlag mit `verbunden (abgeleitet)` erscheinen.
+- **Nicht angeboten:** `NBO` hat keine Verbindung und erscheint nicht in der Auswahltabelle; der Hinweis nennt die Anzahl der ausgeblendeten Halbweg-Drehkreuze.
 
 ## Main flow
 
@@ -59,7 +60,7 @@ Bei Ablehnung einer ungueltigen Stadt bleiben die bisher freigegebenen `Stopover
 
 ## Success guarantee
 
-Die vom `Urlaubsplaner` fuer den `Zielkandidat` gewaehlten `Stopover`-Staedte sind im `Reiseplan` konsistent gespeichert, inklusive Kennzeichnung manueller Ergaenzungen ausserhalb des Korridors, und bleiben ueber einen Neustart der Anwendung erhalten. Jeder Vorschlag traegt den Verbindungsstatus aus dem aktiven Flugbestand, inklusive erreichbarer Staedte aus dem Verbindungsbestand.
+Die vom `Urlaubsplaner` fuer den `Zielkandidat` gewaehlten `Stopover`-Staedte sind im `Reiseplan` konsistent gespeichert, inklusive Kennzeichnung manueller Ergaenzungen ausserhalb des Korridors, und bleiben ueber einen Neustart der Anwendung erhalten. Jeder angebotene Vorschlag ist verbunden, direkt oder abgeleitet; nicht angebotene Halbweg-Drehkreuze werden gezaehlt, und erreichbare Staedte aus dem Verbindungsbestand bleiben auswaehlbar.
 
 ## Personas
 
