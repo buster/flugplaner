@@ -1,24 +1,67 @@
 {
   "schema": 4,
   "change": "flight-price-search",
-  "status": "pending",
-  "candidate_revision": null,
-  "tested_revision": null,
-  "test_levels": {},
-  "coverage": null,
-  "test_level_evidence": {},
-  "coverage_inputs": null,
-  "merge_completed": true,
-  "merged_deltas": [
-    "search-flight-prices/search-flight-prices.feature"
-  ],
-  "merge_in_progress": null,
-  "merge_plan": [
-    "search-flight-prices/search-flight-prices.feature"
-  ],
-  "merge_targets": {
-    "search-flight-prices/search-flight-prices.feature": "givn/specs/search-flight-prices/search-flight-prices.feature"
+  "status": "proven",
+  "candidate_revision": "619a4b9f63c0277fd14eaf6fa26532794509a622",
+  "tested_revision": "619a4b9f63c0277fd14eaf6fa26532794509a622",
+  "test_levels": {
+    "e2e": {
+      "status": "passed",
+      "total": 23,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 37.643988704
+    },
+    "non_e2e": {
+      "status": "passed",
+      "total": 88,
+      "passed": 88,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 3.303941496
+    }
   },
+  "coverage": {
+    "status": "passed",
+    "line_covered": 6660,
+    "line_valid": 7869,
+    "line_percent": 84
+  },
+  "test_level_evidence": {
+    "e2e": {
+      "inputs": {
+        "revision": "619a4b9f63c0277fd14eaf6fa26532794509a622",
+        "features_digest": "94542d6df4b5ea5ce52241b3598475aea136f45e44d8cc20e90f7166c98fcb42",
+        "command_digest": "2e3ce1e7293833df8f699080d094150c3d7cf90d6ec871abf8feee8bc0a05291",
+        "content_digest": "51e34464fa28fb822634fa347166b159b0167c2463bbf6ca88a120782727f29b",
+        "test_level": "e2e"
+      },
+      "result_digest": "ecb7d071f6dab4d2a6a2c14a192d90109efa35c844f9a1bcd9dd66f955d59ab5"
+    },
+    "non_e2e": {
+      "inputs": {
+        "revision": "619a4b9f63c0277fd14eaf6fa26532794509a622",
+        "features_digest": "94542d6df4b5ea5ce52241b3598475aea136f45e44d8cc20e90f7166c98fcb42",
+        "command_digest": "c109e7d20f97d1405029f2d383ea5241efae9143050635670695a6e1f15d7be8",
+        "content_digest": "51e34464fa28fb822634fa347166b159b0167c2463bbf6ca88a120782727f29b",
+        "test_level": "non_e2e"
+      },
+      "result_digest": "41c0022aa2dd26eec5d83527ec4340e7ff4cf1b1174b67d3cda0585a78f05b81"
+    }
+  },
+  "coverage_inputs": {
+    "revision": "619a4b9f63c0277fd14eaf6fa26532794509a622",
+    "features_digest": "94542d6df4b5ea5ce52241b3598475aea136f45e44d8cc20e90f7166c98fcb42",
+    "command_digest": "16b6296c6b3d3f329e8b035453b00bf9212254940aef50d3404ae7f509a74424",
+    "content_digest": "51e34464fa28fb822634fa347166b159b0167c2463bbf6ca88a120782727f29b",
+    "test_level": "coverage"
+  },
+  "merge_completed": true,
+  "merged_deltas": [],
+  "merge_in_progress": null,
+  "merge_plan": [],
+  "merge_targets": {},
   "started_at_unix": 1796226516,
-  "finished_at_unix": null
+  "finished_at_unix": 1796226606
 }
