@@ -64396,7 +64396,848 @@
       "archived": false
     }
   ],
-  "segments": [],
+  "segments": [
+    {
+      "id": "380528c4-8b20-40c9-a44c-fe2f061c8401",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR231",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-01",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-02",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 420,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.410Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "f8ecdee3-e0c0-45b0-91f9-f69eae47fb6b",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR232",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-02",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-03",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 430,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.439Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "be866d82-35af-4366-95ef-57155b76f9f4",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR233",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-03",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-04",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 440,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.469Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "83df1289-d7e2-4e09-900a-ebf25c931198",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR234",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-04",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-05",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 420,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.495Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "649261d2-19ab-4b81-9ae6-e96c4c757cc3",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR235",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-05",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-06",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 430,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.511Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "2886365b-7603-492a-89fd-38e3fd519a89",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR236",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-06",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-07",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 440,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.531Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "a157a2d3-15d0-465a-a708-47ccd4d02123",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR237",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-07",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-08",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 420,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.550Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "3641c640-d06e-484c-b7ed-3b7986fbe943",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR238",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-08",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-09",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 430,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.568Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "f6115180-7170-4807-a5f6-780fb45bb441",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR239",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-09",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-10",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 440,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.585Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "cefddf08-1c41-4979-80a1-183a15c7c058",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR240",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-10",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-11",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 420,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.602Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "197e31eb-80a9-44cc-8a40-68388d987e8a",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR241",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-11",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-12",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 430,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.617Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "19329bcc-16e8-42bb-9640-63a09e7d3f88",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR242",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-12",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-13",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 440,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.637Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "dba5c68a-1664-43a1-8023-0fb31ef5f330",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR243",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-13",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-14",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 420,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.652Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "0117c62b-3625-4a15-80cd-8aa30fadfc6f",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR244",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-14",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-15",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 430,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.667Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "3dd76641-a673-40a8-a9a4-8331a2fec4a7",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR245",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-15",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-16",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 440,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.683Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "9a402403-e316-403f-a7ea-3ee300a940b9",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR246",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-16",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-17",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 420,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.699Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "dbb048d0-40ad-4a97-a175-dee23c03beb4",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR247",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-17",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-18",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 430,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.717Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "8db3149e-a589-48bd-82eb-7917fd6c7034",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR248",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-18",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-19",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 440,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.732Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "a58870cf-83e1-4e86-85b4-342eb595169f",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR249",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-19",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-20",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 420,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.751Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "139ac202-b039-4b1e-9c19-fc8f9a727743",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR250",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-20",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-21",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 430,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.768Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "ae240419-e20b-4360-9e10-47f966f5578d",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR251",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-21",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-22",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 440,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.786Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "705faaf2-d3dc-4033-bc8d-a48e8adfb5a3",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR252",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-22",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-23",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 420,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.803Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "6f5c62dc-48fc-4073-a09e-bd8eaf93466d",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR253",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-23",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-24",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 430,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.821Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "42886195-f58d-4832-93ab-add524fc0fe9",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR254",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-24",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-25",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 440,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.837Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "b91965ba-6874-4aea-9f5a-64fba5ca1c79",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR255",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-25",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-26",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 420,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.854Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "c8e6ab3c-9556-46ae-a15b-20f7872a94a5",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR256",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-26",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-27",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 430,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.871Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "78036a4e-39df-48a2-8fbb-f89fe740c84b",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR257",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-27",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-02-28",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 440,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.887Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "1e06d551-3bfc-47e7-a52f-eade4ad12bf0",
+      "airline": "Qatar Airways",
+      "flightNumber": "QR258",
+      "origin": {
+        "iata": "BER",
+        "city": "Berlin",
+        "lat": 52.361738,
+        "lon": 13.502341
+      },
+      "destination": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "departureDate": "2027-02-28",
+      "departureTime": "21:40",
+      "arrivalDate": "2027-03-01",
+      "arrivalTime": "04:55",
+      "durationMinutes": 435,
+      "nightFlight": true,
+      "priceAmount": 420,
+      "currency": "EUR",
+      "priceBasis": "person",
+      "priceCapturedAt": "2026-12-02T11:55:47.908Z",
+      "source": "external",
+      "note": "",
+      "archived": false
+    }
+  ],
   "connections": [
     {
       "id": "74c0361f-28e9-42b7-922f-35d2d030afb2",
