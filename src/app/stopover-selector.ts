@@ -8,19 +8,32 @@ import type {
   Candidate,
   FlightInventoryStore,
   HubDirectory,
+  PlanPoint,
   StopoverApproval,
   TravelPlan,
   TravelPlanStore,
 } from '../domain/types.js';
+import { searchConnections, type ConnectionLeg } from '../domain/connection-search.js';
+
+export type StopoverConnectionStatus = 'direct' | 'derived' | 'none';
 
 export interface StopoverProposalView extends StopoverProposal {
   connected: boolean;
+  connection: StopoverConnectionStatus;
+}
+
+export interface ReachableStopoverView {
+  hub: PlanPoint;
+  first: ConnectionLeg;
+  second: ConnectionLeg;
+  connection: 'direct' | 'derived';
 }
 
 export interface StopoverView {
   plan: TravelPlan;
   candidate: Candidate;
   proposals: StopoverProposalView[];
+  reachable: ReachableStopoverView[];
   message?: string;
   fallback: StopoverProposalView[];
 }
@@ -79,7 +92,7 @@ export class StopoverSelector implements StopoverSelection {
     const segments = await this.inventory.listSegments();
     const schedules = await this.inventory.listWeeklySchedules();
     const connections = await this.inventory.listConnections();
-    const hasLeg = (from: string, to: string): boolean =>
+    const hasDirectLeg = (from: string, to: string): boolean =>
       segments.some(
         (segment) => !segment.archived && segment.origin.iata === from && segment.destination.iata === to,
       ) ||
@@ -91,20 +104,51 @@ export class StopoverSelector implements StopoverSelection {
         (connection) =>
           !connection.archived && connection.origin.iata === from && connection.destination.iata === to,
       );
-    const withConnection = (proposal: StopoverProposal): StopoverProposalView => ({
-      ...proposal,
-      connected:
-        hasLeg(plan.origin.iata, proposal.hub.iata) && hasLeg(proposal.hub.iata, candidate.iata),
-    });
+    const hasDerivedLeg = (from: string, to: string): boolean =>
+      connections.some(
+        (connection) =>
+          !connection.archived && connection.origin.iata === to && connection.destination.iata === from,
+      );
+    const legStatus = (from: string, to: string): StopoverConnectionStatus =>
+      hasDirectLeg(from, to) ? 'direct' : hasDerivedLeg(from, to) ? 'derived' : 'none';
+    const withConnection = (proposal: StopoverProposal): StopoverProposalView => {
+      const first = legStatus(plan.origin.iata, proposal.hub.iata);
+      const second = legStatus(proposal.hub.iata, candidate.iata);
+      const connection: StopoverConnectionStatus =
+        first === 'none' || second === 'none'
+          ? 'none'
+          : first === 'derived' || second === 'derived'
+            ? 'derived'
+            : 'direct';
+      return { ...proposal, connected: connection !== 'none', connection };
+    };
     const proposals = proposalsFor(plan.origin, candidate, this.directory.hubs(), corridor).map(withConnection);
     const fallback =
       proposals.length === 0
         ? nearestFallback(plan.origin, candidate, this.directory.hubs()).map(withConnection)
         : [];
+    const shownHubs = new Set([...proposals, ...fallback].map((entry) => entry.hub.iata));
+    const reachable = searchConnections({
+      connections,
+      origin: plan.origin.iata,
+      destination: candidate.iata,
+      maxStops: 1,
+    }).oneStop
+      .filter((entry) => !shownHubs.has(entry.hub.iata))
+      .map((entry) => ({
+        hub: entry.hub,
+        first: entry.first,
+        second: entry.second,
+        connection:
+          entry.first.provenance === 'derived' || entry.second.provenance === 'derived'
+            ? ('derived' as const)
+            : ('direct' as const),
+      }));
     return {
       plan,
       candidate,
       proposals,
+      reachable,
       fallback,
       ...(proposals.length === 0 ? { message: NO_HALFWAY_HUB_MESSAGE } : {}),
     };

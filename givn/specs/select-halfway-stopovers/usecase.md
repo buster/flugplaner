@@ -30,13 +30,17 @@
 - **R5 (Gueltigkeit):** Eine `Stopover`-Stadt darf weder der Startort noch der `Zielkandidat` selbst sein.
 - **R6 (Leere Vorschlagsliste):** Liegt kein Drehkreuz im Korridor, meldet das System `Kein bekanntes Drehkreuz liegt im Streckenmitte-Korridor` und zeigt die drei Drehkreuze mit dem kleinsten Umweg samt Umweg an.
 - **R7 (Abwahl):** Eine abgewaehlte `Stopover`-Stadt wird aus den Freigaben des `Zielkandidat`en entfernt; andere Freigaben bleiben erhalten.
-- **R8 (Verbindungsstatus):** Ein Vorschlag gilt als `verbunden`, wenn fuer beide Legs (Startort -> Drehkreuz und Drehkreuz -> `Zielkandidat`) jeweils mindestens eine aktive Quelle existiert: ein `Flugsegment`, ein `Wochenflugplan` oder eine `Flugverbindung`. Sonst kennzeichnet die Anwendung den Vorschlag als `keine Verbindung im Bestand`. Die Pruefung betrachtet nur die Hinrichtung und kein Datum; der Status filtert nicht und erzeugt keine Abfragekosten.
+- **R8 (Verbindungsstatus):** Ein Vorschlag gilt als `verbunden`, wenn fuer beide Legs (Startort -> Drehkreuz und Drehkreuz -> `Zielkandidat`) jeweils mindestens eine aktive Quelle existiert: ein `Flugsegment`, ein `Wochenflugplan` oder eine `Flugverbindung`. Existiert eine Teilstrecke nur in der Gegenrichtung als `Flugverbindung`, gilt der Vorschlag als `verbunden (abgeleitet)`. Sonst kennzeichnet die Anwendung den Vorschlag als `keine Verbindung im Bestand`. Die Pruefung betrachtet kein Datum; der Status filtert nicht und erzeugt keine Abfragekosten.
+- **R9 (Erreichbare Staedte):** Zusaetzlich zu den Halbweg-Vorschlaegen zeigt das System alle Ein-Stopp-Kandidaten aus aktiven `Flugverbindung`en, die nicht bereits als Halbweg-Vorschlag erscheinen. Jede Stadt ist auswaehlbar und zeigt beide Legs mit Airline, Frequenz, Saison und Dauer, soweit gespeichert.
+- **R10 (Abgeleitete Richtung):** Eine Teilstrecke, die nur in der Gegenrichtung gespeichert ist, wird als `abgeleitet` gekennzeichnet; die Anwendung nimmt Bidirektionalitaet an und behauptet keine bestaetigte Gegenrichtung.
 
 ## Examples
 
 - **Vorschlaege fuer Berlin nach Bangkok (Direktdistanz 8621 km):** `DOH` (Doha) mit 4383 km und 5280 km, Streckenanteil 45 Prozent, Umweg 12 Prozent; `DXB` (Dubai) mit 4613 km und 4904 km, Streckenanteil 48 Prozent, Umweg 10 Prozent; `IST` (Istanbul) mit Streckenanteil unter 30 Prozent ist kein Halbweg-Vorschlag.
 - **Transatlantik-Fall Berlin nach Miami (Direktdistanz 8011 km):** `PDL` (Ponta Delgada) mit 3425 km und 5253 km, Streckenanteil 40 Prozent, Umweg 8 Prozent, im Korridor; `JFK` (New York) mit 6390 km und 1757 km, Streckenanteil 78 Prozent, ausserhalb des Standardkorridors und nach manueller Ergaenzung als `ausserhalb des Streckenmitte-Korridors` gekennzeichnet.
 - **Hinweis bei nur einer Stadt:** Fuer `AKL` (Auckland) wird nur `SIN` (Singapur) freigegeben, obwohl der `Reiseplan` einen abweichenden Rueckflug-`Stopover` verlangt; Ergebnis `SIN` wird gespeichert, und der Hinweis aus `R3` erscheint.
+- **Erreichbar:** BER-DXB und AKL-DXB ergeben `DXB` als erreichbare Stopover-Stadt mit `verbunden (abgeleitet)`.
+- **Halbweg abgeleitet:** AKL-JFK laesst `JFK` als Halbweg-Vorschlag mit `verbunden (abgeleitet)` erscheinen.
 
 ## Main flow
 
@@ -55,7 +59,7 @@ Bei Ablehnung einer ungueltigen Stadt bleiben die bisher freigegebenen `Stopover
 
 ## Success guarantee
 
-Die vom `Urlaubsplaner` fuer den `Zielkandidat` gewaehlten `Stopover`-Staedte sind im `Reiseplan` konsistent gespeichert, inklusive Kennzeichnung manueller Ergaenzungen ausserhalb des Korridors, und bleiben ueber einen Neustart der Anwendung erhalten. Jeder Vorschlag traegt den Verbindungsstatus aus dem aktiven Flugbestand.
+Die vom `Urlaubsplaner` fuer den `Zielkandidat` gewaehlten `Stopover`-Staedte sind im `Reiseplan` konsistent gespeichert, inklusive Kennzeichnung manueller Ergaenzungen ausserhalb des Korridors, und bleiben ueber einen Neustart der Anwendung erhalten. Jeder Vorschlag traegt den Verbindungsstatus aus dem aktiven Flugbestand, inklusive erreichbarer Staedte aus dem Verbindungsbestand.
 
 ## Personas
 
@@ -71,6 +75,7 @@ Die vom `Urlaubsplaner` fuer den `Zielkandidat` gewaehlten `Stopover`-Staedte si
 |---|---|---|
 | select-halfway-stopovers | Die Stopover-Vorschlaege eines Zielkandidaten aufrufen | Halbweg-Stopovers fuer einen Zielkandidaten anzeigen |
 | select-halfway-stopovers | Die Stopover-Auswahl absenden | Stopover-Staedte fuer Bangkok freigeben |
+| select-halfway-stopovers | Eine erreichbare Stopover-Stadt auswaehlen | Erreichbare Stopover-Stadt auswaehlen |
 
 ## Includes
 

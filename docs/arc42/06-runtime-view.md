@@ -323,3 +323,23 @@ sequenceDiagram
     D-->>W: Kandidaten oder Hinweis
     W-->>U: Tabellen mit Legs und Kennzeichen
 ```
+
+## Erreichbare Stopover-Staedte anzeigen
+
+```mermaid
+sequenceDiagram
+    actor U as Urlaubsplaner
+    participant W as WebApp
+    participant S as StopoverSelector
+    participant C as searchConnections
+    participant I as FileFlightInventoryStore
+
+    U->>W: GET /plans/:id/stopovers/:candidate
+    W->>S: view(plan, candidate)
+    S->>I: Segmente, Wochenmuster, Verbindungen lesen
+    S->>S: Halbweg-Vorschlaege und Verbindungsstatus
+    S->>C: Ein-Stopp-Kandidaten bilden
+    C-->>S: erreichbare Staedte mit Richtungsherkunft
+    S-->>W: Vorschlaege, erreichbare Staedte, Fallback
+    W-->>U: auswaehlbare Tabellen
+```

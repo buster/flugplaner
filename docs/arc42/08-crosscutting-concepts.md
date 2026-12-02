@@ -90,3 +90,7 @@ Die Berechnung ist rein lesend. Sie kombiniert aktive Muster Start -> Drehkreuz 
 ## Verbindungssuche und Richtungsherkunft
 
 Die Suche liest nur aktive `Flugverbindung`en. Eine gespeicherte Strecke Start -> Ziel ist `direkt`. Existiert nur Ziel -> Start, zeigt die Suche die umgekehrten Endpunkte und kennzeichnet die Teilstrecke als `abgeleitet`. Ein-Stopp-Kandidaten entstehen aus zwei Teilstrecken ueber dasselbe Drehkreuz; jede Teilstrecke traegt ihre eigene Herkunft. Die Anwendung behauptet nicht, dass eine abgeleitete Richtung real fliegt.
+
+## Stopover-Verbindungsstatus
+
+Die Stopover-Auswahl prueft je Leg aktive Segmente, Wochenmuster und Flugverbindungen in der gespeicherten Richtung. Ist nur die Gegenrichtung als Flugverbindung vorhanden, wird das Leg `abgeleitet`; der Vorschlag erscheint als `verbunden (abgeleitet)`. Erreichbare Staedte ausserhalb des Korridors kommen aus derselben Ein-Stopp-Suche wie die Verbindungssuche und tragen dieselbe Kennzeichnung.

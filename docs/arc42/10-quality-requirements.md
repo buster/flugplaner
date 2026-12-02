@@ -95,3 +95,10 @@
 41. **Ohne Stopp:** Maximal 0 Stopps zeigt keine Ein-Stopp-Verbindung.
 42. **Leer:** Ohne Verbindungen nennt die Anwendung den Grund.
 43. **Ungueltig:** Gleicher Start/Ziel, ungueltige Stoppzahl und unbekannter Flughafen werden mit HTTP 422 abgelehnt.
+
+## Zusaetzliche Szenarien (Erreichbare Stopover)
+
+44. **Halbweg abgeleitet:** BER-JFK direkt und AKL-JFK als Gegenrichtung machen JFK zu `verbunden (abgeleitet)`.
+45. **Erreichbar:** BER-DXB und AKL-DXB zeigen DXB im Abschnitt `Erreichbare Stopover-Staedte`.
+46. **Freigabe:** DXB wird ueber die Checkbox im Reiseplan gespeichert.
+47. **E2E:** Der Planer legt Plan und Verbindungen an, waehlt DXB und sieht die Freigabe nach dem Speichern.

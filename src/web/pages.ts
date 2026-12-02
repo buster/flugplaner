@@ -383,6 +383,16 @@ export function planDetailPage(plan: TravelPlan, warning?: string, routes: Saved
   return layout(plan.name, content);
 }
 
+function connectionStatusLabel(status: StopoverProposalView['connection']): string {
+  if (status === 'direct') {
+    return 'verbunden';
+  }
+  if (status === 'derived') {
+    return 'verbunden (abgeleitet)';
+  }
+  return 'keine Verbindung im Bestand';
+}
+
 function proposalRows(proposals: StopoverProposalView[]): string {
   return proposals
     .map(
@@ -391,7 +401,7 @@ function proposalRows(proposals: StopoverProposalView[]): string {
       <td data-label="Streckenanteil">${proposal.sharePercent} Prozent</td>
       <td data-label="Umweg">${proposal.detourPercent} Prozent</td>
       <td data-label="Teilstrecken">${proposal.firstLegKm.toFixed(0)} km / ${proposal.secondLegKm.toFixed(0)} km</td>
-      <td data-label="Verbindung">${proposal.connected ? 'verbunden' : 'keine Verbindung im Bestand'}</td>
+      <td data-label="Verbindung">${connectionStatusLabel(proposal.connection)}</td>
     </tr>`,
     )
     .join('');
@@ -414,7 +424,10 @@ export function stopoverPage(params: {
     : '';
   const approvalByCode = new Map(candidate.approvedStopovers.map((stopover) => [stopover.iata, stopover]));
   const proposalCodes = new Set(view.proposals.map((proposal) => proposal.hub.iata));
-  const outsideApprovals = candidate.approvedStopovers.filter((stopover) => !proposalCodes.has(stopover.iata));
+  const reachableCodes = new Set(view.reachable.map((entry) => entry.hub.iata));
+  const outsideApprovals = candidate.approvedStopovers.filter(
+    (stopover) => !proposalCodes.has(stopover.iata) && !reachableCodes.has(stopover.iata),
+  );
   const proposalSection =
     view.proposals.length > 0
       ? html`<table>
@@ -428,11 +441,28 @@ export function stopoverPage(params: {
         <td data-label="Streckenanteil">${proposal.sharePercent} Prozent</td>
         <td data-label="Umweg">${proposal.detourPercent} Prozent</td>
         <td data-label="Teilstrecken">${proposal.firstLegKm.toFixed(0)} km / ${proposal.secondLegKm.toFixed(0)} km</td>
-        <td data-label="Verbindung">${proposal.connected ? 'verbunden' : 'keine Verbindung im Bestand'}</td>
+        <td data-label="Verbindung">${connectionStatusLabel(proposal.connection)}</td>
       </tr>`,
       ).join(''))}
     </tbody>
   </table>`
+      : '';
+  const reachableSection =
+    view.reachable.length > 0
+      ? html`<h2>Erreichbare Stopover-Staedte</h2>
+    <p class="help">Staedte mit einer Verbindung ab ${plan.origin.city} und weiter nach ${candidate.city}. <strong>abgeleitet</strong> bedeutet: Die Teilstrecke ist nur in der Gegenrichtung gespeichert.</p>
+    <table>
+      <thead><tr><th scope="col">Auswahl</th><th scope="col">Stadt</th><th scope="col">1. Leg</th><th scope="col">2. Leg</th><th scope="col">Verbindung</th></tr></thead>
+      <tbody>${raw(view.reachable.map(
+        (entry) => html`<tr>
+        <td><label><input type="checkbox" name="approved" value="${entry.hub.iata}" ${selected.includes(entry.hub.iata) ? raw('checked') : raw('')}> ${entry.hub.city} (${entry.hub.iata})</label></td>
+        <td data-label="Stadt">${entry.hub.city} (${entry.hub.iata})</td>
+        <td data-label="1. Leg">${raw(connectionLegDetails(entry.first))}</td>
+        <td data-label="2. Leg">${raw(connectionLegDetails(entry.second))}</td>
+        <td data-label="Verbindung">${connectionStatusLabel(entry.connection)}</td>
+      </tr>`,
+      ).join(''))}</tbody>
+    </table>`
       : '';
   const fallbackSection =
     view.fallback.length > 0
@@ -459,10 +489,11 @@ export function stopoverPage(params: {
   </table>`
       : '';
   const content = html`<h1>Stopovers fuer ${candidate.city}</h1>
-  <p class="lead">Reiseplan ${plan.name}, Startort ${plan.origin.city}. Streckenmitte-Korridor ${plan.corridorMinShare} bis ${plan.corridorMaxShare} Prozent, Umweg hoechstens ${plan.maxDetourPercent} Prozent.</p>
+  <p class="lead">Reiseplan ${plan.name}, Startort ${plan.origin.city}. Streckenmitte-Korridor ${plan.corridorMinShare} bis ${plan.corridorMaxShare} Prozent, Umweg hoechstens ${plan.maxDetourPercent} Prozent. Zusaetzlich erscheinen erreichbare Staedte aus dem Verbindungsbestand.</p>
   ${raw(errorNotice)}
   ${raw(messageNotice)}
   <form method="post" action="/plans/${plan.id}/stopovers/${candidate.iata}">
+    ${raw(reachableSection)}
     ${raw(proposalSection)}
     ${raw(fallbackSection)}
     ${raw(outsideSection)}
