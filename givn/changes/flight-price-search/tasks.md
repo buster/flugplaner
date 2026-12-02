@@ -25,7 +25,7 @@ Owning use case: `givn/specs/search-flight-prices/usecase.md`.
   - [x] COMMIT: 472df98 -- Batch: flight-price-search
 - [x] **Anbieterantworten werden gelesen**
   - Design constraints: injizierte Fetch-Antworten fuer SerpApi und Ignav; Preis und Segmente.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: flight-price-search-adapters
+  - [x] COMMIT: 0429e9d -- Batch: flight-price-search-adapters
 - [x] **Preise fuer eine Zwei-Stopp-Route suchen** (E2E)
   - Design constraints: Verbindungssuche, Preisseite, Formular, Ergebnisse je Leg und Gesamtsumme.
   - [x] COMMIT: 472df98 -- Batch: flight-price-search
