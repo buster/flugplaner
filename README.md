@@ -68,7 +68,7 @@ The application has five screens:
 | Quota settings | `/settings/quota` |
 | Automatic segment search | `/plans/:id/search` |
 
-Create a plan with name, origin, date range, family size and destination candidates. The plan detail then links to the halfway stopover proposals for each candidate, showing great-circle share, detour and both leg distances. Approve or deselect cities; manual additions outside the configured corridor are marked.
+Create a plan with name, origin, date range, family size and destination candidates. The plan detail then links to the halfway stopover proposals for each candidate, showing great-circle share, detour, both leg distances and whether active flight segments exist for both legs (`verbunden` or `keine Verbindung im Bestand`). Approve or deselect cities; manual additions outside the configured corridor are marked.
 
 Validation messages are returned with HTTP 422 and leave the stored plan unchanged. Saved plans survive a restart.
 
