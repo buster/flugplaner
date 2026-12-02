@@ -1,5 +1,6 @@
 import type {
   Airport,
+  AirportConnection,
   FlightSegment,
   FlightSegmentDraft,
   SavedRoute,
@@ -107,7 +108,7 @@ function layout(title: string, body: string): string {
 <style>${raw(STYLES)}</style>
 </head>
 <body>
-<header><nav><a href="/">Flugplaner</a> <a href="/weekly-schedules">Wochenflugplaene</a> <a href="/segments">Flugsegmente</a> <a href="/settings/quota">Kontingent</a></nav></header>
+<header><nav><a href="/">Flugplaner</a> <a href="/weekly-schedules">Wochenflugplaene</a> <a href="/segments">Flugsegmente</a> <a href="/connections">Verbindungen</a> <a href="/settings/quota">Kontingent</a></nav></header>
 <main>
 ${raw(body)}
 </main>
@@ -959,5 +960,54 @@ export function searchPage(
     <div class="actions"><button class="primary" type="submit">Segmente suchen</button></div>
   </form>
   <p><a href="/segments">Zum Segmentbestand</a></p>`,
+  );
+}
+
+export function connectionsPage(params: {
+  connections: AirportConnection[];
+  text: string;
+  report?: { created: number; reactivated: number; skipped: number; errors: string[] };
+  error?: string;
+}): string {
+  const errorNotice = params.error
+    ? html`<div class="notice error" role="alert"><strong>Fehler:</strong> ${params.error}</div>`
+    : '';
+  const reportNotice = params.report
+    ? html`<div class="notice" role="status"><strong>Bericht:</strong> ${params.report.created} neu, ${params.report.reactivated} reaktiviert, ${params.report.skipped} uebersprungen.${params.report.errors.length > 0 ? html` Fehler: ${params.report.errors.join('; ')}` : raw('')}</div>`
+    : '';
+  const rows = params.connections
+    .map(
+      (connection) => html`<tr>
+      <td data-label="Strecke">${connection.origin.city} (${connection.origin.iata}) nach ${connection.destination.city} (${connection.destination.iata})</td>
+      <td data-label="Airline">${connection.airline || '-'}</td>
+      <td data-label="Archivieren"><label><input type="checkbox" name="archive" value="${connection.id}"> archivieren</label></td>
+    </tr>`,
+    )
+    .join('');
+  const list =
+    params.connections.length === 0
+      ? html`<p class="muted">Noch keine Flugverbindung erfasst.</p>`
+      : html`<form method="post" action="/connections/archive">
+    <table>
+      <caption>Erfasste Flugverbindungen</caption>
+      <thead><tr><th scope="col">Strecke</th><th scope="col">Airline</th><th scope="col"></th></tr></thead>
+      <tbody>${raw(rows)}</tbody>
+    </table>
+    <div class="actions"><button class="secondary" type="submit">Auswahl archivieren</button></div>
+  </form>`;
+  return layout(
+    'Flugverbindungen',
+    html`<h1>Flugverbindungen</h1>
+  <p class="lead">Direkte Strecken zwischen zwei Flughaefen, ohne Datum, Wochentag oder Preis. Eine Verbindung pro Zeile, z. B. <code>BER-DOH; Qatar Airways</code>.</p>
+  ${raw(errorNotice)}
+  ${raw(reportNotice)}
+  ${raw(list)}
+  <h2>Verbindungen eingeben</h2>
+  <form method="post" action="/connections">
+    <div class="field"><label for="connections">Verbindungen</label>
+      <textarea id="connections" name="connections" rows="6">${params.text}</textarea>
+      <span class="help">Formate: <code>BER-DOH</code>, <code>BER -&gt; DOH</code>, <code>BER-DOH; Qatar Airways</code>. Eine Zeile pro Verbindung.</span></div>
+    <div class="actions"><button class="primary" type="submit">Verbindungen speichern</button></div>
+  </form>`,
   );
 }

@@ -77,21 +77,24 @@ export class StopoverSelector implements StopoverSelection {
       maxDetourPercent: plan.maxDetourPercent,
     };
     const segments = await this.inventory.listSegments();
+    const schedules = await this.inventory.listWeeklySchedules();
+    const connections = await this.inventory.listConnections();
+    const hasLeg = (from: string, to: string): boolean =>
+      segments.some(
+        (segment) => !segment.archived && segment.origin.iata === from && segment.destination.iata === to,
+      ) ||
+      schedules.some(
+        (schedule) =>
+          !schedule.archived && schedule.origin.iata === from && schedule.destination.iata === to,
+      ) ||
+      connections.some(
+        (connection) =>
+          !connection.archived && connection.origin.iata === from && connection.destination.iata === to,
+      );
     const withConnection = (proposal: StopoverProposal): StopoverProposalView => ({
       ...proposal,
       connected:
-        segments.some(
-          (segment) =>
-            !segment.archived &&
-            segment.origin.iata === plan.origin.iata &&
-            segment.destination.iata === proposal.hub.iata,
-        ) &&
-        segments.some(
-          (segment) =>
-            !segment.archived &&
-            segment.origin.iata === proposal.hub.iata &&
-            segment.destination.iata === candidate.iata,
-        ),
+        hasLeg(plan.origin.iata, proposal.hub.iata) && hasLeg(proposal.hub.iata, candidate.iata),
     });
     const proposals = proposalsFor(plan.origin, candidate, this.directory.hubs(), corridor).map(withConnection);
     const fallback =

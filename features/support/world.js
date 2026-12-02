@@ -11,6 +11,7 @@ import { StaticHubDirectory } from '../../dist/adapters/static-hub-directory.js'
 import { FlightSegmentRecorder, WeeklySchedulePlanner } from '../../dist/app/flight-inventory-services.js';
 import { SavedRouteOrganizer } from '../../dist/app/saved-route-organizer.js';
 import { FlightSearchService } from '../../dist/app/flight-search-service.js';
+import { AirportConnectionService } from '../../dist/app/airport-connection-service.js';
 import { StopoverSelector } from '../../dist/app/stopover-selector.js';
 import { RouteComparer } from '../../dist/domain/route-comparison.js';
 import { TravelPlanner } from '../../dist/app/travel-planner.js';
@@ -84,6 +85,7 @@ export class FlugplanerWorld {
     const searchStateStore = new FileSearchStateStore(this.dataDir);
     await searchStateStore.init();
     this.searchState = searchStateStore;
+    this.connections = new AirportConnectionService(inventory, this.directory);
     this.search = new FlightSearchService(
       searchStateStore,
       inventory,

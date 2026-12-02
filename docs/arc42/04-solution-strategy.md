@@ -20,3 +20,5 @@
 - **Anbieter-Zwilling:** Die externe Quelle ist eine Component interface; der deterministische lokale Anbieter bildet sie in Tests und lokalem Betrieb ab. Ein echter HTTP-Anbieter ersetzt nur den Adapter.
 
 - **Verbindungsstatus aus dem Bestand:** Die Stopover-Seite kennzeichnet einen Vorschlag als `verbunden`, wenn beide Teilstrecken (Startort -> Hub, Hub -> Ziel) als aktive Segmente vorliegen. Das ist eine Anzeige, kein Filter; konkrete Flugdaten und Datumspruefung bleiben im `Routenvergleich`.
+
+- **Leichtgewichtige Flugverbindung:** Eine direkte Strecke ohne Datum, Wochentag, Zeit oder Preis wird als eigene Liste erfasst. Ein Zeilenparser akzeptiert `BER-DOH`, `BER -> DOH` und `BER-DOH; Airline`. Der Verbindungsstatus prueft je Leg, ob ein Segment, ein Wochenflugplan oder eine Flugverbindung aktiv ist.

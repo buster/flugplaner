@@ -15,6 +15,7 @@
 10. **Buchung nachhalten:** Den externen Buchungsstatus je Segment bis zur vollstaendig gebuchten Flugroute fortschreiben.
 11. **Abfragekontingent:** Ein monatliches Limit fuer externe Flugdaten-Anfragen festlegen; 0 pausiert.
 12. **Automatische Suche:** Direktfluege fuer eine Teilstrecke unter Kontingentkontrolle uebernehmen.
+13. **Flugverbindungen:** Direkte Strecken zwischen Flughaefen als einfache Liste erfassen; die Stopover-Auswahl nutzt sie fuer den Verbindungsstatus.
 
 Die ausfuehrbare Spezifikation ist `givn/specs/`; fuehrend sind `configure-travel-plan`, `select-halfway-stopovers`, `maintain-weekly-flight-schedule`, `record-flight-segment` und `compare-stopover-routes`.
 

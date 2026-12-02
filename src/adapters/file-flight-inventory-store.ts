@@ -1,6 +1,7 @@
 import { mkdir, open, readFile, rename, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import type {
+  AirportConnection,
   FlightInventoryStore,
   FlightSegment,
   WeeklySchedule,
@@ -10,6 +11,7 @@ interface StoreDocument {
   version: 1;
   weeklySchedules: WeeklySchedule[];
   segments: FlightSegment[];
+  connections: AirportConnection[];
 }
 
 function isStoreDocument(value: unknown): value is StoreDocument {
@@ -43,7 +45,7 @@ export class FileFlightInventoryStore implements FlightInventoryStore {
       text = await readFile(this.filePath, 'utf8');
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
-        this.document = { version: 1, weeklySchedules: [], segments: [] };
+        this.document = { version: 1, weeklySchedules: [], segments: [], connections: [] };
         return this.document;
       }
       throw new Error(`Der Flugbestand ${this.filePath} konnte nicht gelesen werden: ${String(error)}`);
@@ -57,8 +59,8 @@ export class FileFlightInventoryStore implements FlightInventoryStore {
     if (!isStoreDocument(parsed)) {
       throw new Error(`Der Flugbestand ${this.filePath} hat ein unbekanntes Format oder eine unbekannte Version`);
     }
-    this.document = parsed;
-    return parsed;
+    this.document = { ...parsed, connections: parsed.connections ?? [] };
+    return this.document;
   }
 
   private withLock<T>(work: () => Promise<T>): Promise<T> {
@@ -123,6 +125,24 @@ export class FileFlightInventoryStore implements FlightInventoryStore {
   async findSegment(id: string): Promise<FlightSegment | undefined> {
     const document = await this.load();
     return document.segments.find((segment) => segment.id === id);
+  }
+
+  async listConnections(): Promise<AirportConnection[]> {
+    const document = await this.load();
+    return [...document.connections];
+  }
+
+  async saveConnection(connection: AirportConnection): Promise<void> {
+    await this.withLock(async () => {
+      const document = await this.load();
+      const index = document.connections.findIndex((entry) => entry.id === connection.id);
+      if (index >= 0) {
+        document.connections[index] = connection;
+      } else {
+        document.connections.push(connection);
+      }
+      await this.write(document);
+    });
   }
 
   async saveSegment(segment: FlightSegment): Promise<void> {

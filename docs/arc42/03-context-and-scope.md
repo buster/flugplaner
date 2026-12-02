@@ -43,4 +43,5 @@ flowchart LR
 | Suchzustand | JSON-Datei `search-state.json` (Kontingent, Laeufe) | lesend und schreibend |
 | Flugdaten-Anbieter | `FlightDataProvider` mit lokalem deterministischem Zwilling | ausgehend |
 | Stopover-Verbindungsstatus | liest den aktiven Flugbestand beim Anzeigen der Vorschlaege | lesend |
+| Verbindungsliste | HTTP-Formular `/connections`, speichert in `flight-inventory.json` | eingehend |
 | Flugdaten-Quelle | noch nicht angebunden (spaeterer Change) | spaeter ausgehend |

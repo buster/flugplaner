@@ -190,6 +190,11 @@ Then('kennzeichnet die Anwendung Doha als verbunden', function () {
   assert.equal(doha?.connected, true);
 });
 
+Then('kennzeichnet die Anwendung Doha als nicht verbunden', function () {
+  const doha = this.lastView?.proposals.find((proposal) => proposal.hub.iata === 'DOH');
+  assert.equal(doha?.connected, false);
+});
+
 Then('kennzeichnet die Anwendung Dubai als nicht verbunden', function () {
   const dubai = this.lastView?.proposals.find((proposal) => proposal.hub.iata === 'DXB');
   assert.equal(dubai?.connected, false);

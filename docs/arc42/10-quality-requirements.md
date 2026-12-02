@@ -42,3 +42,9 @@
 ## Zusaetzliches Szenario (Verbindungsstatus)
 
 15. **Verbindungsanzeige:** Fuer Bangkok zeigt die Stopover-Seite Doha als `verbunden`, wenn BER-DOH und DOH-BKK aktiv sind; Dubai ohne passende Segmente zeigt `keine Verbindung im Bestand`.
+
+## Zusaetzliche Szenarien (Flugverbindungen)
+
+16. **Listenimport:** Zwei Zeilen erzeugen zwei Verbindungen; der Bericht nennt `2 neu`.
+17. **Teilfehler:** `BER-DOH` und `BER-XXX` speichern Doha und melden `Unbekannter Flughafen: XXX`.
+18. **Statusquelle:** Zwei aktive Flugverbindungen markieren Doha als verbunden; eine archivierte Verbindung nicht.

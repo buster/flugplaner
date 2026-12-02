@@ -150,6 +150,15 @@ export interface FlightSegmentDraft {
   note: string;
 }
 
+export interface AirportConnection {
+  id: string;
+  origin: PlanPoint;
+  destination: PlanPoint;
+  airline: string;
+  note: string;
+  archived: boolean;
+}
+
 export interface FlightInventoryStore {
   listWeeklySchedules(): Promise<WeeklySchedule[]>;
   findWeeklySchedule(id: string): Promise<WeeklySchedule | undefined>;
@@ -157,6 +166,8 @@ export interface FlightInventoryStore {
   listSegments(): Promise<FlightSegment[]>;
   findSegment(id: string): Promise<FlightSegment | undefined>;
   saveSegment(segment: FlightSegment): Promise<void>;
+  listConnections(): Promise<AirportConnection[]>;
+  saveConnection(connection: AirportConnection): Promise<void>;
 }
 
 export interface SegmentBooking {

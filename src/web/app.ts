@@ -6,6 +6,7 @@ import type { FlightSegmentEditing, WeeklyScheduleEditing } from '../app/flight-
 import type { RouteComparison, RouteSort } from '../domain/route-comparison.js';
 import type { BookingTracking, SavedRouteEditing } from '../app/saved-route-organizer.js';
 import type { FlightSegmentSearch, QueryQuotaEditing } from '../app/flight-search-service.js';
+import type { AirportConnectionEditing } from '../app/airport-connection-service.js';
 import { ONE_CITY_WARNING, type StopoverSelection } from '../app/stopover-selector.js';
 import {
   defaultFormValues,
@@ -27,6 +28,7 @@ import {
   savedRoutePage,
   quotaPage,
   searchPage,
+  connectionsPage,
   type PlanFormValues,
 } from './pages.js';
 
@@ -38,6 +40,7 @@ export interface AppDependencies {
   comparer: RouteComparison;
   savedRoutes: SavedRouteEditing & BookingTracking;
   search: QueryQuotaEditing & FlightSegmentSearch;
+  connections: AirportConnectionEditing;
   directory: HubDirectory;
 }
 
@@ -203,7 +206,7 @@ function segmentValuesFromBody(body: FormBody, airports: Airport[]) {
 }
 
 export function createApp(dependencies: AppDependencies): Express {
-  const { editing, selection, weekly, segments, comparer, savedRoutes, search, directory } = dependencies;
+  const { editing, selection, weekly, segments, comparer, savedRoutes, search, connections, directory } = dependencies;
   const airports = directory.all();
   const app = express();
   app.use(express.urlencoded({ extended: true }));
@@ -775,6 +778,35 @@ export function createApp(dependencies: AppDependencies): Express {
         }
         throw error;
       }
+    }),
+  );
+
+
+  app.get(
+    '/connections',
+    handle(async (_request, response) => {
+      const list = await connections.list();
+      response.type('html').send(connectionsPage({ connections: list, text: '' }));
+    }),
+  );
+
+  app.post(
+    '/connections',
+    handle(async (request, response) => {
+      const body = request.body as FormBody;
+      const text = single(body.connections);
+      const report = await connections.importList(text);
+      const list = await connections.list();
+      response.type('html').send(connectionsPage({ connections: list, text, report }));
+    }),
+  );
+
+  app.post(
+    '/connections/archive',
+    handle(async (request, response) => {
+      const ids = many((request.body as FormBody).archive);
+      await connections.archive(ids);
+      response.redirect(303, '/connections');
     }),
   );
 

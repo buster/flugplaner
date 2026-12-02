@@ -40,6 +40,7 @@ flowchart TB
 | `FileSavedRouteStore` | Routenbestand atomar laden und speichern | `SavedRouteStore` |
 | `FlightSearchService` | Kontingent verwalten, Suchen ausfuehren, Segmente uebernehmen | `QueryQuotaEditing`, `FlightSegmentSearch` |
 | `FileSearchStateStore` | Kontingent und Suchlaeufe atomar speichern | `SearchStateStore` |
+| `AirportConnectionService` | Verbindungsliste parsen, speichern, archivieren | `AirportConnectionEditing` |
 | `DeterministicFlightDataProvider` | Lokaler Zwilling der Flugdaten-Quelle | `FlightDataProvider` |
 | `main.ts` | Konfiguration lesen, Implementierungen verdrahten, Server starten | Prozesseinstieg |
 
@@ -47,7 +48,7 @@ flowchart TB
 
 ```
 src/
-  domain/       travel-plan.ts, stopover.ts, flight-inventory.ts, route-comparison.ts, saved-routes.ts, flight-search.ts, errors.ts
+  domain/       travel-plan.ts, stopover.ts, flight-inventory.ts, route-comparison.ts, saved-routes.ts, flight-search.ts, airport-connections.ts, errors.ts
   app/          travel-planner.ts, stopover-selector.ts, flight-inventory-services.ts
   adapters/     file-travel-plan-store.ts, file-flight-inventory-store.ts, file-saved-route-store.ts, file-search-state-store.ts, deterministic-flight-data-provider.ts, static-hub-directory.ts
   web/          app.ts, pages.ts, html.ts

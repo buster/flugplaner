@@ -171,3 +171,20 @@ sequenceDiagram
     S-->>W: Vorschlaege mit connected-Flag
     W-->>U: Tabelle mit Verbindungsspalte
 ```
+
+## Flugverbindungen als Liste erfassen
+
+```mermaid
+sequenceDiagram
+    actor U as Urlaubsplaner
+    participant W as WebApp
+    participant C as AirportConnectionService
+    participant S as FileFlightInventoryStore
+
+    U->>W: POST /connections (Textarea)
+    W->>C: importList(text)
+    C->>C: Zeilen parsen, Flughaefen pruefen, Duplikate erkennen
+    C->>S: neue oder reaktivierte Verbindungen speichern
+    C-->>W: Bericht (neu, reaktiviert, uebersprungen, Fehler)
+    W-->>U: Liste und Bericht
+```

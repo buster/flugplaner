@@ -58,3 +58,7 @@ Das Monatskontingent wird bei Monatswechsel zurueckgesetzt. Der Verbrauch wird v
 ## Verbindungsstatus
 
 `verbunden` bedeutet: ein aktives Segment Startort -> Hub und ein aktives Segment Hub -> Zielkandidat existieren. Archivierte Segmente zaehlen nicht. Die Pruefung ist rein lesend, ohne Datum, Preis oder Rueckrichtung; sie erzeugt keine externen Abfragen.
+
+## Flugverbindungen
+
+Identitaet ist das Flughafenpaar (Start, Ziel), nicht die Airline. Eine Zeile darf eine Airline nach `;` oder `|` tragen. Ungueltige Zeilen werden einzeln gemeldet, gueltige Zeilen derselben Eingabe gespeichert. Archivierte Verbindungen zaehlen nicht fuer den Verbindungsstatus; eine erneute Eingabe reaktiviert sie.

@@ -15,3 +15,5 @@
 | Kontingent umgehbar durch neuen Prozess | `search-state.json` | Ein zweiter Prozess mit anderem Datenverzeichnis hat ein eigenes Kontingent. | Ein Datenverzeichnis pro Instanz; ein Mehrinstanzbetrieb braucht zentrale Kontingentfuehrung. |
 
 | Verbindungsstatus kann veralten | `src/app/stopover-selector.ts` | `verbunden` sagt nichts ueber Datum, Preis oder reale Verfuegbarkeit. | Die Spalte ist eine Bestandsanzeige; der Routenvergleich prueft Datum und Anschluss, die automatische Suche aktualisiert den Bestand. |
+
+| Verbindungsliste ist ein manueller Schnappschuss | `src/domain/airport-connections.ts` | Eine eingetragene Strecke kann spaeter eingestellt sein; die Liste ist keine Live-Routendatenbank. | Die Liste ist explizit als Merkhilfe deklariert; automatische Suche und Segmente liefern die aktuelle operative Sicht. |
