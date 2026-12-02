@@ -82,3 +82,7 @@ Jede AeroDataBox-Route speichert Quelle `aerodatabox`, Saison (Sommer/Winter aus
 ## Wochenmuster-Daten
 
 FIDS-Fluege werden nach Strecke, Airline und Abflugzeit gruppiert. Die Wochentage stammen aus dem lokalen Abflugdatum; Ankunftszeit, Tageswechsel und Dauer werden aus lokalen und UTC-Zeiten berechnet. Ein Muster traegt Quelle `aerodatabox`, Beispielwoche, Saison und `lastSeen`. Der Cache gilt pro Flughafen und Beispielwoche 7 Tage.
+
+## Stopover-Berechnung
+
+Die Berechnung ist rein lesend. Sie kombiniert aktive Muster Start -> Drehkreuz und Drehkreuz -> Ziel, sucht ab dem Startdatum den naechsten passenden Wochentag, addiert den Ankunftstag am Drehkreuz und sucht den naechsten Weiterflug. Liegt die Weiterflugzeit am Ankunftstag vor der Ankunft, wird die Folgewoche genommen. Aufenthaltstage sind die Differenz lokaler Kalendertage; Zeitzonen werden nicht minutengenau gerechnet. Doppelte Datumspaare erscheinen einmal. Die Domain prueft Startdatum, Wochen und Aufenthaltstage und lehnt ungueltige Eingaben mit `ValidationError` ab; der Web-Adapter antwortet mit HTTP 422.

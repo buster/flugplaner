@@ -28,11 +28,13 @@
 - **R4:** Die Aufenthaltstage sind Kalendertage zwischen Ankunft und Weiterflug; nur Werte im Fenster (Standard 1 bis 2) erscheinen.
 - **R5:** Doppelte Datumspaare werden zusammengefasst; die Liste ist nach Hinflugdatum sortiert.
 - **R6:** Ohne Muster oder ohne Treffer nennt die Anwendung den Grund.
+- **R7:** Ein ungueltiges Startdatum, ungueltige Wochen oder ungueltige Aufenthaltstage werden abgelehnt; der Bestand bleibt unveraendert.
 
 ## Examples
 
 - **AKL-DOH-BER:** AKL-DOH Dienstag 18:00, Ankunft Dienstag 23:55; DOH-BER Donnerstag 02:00 -> Aufenthalt 1 Tag, Kandidat.
 - **Zu eng:** Fenster 3 bis 4 Tage -> derselbe Kandidat fehlt.
+- **Ungueltig:** Startdatum `ungueltig` -> Ablehnung mit Hinweis, keine Tabelle.
 
 ## Main flow
 

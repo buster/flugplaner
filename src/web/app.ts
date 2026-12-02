@@ -619,21 +619,6 @@ export function createApp(dependencies: AppDependencies): Express {
         const origin = resolveAirportText(directory, values.originText, 'Startort');
         const hub = resolveAirportText(directory, values.hubText, 'Drehkreuz');
         const destination = resolveAirportText(directory, values.destinationText, 'Ziel');
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(values.startDate) || Number.isNaN(Date.parse(`${values.startDate}T00:00:00Z`))) {
-          throw new ValidationError('invalid-date', 'Bitte ein gueltiges Startdatum angeben');
-        }
-        const weeks = Number(values.weeks);
-        if (!Number.isInteger(weeks) || weeks < 1 || weeks > 52) {
-          throw new ValidationError('invalid-weeks', 'Wochen muessen zwischen 1 und 52 liegen');
-        }
-        const minDays = Number(values.minDays);
-        const maxDays = Number(values.maxDays);
-        if (!Number.isInteger(minDays) || minDays < 0 || !Number.isInteger(maxDays) || maxDays > 30) {
-          throw new ValidationError('invalid-days', 'Aufenthaltstage muessen zwischen 0 und 30 liegen');
-        }
-        if (minDays > maxDays) {
-          throw new ValidationError('invalid-window', 'Min. Aufenthaltstage duerfen nicht groesser als Max. Aufenthaltstage sein');
-        }
         const schedules = await weekly.list();
         const result = planStopoverPatterns({
           schedules,
@@ -641,9 +626,9 @@ export function createApp(dependencies: AppDependencies): Express {
           hub,
           destination,
           startDate: values.startDate,
-          weeks,
-          minDays,
-          maxDays,
+          weeks: Number(values.weeks),
+          minDays: Number(values.minDays),
+          maxDays: Number(values.maxDays),
         });
         response.type('html').send(stopoverPatternsPage({ values, result }));
       } catch (error) {

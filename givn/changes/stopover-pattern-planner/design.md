@@ -20,6 +20,7 @@ planStopoverPatterns({ schedules, origin, hub, destination, startDate, weeks, mi
   - `stayDays = calendar date difference` between arrival and inbound departure.
   - Keep 1..max; dedupe by date pair; sort by outbound date.
 - Local dates only; no timezone arithmetic. Documented approximation.
+- Validation in the domain: start date `YYYY-MM-DD`, weeks 1..52, days 0..30, min <= max; invalid input throws `ValidationError` and the web adapter returns 422.
 
 ## UI
 
@@ -27,7 +28,7 @@ planStopoverPatterns({ schedules, origin, hub, destination, startDate, weeks, mi
 
 ## Tests
 
-- Component: synthetic weekly schedules; candidate 16.02/18.02 with 2 days; 3-4 day window yields none.
+- Component: synthetic weekly schedules; candidate 16.02/18.02 with 2 days; 3-4 day window yields none; missing patterns and duplicate date pairs; invalid input via HTTP returns 422.
 - E2E: seed AKL-DOH Tue/Fri and DOH-BER Thu through the weekly import UI (fixture provider), then calculate; assert the candidate.
 - Fixture provider must filter by origin airport; add DOH-BER Thursday flight to `e2e/fixtures/fids-akl.json` (origin DOH).
 

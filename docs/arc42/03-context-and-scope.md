@@ -2,7 +2,7 @@
 
 ## Business context
 
-Der Familien-Stopover-Planer plant eine Fernreise mit mehrtaegigen Zwischenstopps. Die Anwendung speichert den `Reiseplan`, berechnet Halbweg-Drehkreuze und gibt Stopover-Staedte frei. Externe Flugdaten und Buchung sind noch nicht angebunden; sie erscheinen in spaeteren Changes.
+Der Familien-Stopover-Planer plant eine Fernreise mit mehrtaegigen Zwischenstopps. Die Anwendung speichert den `Reiseplan`, berechnet Halbweg-Drehkreuze und gibt Stopover-Staedte frei. AeroDataBox liefert Direktziele und Wochenmuster; Preise und Buchung sind nicht angebunden.
 
 ```mermaid
 flowchart LR
@@ -50,4 +50,5 @@ flowchart LR
 | AeroDataBox | HTTPS RapidAPI, `/airports/iata/{code}/stats/routes/daily/{date}` | eingehend |
 | Netzwerkseite | `/network`, Import und Anzeige der Direktziele | eingehend |
 | FIDS | AeroDataBox `/flights/airports/iata/{code}/{from}/{to}`, 12h-Fenster | eingehend |
+| Stopover-Daten | HTTP GET/POST `/stopover-patterns`, liest aktive Wochenmuster, schreibt nichts | eingehend |
 | Flugdaten-Quelle | noch nicht angebunden (spaeterer Change) | spaeter ausgehend |

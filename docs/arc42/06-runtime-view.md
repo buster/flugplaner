@@ -287,3 +287,21 @@ sequenceDiagram
     I->>S: Wochenmuster upserten
     I-->>W: Bericht und Liste
 ```
+
+## Stopover-Daten berechnen
+
+```mermaid
+sequenceDiagram
+    actor U as Urlaubsplaner
+    participant W as WebApp
+    participant D as planStopoverPatterns
+    participant S as FileFlightInventoryStore
+
+    U->>W: POST /stopover-patterns
+    W->>S: aktive Wochenmuster lesen
+    S-->>W: Wochenmuster
+    W->>D: planStopoverPatterns(route, start, fenster)
+    D->>D: Muster kombinieren, Aufenthaltstage filtern
+    D-->>W: Kandidaten oder Hinweis
+    W-->>U: sortierte Tabelle
+```

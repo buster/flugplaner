@@ -28,3 +28,5 @@
 | AeroDataBox-Abdeckung und Free-Tier | `route-network-importer.ts` | Nicht jeder Flughafen hat Routendaten; der Free-Tier ist begrenzt. | Der Import meldet leere Antworten und Fehler; das Kontingent begrenzt die Kosten. |
 
 | FIDS-Verfuegbarkeit und 14 Calls | `weekly-pattern-importer.ts` | Eine Woche kostet 14 Units; FIDS-Daten fehlen fuer manche Zeitraeume. | Cache pro Woche, Kontingent vor dem Import, Fehlerbericht; leere Wochen werden gemeldet. |
+
+| Stopover rechnet in lokalen Kalendertagen | `src/domain/stopover-patterns.ts` | Die Aufenthaltsdauer ignoriert Zeitzonen und minutengenaue Umsteigezeiten. | Die Anzeige nennt Kalendertage und die Musterzeiten; eine minutengenaue Pruefung bleibt dem Routenvergleich und der Buchung vorbehalten. |

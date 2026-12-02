@@ -1,4 +1,5 @@
 import type { Weekday, WeeklySchedule } from './types.js';
+import { ValidationError } from './errors.js';
 
 const WEEKDAYS: Weekday[] = ['SO', 'MO', 'DI', 'MI', 'DO', 'FR', 'SA'];
 
@@ -38,9 +39,6 @@ function weekdayIndex(weekday: string): number {
 
 function nextWeekday(date: string, weekday: string): string {
   const target = weekdayIndex(weekday);
-  if (target < 0) {
-    return date;
-  }
   const time = Date.parse(`${date}T00:00:00Z`);
   const current = new Date(time).getUTCDay();
   const delta = (target - current + 7) % 7;
@@ -48,6 +46,29 @@ function nextWeekday(date: string, weekday: string): string {
 }
 
 export function planStopoverPatterns(query: StopoverPatternQuery): StopoverPatternResult {
+  if (
+    !/^\d{4}-\d{2}-\d{2}$/.test(query.startDate) ||
+    Number.isNaN(Date.parse(`${query.startDate}T00:00:00Z`))
+  ) {
+    throw new ValidationError('invalid-date', 'Bitte ein gueltiges Startdatum angeben');
+  }
+  if (!Number.isInteger(query.weeks) || query.weeks < 1 || query.weeks > 52) {
+    throw new ValidationError('invalid-weeks', 'Wochen muessen zwischen 1 und 52 liegen');
+  }
+  if (
+    !Number.isInteger(query.minDays) ||
+    query.minDays < 0 ||
+    !Number.isInteger(query.maxDays) ||
+    query.maxDays > 30
+  ) {
+    throw new ValidationError('invalid-days', 'Aufenthaltstage muessen zwischen 0 und 30 liegen');
+  }
+  if (query.minDays > query.maxDays) {
+    throw new ValidationError(
+      'invalid-window',
+      'Min. Aufenthaltstage duerfen nicht groesser als Max. Aufenthaltstage sein',
+    );
+  }
   const outboundPatterns = query.schedules.filter(
     (schedule) =>
       !schedule.archived &&

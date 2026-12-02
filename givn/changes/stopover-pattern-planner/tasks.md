@@ -25,7 +25,21 @@ Owning use case: `givn/specs/plan-stopover-patterns/usecase.md`.
   - Design constraints: Formular auf `/stopover-patterns`, Muster per Wochenmuster-Import anlegen, Kandidat in der Tabelle.
   - [x] COMMIT: f096dd6 -- Batch: stopover-ui
 
+## Batch 3: Randfaelle und Eingabepruefung (`plan-stopover-patterns`)
+
+- [x] **Fehlende Muster nennen den Grund**
+  - Design constraints: leere Musterliste liefert `Keine Wochenmuster fuer Start, Drehkreuz und Ziel`.
+  - [x] COMMIT: IMPLEMENTATION -- Batch: stopover-edge-cases
+
+- [x] **Doppelte Datumspaare werden zusammengefasst**
+  - Design constraints: zwei Muster mit demselben Datumspaar ergeben genau einen Kandidaten.
+  - [x] COMMIT: IMPLEMENTATION -- Batch: stopover-edge-cases
+
+- [x] **Ungueltige Eingaben werden abgelehnt**
+  - Design constraints: Domain-Validierung fuer Startdatum, Wochen und Aufenthaltstage; HTTP 422 mit Hinweis.
+  - [x] COMMIT: IMPLEMENTATION -- Batch: stopover-edge-cases
+
 ## Result
 
-- `verify.command`: 2 non-E2E scenarios, 2 passed.
+- `verify.command`: 5 non-E2E scenarios, 5 passed.
 - `verify.e2e_command`: 1 E2E scenario, 1 passed.

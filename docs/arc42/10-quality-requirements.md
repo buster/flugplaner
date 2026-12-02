@@ -76,3 +76,13 @@
 29. **14 Fenster:** Ein Import fuer Auckland fragt genau 14 FIDS-Fenster ab.
 30. **Gruppierung:** AKL-DOH erscheint mit Dienstag und Freitag um 18:00 als ein Muster.
 31. **Cache und Kontingent:** Ein frischer Import verbraucht 0; bei 13 Anfragen wird nichts abgerufen.
+
+## Zusaetzliche Szenarien (Stopover-Daten)
+
+32. **Kandidat:** AKL-DOH Dienstag und DOH-BER Donnerstag ergeben 16.02.2027 bis 18.02.2027 mit 2 Aufenthaltstagen.
+33. **Fenster:** Ein Fenster von 3 bis 4 Tagen filtert denselben Kandidaten aus und meldet den Grund.
+34. **E2E:** Der Planer legt beide Muster per Import an und liest den Kandidaten in der Tabelle.
+
+35. **Fehlende Muster:** Ohne aktive Muster nennt die Anwendung den Grund und zeigt keine Tabelle.
+36. **Duplikate:** Zwei Muster mit demselben Datumspaar ergeben genau einen Kandidaten.
+37. **Ungueltige Eingaben:** Ungueltiges Startdatum, Wochen oder Aufenthaltstage werden mit HTTP 422 und einem Hinweis abgelehnt.

@@ -33,3 +33,4 @@
 - **Streckennetz-Import:** AeroDataBox liefert Direktziele mit Airlines und durchschnittlichen taeglichen Fluegen. Der Import upsertet `Flugverbindung`en mit Quelle, Saison, Stichtag und `lastSeen`; er verbraucht eine Anfrage aus dem monatlichen Kontingent.
 
 - **Wochenmuster aus FIDS:** 14 Fenster einer Beispielwoche werden zu Wochentagsmustern je Strecke, Airline und Abflugzeit gruppiert und in `Wochenflugplan` upserted. Der Import verbraucht 14 Anfragen und cached pro Flughafen/Woche 7 Tage.
+- **Stopover-Kandidaten:** Zwei aktive Wochenmuster (Start -> Drehkreuz, Drehkreuz -> Ziel) werden kombiniert. Fuer jede Wochentagskombination berechnet die Domain den naechsten Abflug, die Ankunft am Drehkreuz und den naechsten Weiterflug; nur Kalendertage im Aufenthaltsfenster erscheinen.
