@@ -33,7 +33,7 @@ Feature: Verbindungen suchen
     Then meldet die Anwendung fuer die Verbindungssuche "Keine Verbindung mit maximal einem Stopp"
 
   @givn.added
-  Scenario: Ungueltige Eingaben werden abgelehnt
+  Scenario: Ungueltige Verbindungssuche wird abgelehnt
     Given die Verbindung Berlin nach Dubai existiert
     When der Urlaubsplaner Verbindungen mit ungueltigen Eingaben sucht
     Then lehnt die Anwendung jede Verbindungssuche mit einem Hinweis ab

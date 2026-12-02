@@ -33,9 +33,9 @@ Die Seite `Netzwerk` zeigt nur Direktziele eines Flughafens. Fuer die Frage "Wie
 
 `givn spec route` reports no signal.
 
-| Proposed capability | Decision | Rationale |
-|---|---|---|
-| search-connections | NEW in search-connections | new read-only search goal over existing `Flugverbindung` records |
+| Proposed capability | Route's recommendation | Decision | Rationale (if you deviated from route) |
+|---|---|---|---|
+| search-connections | no signal | NEW in search-connections | new read-only search goal over existing `Flugverbindung` records |
 
 ## Out of Scope
 

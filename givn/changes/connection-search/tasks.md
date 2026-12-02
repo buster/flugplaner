@@ -23,7 +23,7 @@ Owning use case: `givn/specs/search-connections/usecase.md`.
 - [x] **Ohne Treffer nennt die Anwendung den Grund**
   - Design constraints: leere Verbindungsliste liefert den Hinweis.
   - [x] COMMIT: 8e8d10d -- Batch: connection-search
-- [x] **Ungueltige Eingaben werden abgelehnt**
+- [x] **Ungueltige Verbindungssuche wird abgelehnt**
   - Design constraints: gleicher Start/Ziel, ungueltige Stoppzahl und unbekannter Flughafen ergeben HTTP 422.
   - [x] COMMIT: 8e8d10d -- Batch: connection-search
 - [x] **Ein-Stopp-Verbindung von Berlin nach Auckland anzeigen** (E2E)
