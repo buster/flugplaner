@@ -1,0 +1,27 @@
+{
+  "schema": 4,
+  "change": "import-log-and-cache",
+  "status": "pending",
+  "candidate_revision": null,
+  "tested_revision": null,
+  "test_levels": {},
+  "coverage": null,
+  "test_level_evidence": {},
+  "coverage_inputs": null,
+  "merge_completed": true,
+  "merged_deltas": [
+    "import-route-network/import-route-network.feature",
+    "view-import-log/view-import-log.feature"
+  ],
+  "merge_in_progress": null,
+  "merge_plan": [
+    "import-route-network/import-route-network.feature",
+    "view-import-log/view-import-log.feature"
+  ],
+  "merge_targets": {
+    "import-route-network/import-route-network.feature": "givn/specs/import-route-network/import-route-network.feature",
+    "view-import-log/view-import-log.feature": "givn/specs/view-import-log/view-import-log.feature"
+  },
+  "started_at_unix": 1796206735,
+  "finished_at_unix": null
+}
