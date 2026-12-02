@@ -1,6 +1,6 @@
 <?xml version="1.0" ?>
 <!DOCTYPE coverage SYSTEM "http://cobertura.sourceforge.net/xml/coverage-04.dtd">
-<coverage lines-valid="8096" lines-covered="6881" line-rate="0.8499" branches-valid="1659" branches-covered="1215" branch-rate="0.7323000000000001" timestamp="1796250235657" complexity="0" version="0.1">
+<coverage lines-valid="8096" lines-covered="6881" line-rate="0.8499" branches-valid="1659" branches-covered="1215" branch-rate="0.7323000000000001" timestamp="1796250363131" complexity="0" version="0.1">
   <sources>
     <source>/home/buster/projects/flugplaner</source>
   </sources>
