@@ -18,5 +18,5 @@ guidance:
   scope: component
   access: working-tree
   outcome: adopt
-  fresh_subagent: false
+  fresh_subagent: true
   default_rebuild: true
