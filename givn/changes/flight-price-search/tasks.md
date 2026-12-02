@@ -13,19 +13,19 @@ Owning use case: `givn/specs/search-flight-prices/usecase.md`.
 
 - [x] **Beide Anbieter liefern Preise je Leg**
   - Design constraints: Fixture-Provider, zwei Legs, Angebote von SerpApi und Ignav, Summe der guenstigsten Legs.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: flight-price-search
+  - [x] COMMIT: 472df98 -- Batch: flight-price-search
 - [x] **Cache verhindert doppelte Anfrage**
   - Design constraints: identische Suche innerhalb 12 Stunden, Anbieter-Aufruf nur einmal.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: flight-price-search
+  - [x] COMMIT: 472df98 -- Batch: flight-price-search
 - [x] **Kontingent blockiert einen Anbieter**
   - Design constraints: SerpApi 0 verfuegbar, Ignav liefert weiter, Hinweis sichtbar.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: flight-price-search
+  - [x] COMMIT: 472df98 -- Batch: flight-price-search
 - [x] **Ungueltige Route wird abgelehnt**
   - Design constraints: Route, Datum, Passagiere, Gepaeck und Anbieter validieren.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: flight-price-search
+  - [x] COMMIT: 472df98 -- Batch: flight-price-search
 - [x] **Preise fuer eine Zwei-Stopp-Route suchen** (E2E)
   - Design constraints: Verbindungssuche, Preisseite, Formular, Ergebnisse je Leg und Gesamtsumme.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: flight-price-search
+  - [x] COMMIT: 472df98 -- Batch: flight-price-search
 
 ## Result
 
