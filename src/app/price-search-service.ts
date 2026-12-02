@@ -73,6 +73,58 @@ export class PriceSearchService {
     };
   }
 
+  async cachedSearch(input: PriceSearchInput): Promise<PriceSearchResult> {
+    validatePriceSearchInput(input);
+    const state = await this.stateStore.load();
+    if (this.ensurePeriod(state)) {
+      await this.stateStore.save(state);
+    }
+    const legs: PriceLegResult[] = [];
+    let cachedCount = 0;
+    let observedAt: string | undefined;
+    for (const leg of input.legs) {
+      const offers: PriceOffer[] = [];
+      const errors: string[] = [];
+      let cachedProviders = 0;
+      for (const id of input.providers) {
+        const provider = this.provider(id);
+        if (!provider) {
+          continue;
+        }
+        const entry = state.cache[cacheKey(id, leg, input)];
+        const fresh =
+          entry && Date.now() - Date.parse(entry.fetchedAt) < this.options.cacheHours * 3_600_000;
+        if (entry && fresh) {
+          offers.push(...entry.offers);
+          cachedProviders += 1;
+          if (!observedAt || entry.fetchedAt > observedAt) {
+            observedAt = entry.fetchedAt;
+          }
+        } else {
+          errors.push(`${provider.label}: Noch keine Preise geladen`);
+        }
+      }
+      offers.sort((a, b) => a.priceAmount - b.priceAmount);
+      if (cachedProviders > 0) {
+        cachedCount += 1;
+      }
+      legs.push({ leg, offers, errors, cached: cachedProviders > 0 });
+    }
+    return {
+      legs,
+      total: cheapestTotal(legs),
+      currency: input.currency,
+      cachedCount,
+      requestedCount: 0,
+      quota: {
+        serpapi: this.quotaFor(state, 'serpapi'),
+        ignav: this.quotaFor(state, 'ignav'),
+      },
+      errors: [],
+      ...(observedAt ? { observedAt } : {}),
+    };
+  }
+
   async search(input: PriceSearchInput): Promise<PriceSearchResult> {
     validatePriceSearchInput(input);
     const state = await this.stateStore.load();

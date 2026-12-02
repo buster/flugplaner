@@ -64,6 +64,7 @@ export interface PriceSearchResult {
   requestedCount: number;
   quota: Record<PriceProviderId, PriceQuotaStatus>;
   errors: string[];
+  observedAt?: string;
 }
 
 export interface PriceProviderCapabilities {

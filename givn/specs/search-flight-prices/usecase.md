@@ -35,6 +35,7 @@
 - **R9:** Faellt ein Anbieter aus, bleiben die Ergebnisse des anderen Anbieters sichtbar; der Fehler wird genannt.
 - **R10:** Eine ungueltige Route, ein ungueltiges Datum oder ungueltige Passagier-/Gepaeckzahlen werden abgelehnt.
 - **R11:** Buchungslinks sind nicht Teil dieses Changes.
+- **R12:** Die Planseite zeigt fuer jede freigegebene Hin-/Rueck-Kombination die Summe aus dem Cache, den Preisstand und das beste bekannte Angebot. Unvollstaendige Kombinationen nennen die fehlenden Legs.
 
 ## Examples
 

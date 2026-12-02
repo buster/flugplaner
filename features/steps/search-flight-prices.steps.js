@@ -5,6 +5,7 @@ import { currentMonth } from '../../dist/domain/flight-search.js';
 import { SerpApiPriceProvider } from '../../dist/adapters/serpapi-price-provider.js';
 import { IgnavPriceProvider } from '../../dist/adapters/ignav-price-provider.js';
 import { createApp } from '../../dist/web/app.js';
+import { planPriceOptions } from '../../dist/domain/plan-price-options.js';
 
 function twoLegInput(overrides = {}) {
   return {
@@ -300,3 +301,30 @@ Then('gibt es ein Angebot mit {int} Verbindung im Leg', function (stops) {
     this.priceResult.legs.some((leg) => leg.offers.some((offer) => offer.stops === stops)),
   );
 });
+
+Given(
+  'eine zwischengespeicherte Preissuche fuer Beijing hin und Dubai zurueck existiert',
+  async function () {
+    const plan = await this.editing.get(this.currentPlanId);
+    const candidate = plan.candidates.find((entry) => entry.iata === 'AKL');
+    assert.ok(candidate);
+    const option = planPriceOptions(plan, candidate).find(
+      (entry) => entry.outbound.iata === 'PEK' && entry.returning.iata === 'DXB',
+    );
+    assert.ok(option);
+    this.cachedPriceResult = await this.priceSearch.search(option.input);
+  },
+);
+
+Then(
+  'zeigt die Planseite das beste bekannte Angebot mit Summe und Preisstand',
+  function () {
+    assert.equal(this.planPage?.status, 200);
+    const text = this.planPage.text;
+    assert.ok(text.includes('bestes bekanntes Angebot'));
+    assert.notEqual(this.cachedPriceResult?.total, null);
+    const total = this.cachedPriceResult.total;
+    assert.ok(text.includes(`${total.toFixed(2)} EUR`));
+    assert.ok(text.includes('Preisstand'));
+  },
+);

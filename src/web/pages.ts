@@ -13,6 +13,7 @@ import { airportDisplay, airportLabel } from './airports.js';
 import type { StopoverProposal } from '../domain/stopover.js';
 import type { StopoverPatternResult } from '../domain/stopover-patterns.js';
 import type { ConnectionLeg, ConnectionSearchResult } from '../domain/connection-search.js';
+import { planPriceOptions } from '../domain/plan-price-options.js';
 import type {
   CabinClass,
   PriceLeg,
@@ -349,73 +350,56 @@ export function planFormPage(params: {
 }
 
 
-function shiftDate(iso: string, days: number): string {
-  const time = Date.parse(`${iso}T00:00:00Z`) + days * 86_400_000;
-  return new Date(time).toISOString().slice(0, 10);
-}
-
 function planPriceSearchLinks(
   plan: TravelPlan,
   candidate: TravelPlan['candidates'][number],
+  priceSummaries: Record<string, PriceSearchResult> = {},
 ): string {
-  if (plan.maxStopoversPerDirection < 1 || candidate.approvedStopovers.length === 0) {
-    return '';
+  const options = planPriceOptions(plan, candidate);
+  if (options.length === 0) {
+    return plan.maxStopoversPerDirection < 1
+      ? ''
+      : html`<p class="help">Fuer Hin- und Rueckrichtung sind mindestens zwei verschiedene Stopover-Staedte erforderlich.</p>`;
   }
-  const windowDays =
-    Math.round(
-      (Date.parse(`${plan.latestReturn}T00:00:00Z`) -
-        Date.parse(`${plan.earliestDeparture}T00:00:00Z`)) /
-        86_400_000,
-    ) + 1;
-  const minTripDays = plan.minTripDays ?? 15;
-  const maxTripDays = plan.maxTripDays ?? 25;
-  const tripDays = Math.min(maxTripDays, windowDays, Math.max(minTripDays, 20));
-  const outboundDate = plan.earliestDeparture;
-  const outboundHubDate = shiftDate(outboundDate, 2);
-  const returnStart = shiftDate(outboundDate, Math.max(2, tripDays - 3));
-  const returnEnd = shiftDate(outboundDate, Math.max(3, tripDays - 1));
-  const rows: string[] = [];
-  for (const outbound of candidate.approvedStopovers) {
-    for (const returning of candidate.approvedStopovers) {
-      if (plan.distinctReturnStopover && outbound.iata === returning.iata) {
-        continue;
-      }
-      const legs = [
-        `${plan.origin.iata}-${outbound.iata}`,
-        `${outbound.iata}-${candidate.iata}`,
-        `${candidate.iata}-${returning.iata}`,
-        `${returning.iata}-${plan.origin.iata}`,
-      ].join(',');
-      const query = new URLSearchParams({
-        legs,
-        adults: String(plan.travelers),
-        maxStopsPerLeg: '0',
-        providers: 'both',
-      });
-      for (const date of [outboundDate, outboundHubDate, returnStart, returnEnd]) {
-        query.append('date', date);
-      }
-      rows.push(
-        html`<tr>
-        <td data-label="Hin">${outbound.city} (${outbound.iata})</td>
-        <td data-label="Zurueck">${returning.city} (${returning.iata})</td>
-        <td data-label="Preise"><a href="/price-search?${query.toString()}">Preise suchen</a></td>
-      </tr>`,
-      );
-    }
-  }
-  if (rows.length === 0) {
-    return html`<p class="help">Fuer Hin- und Rueckrichtung sind mindestens zwei verschiedene Stopover-Staedte erforderlich.</p>`;
-  }
+  const complete = options
+    .filter((option) => priceSummaries[option.key]?.total != null)
+    .sort(
+      (a, b) =>
+        (priceSummaries[a.key]?.total ?? Number.POSITIVE_INFINITY) -
+        (priceSummaries[b.key]?.total ?? Number.POSITIVE_INFINITY),
+    );
+  const bestKey = complete[0]?.key;
+  const rows = options.map((option) => {
+    const summary = priceSummaries[option.key];
+    const missing =
+      summary?.legs
+        .filter((leg) => leg.offers.length === 0)
+        .map((leg) => `${leg.leg.originIata}-${leg.leg.destinationIata}`) ?? [];
+    const total = summary?.total;
+    return html`<tr>
+      <td data-label="Hin">${option.outbound.city} (${option.outbound.iata})</td>
+      <td data-label="Zurueck">${option.returning.city} (${option.returning.iata})</td>
+      <td data-label="Summe">${raw(total != null ? html`<strong>${priceFormat(total, summary?.currency ?? 'EUR')}</strong>${bestKey === option.key ? raw(html` <span class="tag direct">bestes bekanntes Angebot</span>`) : raw('')}` : html`<span class="muted">keine vollstaendige Summe</span>`)}</td>
+      <td data-label="Preisstand">${summary?.observedAt ? formatDate(summary.observedAt.slice(0, 10)) : '-'}</td>
+      <td data-label="Details">${raw(missing.length > 0 ? html`<span class="help">Fehlt: ${missing.join(', ')}</span>` : summary ? html`<span class="help">Alle Legs aus dem Cache</span>` : html`<span class="help">Noch nicht gesucht</span>`)}</td>
+      <td data-label="Aktion"><a href="${option.href}">Preise suchen</a></td>
+    </tr>`;
+  });
+  const hasCached = options.some((option) => priceSummaries[option.key]?.observedAt);
   return html`<h3>Preise fuer Stopover-Routen</h3>
-  <p class="help">Hin- und Rueckrichtung als getrennte One-Way-Legs, ${plan.travelers} Personen, nonstop Teilstrecken und 2 Tage Stopover. Die Daten sind Vorschlaege und im Formular aenderbar.</p>
+  <p class="help">Hin- und Rueckrichtung als getrennte One-Way-Legs, ${plan.travelers} Personen, nonstop Teilstrecken und 2 Tage Stopover. ${hasCached ? 'Die Summen stammen aus dem 12-Stunden-Cache; das beste bekannte Angebot ist markiert.' : 'Noch keine Preise geladen.'}</p>
   <table>
-    <thead><tr><th scope="col">Hin</th><th scope="col">Zurueck</th><th scope="col">Preise</th></tr></thead>
+    <thead><tr><th scope="col">Hin</th><th scope="col">Zurueck</th><th scope="col">Summe</th><th scope="col">Preisstand</th><th scope="col">Details</th><th scope="col">Aktion</th></tr></thead>
     <tbody>${raw(rows.join(''))}</tbody>
   </table>`;
 }
 
-export function planDetailPage(plan: TravelPlan, warning?: string, routes: SavedRoute[] = []): string {
+export function planDetailPage(
+  plan: TravelPlan,
+  warning?: string,
+  routes: SavedRoute[] = [],
+  priceSummaries: Record<string, PriceSearchResult> = {},
+): string {
   const warningNotice = warning
     ? html`<div class="notice" role="status"><strong>Hinweis:</strong> ${warning}</div>`
     : '';
@@ -430,7 +414,7 @@ export function planDetailPage(plan: TravelPlan, warning?: string, routes: Saved
       return html`<div class="card">
         <h2>${candidate.city} (${candidate.iata})</h2>
         ${raw(approvals)}
-        ${raw(planPriceSearchLinks(plan, candidate))}
+        ${raw(planPriceSearchLinks(plan, candidate, priceSummaries))}
         <p><a href="/plans/${plan.id}/stopovers/${candidate.iata}">Stopovers waehlen</a></p>
       </div>`;
     })

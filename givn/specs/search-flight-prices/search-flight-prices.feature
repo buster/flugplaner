@@ -57,3 +57,10 @@ Feature: Flugpreise suchen
     Given ein Reiseplan mit drei freigegebenen Stopover-Staedten existiert
     When der Urlaubsplaner die Planseite oeffnet
     Then zeigt die Planseite sechs Preislinks mit drei Personen und vier Legs
+
+  @search-flight-prices
+  Scenario: Planseite zeigt das beste bekannte Angebot
+    Given ein Reiseplan mit drei freigegebenen Stopover-Staedten existiert
+    And eine zwischengespeicherte Preissuche fuer Beijing hin und Dubai zurueck existiert
+    When der Urlaubsplaner die Planseite oeffnet
+    Then zeigt die Planseite das beste bekannte Angebot mit Summe und Preisstand

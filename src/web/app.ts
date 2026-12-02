@@ -14,7 +14,8 @@ import type { WeeklyPatternImporter } from '../app/weekly-pattern-importer.js';
 import type { PriceSearchService } from '../app/price-search-service.js';
 import { planStopoverPatterns } from '../domain/stopover-patterns.js';
 import { searchConnections } from '../domain/connection-search.js';
-import { parseLegsParam, type PriceLeg, type PriceProviderId, type PriceSearchInput } from '../domain/price-search.js';
+import { parseLegsParam, type PriceLeg, type PriceProviderId, type PriceSearchInput, type PriceSearchResult } from '../domain/price-search.js';
+import { planPriceOptions } from '../domain/plan-price-options.js';
 import { airportLabel, resolveAirportList, resolveAirportText } from './airports.js';
 import { FAVICON_SVG } from './favicon.js';
 import { ONE_CITY_WARNING, type StopoverSelection } from '../app/stopover-selector.js';
@@ -357,7 +358,13 @@ export function createApp(dependencies: AppDependencies): Express {
       try {
         const plan = await editing.get(pathParam(request, 'id'));
         const warning = queryText(request, 'hinweis') === 'one-city' ? ONE_CITY_WARNING : undefined;
-        response.type('html').send(planDetailPage(plan, warning));
+        const priceSummaries: Record<string, PriceSearchResult> = {};
+        for (const candidate of plan.candidates) {
+          for (const option of planPriceOptions(plan, candidate)) {
+            priceSummaries[option.key] = await priceSearch.cachedSearch(option.input);
+          }
+        }
+        response.type('html').send(planDetailPage(plan, warning, [], priceSummaries));
       } catch (error) {
         if (error instanceof NotFoundError) {
           response
