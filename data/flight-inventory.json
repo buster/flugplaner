@@ -3458,6 +3458,903 @@
       "dailyFlights": 0.14,
       "lastSeen": "2026-12-02T10:11:28.206Z",
       "archived": false
+    },
+    {
+      "id": "fafb9153-30b7-45f3-96d6-3b9524e9d45d",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "CHC",
+        "city": "Christchurch",
+        "lat": -43.489029,
+        "lon": 172.532065
+      },
+      "airline": "Air New Zealand, Jetstar",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 23.57,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "ef499447-e98c-444d-81a4-dc8f23cb8ee4",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "WLG",
+        "city": "Wellington",
+        "lat": -41.326839,
+        "lon": 174.806862
+      },
+      "airline": "Jetstar, Air New Zealand",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 16.57,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "c90b5c6b-0e36-4400-ac6c-1f6f1dedcf31",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "ZQN",
+        "city": "Queenstown",
+        "lat": -45.019205,
+        "lon": 168.746379
+      },
+      "airline": "Air New Zealand, Jetstar",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 14.14,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "6fbea256-4126-4412-a704-a17266118f42",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "MEL",
+        "city": "Melbourne",
+        "lat": -37.670732,
+        "lon": 144.837898
+      },
+      "airline": "Qantas, Air New Zealand, Qatar Airways, Jetstar",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 13.14,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "1080afca-57bd-4c4e-9724-fd2586233143",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "SYD",
+        "city": "Sydney (Mascot)",
+        "lat": -33.946098,
+        "lon": 151.177002
+      },
+      "airline": "Qantas, Jetstar, Air New Zealand",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 13.05,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "dc9e97aa-e066-41d0-89c7-58f1dd49b998",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "BNE",
+        "city": "Brisbane",
+        "lat": -27.384199142456055,
+        "lon": 153.11700439453125
+      },
+      "airline": "Air New Zealand, Qantas, Jetstar, China Airlines",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 9.29,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "8ea6d62e-2aad-4482-a174-8b94c3b02160",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "LAX",
+        "city": "Los Angeles",
+        "lat": 33.942501,
+        "lon": -118.407997
+      },
+      "airline": "Delta Air Lines, American Airlines, Air New Zealand, Air Tahiti Nui",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 4.01,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "77510550-5b3c-4956-9115-5a1f00af52fa",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "SIN",
+        "city": "Singapore",
+        "lat": 1.35019,
+        "lon": 103.994003
+      },
+      "airline": "Singapore Airlines, Air New Zealand",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 4,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "c48ed84e-a26c-44cf-b361-c2792ecbf8a7",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "OOL",
+        "city": "Gold Coast",
+        "lat": -28.165962,
+        "lon": 153.506641
+      },
+      "airline": "Air New Zealand, Jetstar, Qantas",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 3.79,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "2e4fa0a1-f526-4e93-8f8f-613f0446da17",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "NAN",
+        "city": "Nadi",
+        "lat": -17.761822,
+        "lon": 177.437843
+      },
+      "airline": "Fiji Airways, Air New Zealand",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 3.14,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "51952d73-95b3-4aa0-90b0-9e9274a89aee",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "HKG",
+        "city": "Hong Kong",
+        "lat": 22.31184,
+        "lon": 113.914862
+      },
+      "airline": "Cathay Pacific, Air New Zealand",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 3,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "1336f2a0-9c45-4002-87a2-8acc8ce3793b",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "CAN",
+        "city": "Guangzhou (Huadu)",
+        "lat": 23.392401,
+        "lon": 113.299004
+      },
+      "airline": "China Southern Airlines",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 2.86,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "7f1a239e-f1ea-4c93-ad11-5e7413897c6e",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "PVG",
+        "city": "Shanghai (Pudong)",
+        "lat": 31.1434,
+        "lon": 121.805
+      },
+      "airline": "China Eastern Airlines, Air New Zealand",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 2.71,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "7aa6078b-bb77-47dc-a615-33b75b99904a",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "SFO",
+        "city": "San Francisco",
+        "lat": 37.619806,
+        "lon": -122.374821
+      },
+      "airline": "United Airlines, Air New Zealand",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 2.14,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "439e53cf-1e19-4430-921b-1e4247a9f3a5",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "APW",
+        "city": "Apia",
+        "lat": -13.83,
+        "lon": -172.007996
+      },
+      "airline": "Air New Zealand, Qantas",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 1.86,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "1e06c37a-45f9-4463-9ed9-14a208d2a9a6",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "RAR",
+        "city": "Avarua",
+        "lat": -21.2027,
+        "lon": -159.806
+      },
+      "airline": "Air New Zealand, Jetstar",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 1.86,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "2def5002-521a-4ce2-8d2c-9e5ff3993daf",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "YVR",
+        "city": "Vancouver",
+        "lat": 49.193901,
+        "lon": -123.183998
+      },
+      "airline": "Air Canada, Air New Zealand",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 1.86,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "36b1aaec-8e64-4af8-ad2c-65d61612f308",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "ADL",
+        "city": "Adelaide",
+        "lat": -34.947512,
+        "lon": 138.533393
+      },
+      "airline": "Air New Zealand, Qantas",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 1.71,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "882e796a-5f2c-40ca-8f32-858d94994e1c",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "PEK",
+        "city": "Beijing",
+        "lat": 40.077349,
+        "lon": 116.596702
+      },
+      "airline": "Air China",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 1.57,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "7add11a1-da78-45f8-a995-94a7b229c7f8",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "KUL",
+        "city": "Sepang",
+        "lat": 2.74558,
+        "lon": 101.709999
+      },
+      "airline": "Malaysia Airlines",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 1.57,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "e8cca976-3b0a-4385-828d-a8794eee2c67",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "NRT",
+        "city": "Narita",
+        "lat": 35.76858,
+        "lon": 140.388714
+      },
+      "airline": "Air New Zealand",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 1.57,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "3b1aa0f1-d49b-4c98-81dd-4a45c169c8a8",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "PER",
+        "city": "Perth",
+        "lat": -31.94029998779297,
+        "lon": 115.96700286865234
+      },
+      "airline": "Air New Zealand, Qantas",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 1.43,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "7f8a20e0-6ac2-4049-a768-79db7bd75325",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "JFK",
+        "city": "New York",
+        "lat": 40.639447,
+        "lon": -73.779317
+      },
+      "airline": "Qantas, Air New Zealand",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 1.29,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "075b467b-f09c-4fe0-8638-83d7122f74a2",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "DXB",
+        "city": "Dubai",
+        "lat": 25.24979,
+        "lon": 55.370992
+      },
+      "airline": "Emirates",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 1.14,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "3a11ae01-0eb1-4ef5-a05a-12381f34f520",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "ICN",
+        "city": "Seoul",
+        "lat": 37.469101,
+        "lon": 126.450996
+      },
+      "airline": "Korean Air",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 1.14,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "3d252523-704e-4b18-b27d-ad633bd509ca",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "TBU",
+        "city": "Nuku'alofa",
+        "lat": -21.241438,
+        "lon": -175.149164
+      },
+      "airline": "Air New Zealand",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 1,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "bedaffff-4d12-4d78-9e54-766d34a8c52b",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "TPE",
+        "city": "Taoyuan",
+        "lat": 25.0777,
+        "lon": 121.233002
+      },
+      "airline": "Air New Zealand",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 1,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "33baf4fb-adc0-4704-a82f-fd8f473b67b5",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "PPT",
+        "city": "Papeete",
+        "lat": -17.553472,
+        "lon": -149.606936
+      },
+      "airline": "Air New Zealand, Air Tahiti Nui",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 0.86,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "907af4fa-7c14-4b64-ace5-7dd426f47c0a",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "SCL",
+        "city": "Santiago",
+        "lat": -33.390252,
+        "lon": -70.794697
+      },
+      "airline": "LATAM",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 0.86,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "de43f2d2-14fd-4894-b9c5-529f13fcaf46",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "EZE",
+        "city": "Buenos Aires (Ezeiza)",
+        "lat": -34.8222,
+        "lon": -58.5358
+      },
+      "airline": "China Eastern Airlines",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 0.71,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "4e545a3a-6612-47bb-b595-366063cb5518",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "NOU",
+        "city": "Nouméa (La Tontouta)",
+        "lat": -22.014601,
+        "lon": 166.212997
+      },
+      "airline": "Aircalin, Air New Zealand",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 0.57,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "51f47b93-60f1-40a0-80f7-481679b60e17",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "SZX",
+        "city": "Shenzhen",
+        "lat": 22.639474,
+        "lon": 113.803262
+      },
+      "airline": "Hainan Airlines",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 0.57,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "24d3951a-20d5-48cc-ac32-9ad101544fff",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "DPS",
+        "city": "Kuta, Badung",
+        "lat": -8.748409,
+        "lon": 115.167123
+      },
+      "airline": "Air New Zealand",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 0.43,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "eab66aa5-33f5-45b0-bd89-aa8494f1bf64",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "HAK",
+        "city": "Haikou (Meilan)",
+        "lat": 19.9349,
+        "lon": 110.459
+      },
+      "airline": "Hainan Airlines",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 0.43,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "b6cb8aaf-419c-4f12-94f7-b04a43cd0c71",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "HNL",
+        "city": "Honolulu, Oahu",
+        "lat": 21.318387,
+        "lon": -157.92567
+      },
+      "airline": "Air New Zealand",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 0.43,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "3aa9badf-8843-48aa-8526-4cdf834cef7f",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "POM",
+        "city": "Port Moresby",
+        "lat": -9.443380355834961,
+        "lon": 147.22000122070312
+      },
+      "airline": "Air Niugini",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 0.43,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "af2a6d97-0f69-4b0a-b88c-ed71f3d93623",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "TFU",
+        "city": "Chengdu (Jianyang)",
+        "lat": 30.31252,
+        "lon": 104.441284
+      },
+      "airline": "Sichuan Airlines",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 0.29,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "5d0087b3-55be-4ffe-bcc1-26ba9b43757e",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "HBA",
+        "city": "Hobart (Cambridge)",
+        "lat": -42.837032,
+        "lon": 147.513022
+      },
+      "airline": "Air New Zealand",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 0.29,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
+    },
+    {
+      "id": "a20db3b2-3c46-4218-9bb3-d535e044a4ef",
+      "origin": {
+        "iata": "AKL",
+        "city": "Auckland",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "destination": {
+        "iata": "VLI",
+        "city": "Port Vila",
+        "lat": -17.699301,
+        "lon": 168.320007
+      },
+      "airline": "Solomon Airlines",
+      "note": "",
+      "source": "aerodatabox",
+      "season": "summer",
+      "seasonDate": "2027-02-15",
+      "dailyFlights": 0.29,
+      "lastSeen": "2026-12-02T10:25:33.181Z",
+      "archived": false
     }
   ]
 }
