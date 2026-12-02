@@ -46,7 +46,7 @@ flowchart TB
 | `RouteNetworkImporter` | AeroDataBox-Routen laden, upserten, Kontingent verbrauchen | `import-route-network` |
 | `WeeklyPatternImporter` | 14 FIDS-Fenster laden, Wochentage gruppieren, Wochenflugplaene upserten | `import-weekly-flight-patterns` |
 | `planStopoverPatterns` | aktive Wochenmuster kombinieren, Datumspaare und Aufenthaltstage berechnen | reine Domain-Funktion |
-| `searchConnections` | aktive Flugverbindungen zu Direkt- und Ein-Stopp-Kandidaten kombinieren, Richtungsherkunft bestimmen | reine Domain-Funktion |
+| `searchConnections` | aktive Flugverbindungen zu Direkt-, Ein-Stopp- und Zwei-Stopp-Kandidaten kombinieren, Richtungsherkunft bestimmen | reine Domain-Funktion |
 | `StaticHubDirectory` | Flughaefen halten, suchen, neu laden | `HubDirectory` |
 | `DeterministicFlightDataProvider` | Lokaler Zwilling der Flugdaten-Quelle | `FlightDataProvider` |
 | `main.ts` | Konfiguration lesen, Implementierungen verdrahten, Server starten | Prozesseinstieg |

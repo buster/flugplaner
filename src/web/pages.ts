@@ -1298,6 +1298,7 @@ export function connectionSearchPage(params: {
     : '';
   const direct = params.result?.direct ?? [];
   const oneStop = params.result?.oneStop ?? [];
+  const twoStop = params.result?.twoStop ?? [];
   const directRows = direct
     .map(
       (entry) => html`<tr>
@@ -1319,10 +1320,22 @@ export function connectionSearchPage(params: {
     </tr>`,
     )
     .join('');
-  const hasEntries = direct.length > 0 || oneStop.length > 0;
+  const twoStopRows = twoStop
+    .map(
+      (entry) => html`<tr>
+      <td data-label="1. Stopp"><strong>${entry.firstHub.city} (${entry.firstHub.iata})</strong></td>
+      <td data-label="2. Stopp"><strong>${entry.secondHub.city} (${entry.secondHub.iata})</strong></td>
+      <td data-label="1. Leg">${raw(connectionLegDetails(entry.first))}</td>
+      <td data-label="2. Leg">${raw(connectionLegDetails(entry.second))}</td>
+      <td data-label="3. Leg">${raw(connectionLegDetails(entry.third))}</td>
+      <td data-label="Verbindung">${connectionStatusLabel(entry.connection)}</td>
+    </tr>`,
+    )
+    .join('');
+  const hasEntries = direct.length > 0 || oneStop.length > 0 || twoStop.length > 0;
   const summary =
     params.result && hasEntries
-      ? html`<p class="muted">${direct.length} Direktverbindung${direct.length === 1 ? '' : 'en'}, ${oneStop.length} Verbindung${oneStop.length === 1 ? '' : 'en'} mit einem Stopp.</p>`
+      ? html`<p class="muted">${direct.length} Direktverbindung${direct.length === 1 ? '' : 'en'}, ${oneStop.length} Verbindung${oneStop.length === 1 ? '' : 'en'} mit einem Stopp, ${twoStop.length} Verbindung${twoStop.length === 1 ? '' : 'en'} mit zwei Stopps.</p>`
       : '';
   const directList = params.result
     ? direct.length > 0
@@ -1342,6 +1355,16 @@ export function connectionSearchPage(params: {
       <tbody>${raw(oneStopRows)}</tbody>
     </table>`
         : html`<h2>Mit einem Stopp</h2><p class="muted">Keine Verbindung mit einem Stopp.</p>`
+      : '';
+  const twoStopList =
+    params.result && Number(params.values.maxStops) >= 2
+      ? twoStop.length > 0
+        ? html`<h2>Mit zwei Stopps</h2>
+    <table>
+      <thead><tr><th scope="col">1. Stopp</th><th scope="col">2. Stopp</th><th scope="col">1. Leg</th><th scope="col">2. Leg</th><th scope="col">3. Leg</th><th scope="col">Verbindung</th></tr></thead>
+      <tbody>${raw(twoStopRows)}</tbody>
+    </table>`
+        : html`<h2>Mit zwei Stopps</h2><p class="muted">Keine Verbindung mit zwei Stopps.</p>`
       : '';
   const resultNotice = params.result?.message
     ? html`<div class="notice" role="status"><strong>${params.result.message}</strong>
@@ -1393,7 +1416,8 @@ export function connectionSearchPage(params: {
       <div class="field"><label for="connectionMaxStops">Max. Stopps</label>
         <select id="connectionMaxStops" name="maxStops">
           <option value="0" ${params.values.maxStops === '0' ? raw('selected') : raw('')}>0</option>
-          <option value="1" ${params.values.maxStops !== '0' ? raw('selected') : raw('')}>1</option>
+          <option value="1" ${params.values.maxStops === '1' ? raw('selected') : raw('')}>1</option>
+          <option value="2" ${params.values.maxStops === '2' ? raw('selected') : raw('')}>2</option>
         </select></div>
     </div>
     <div class="actions"><button class="primary" type="submit">Verbindungen suchen</button></div>
@@ -1403,7 +1427,8 @@ export function connectionSearchPage(params: {
   ${raw(expandSection)}
   <p class="help"><strong>abgeleitet</strong> bedeutet: Die Strecke ist nur in der Gegenrichtung gespeichert. Die Anwendung nimmt an, dass sie in beide Richtungen fliegt. Direkte Strecken pflegst du unter <a href="/connections">Verbindungen</a>, Netzdaten importierst du unter <a href="/network">Netzwerk</a>.</p>
   ${raw(directList)}
-  ${raw(oneStopList)}`,
+  ${raw(oneStopList)}
+  ${raw(twoStopList)}`,
   );
 }
 

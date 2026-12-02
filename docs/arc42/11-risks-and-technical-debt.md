@@ -38,3 +38,5 @@
 | Reale Strecke fehlt im Bestand | `src/web/pages.ts` | Ein Halbweg-Drehkreuz mit einer realen, aber nicht importierten Verbindung wird nicht angeboten. | Die Seite nennt die Anzahl der ausgeblendeten Vorschlaege; die manuelle Ergaenzung erlaubt die bewusste Aufnahme, und ein Netzwerkimport macht die Strecke sichtbar. |
 
 | Jeder Netzwerk-Klick kostet eine Anfrage | `src/app/route-network-importer.ts` | Eine unbedachte Klickfolge kann das Monatskontingent aufbrauchen. | Die Seite nennt die Kosten vor dem Knopf, der Cache verhindert frische Doppelabrufe, und die Anwendung importiert nur auf Klick. |
+
+| Kombinatorische Zwei-Stopp-Ergebnisse | `src/domain/connection-search.ts` | Bei dichten Netzen waechst die Zahl der Hub-Paare stark. | Die Ausgabe ist auf 100 Kandidaten begrenzt und nach Drehkreuz-Codes sortiert; die Suche bleibt rein lesend. |

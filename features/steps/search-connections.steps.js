@@ -9,6 +9,9 @@ const IATA_BY_CITY = {
   Dubai: 'DXB',
   Doha: 'DOH',
   Bangkok: 'BKK',
+  Amsterdam: 'AMS',
+  Singapur: 'SIN',
+  Christchurch: 'CHC',
 };
 
 function provenanceText(provenance) {
@@ -57,6 +60,15 @@ Given('keine Flugverbindungen existieren', async function () {
   assert.equal((await this.connections.list()).length, 0);
 });
 
+Given(
+  'die Verbindungen Berlin nach Amsterdam, Amsterdam nach Singapur und Singapur nach Christchurch existieren',
+  async function () {
+    await this.connections.importList(
+      'BER-AMS; KLM\nAMS-SIN; Singapore Airlines\nSIN-CHC; Air New Zealand',
+    );
+  },
+);
+
 async function runConnectionSearch(world, originCity, destinationCity, maxStops) {
   const connections = await world.connections.list();
   world.connectionSearchResult = searchConnections({
@@ -83,6 +95,13 @@ When(
   'der Urlaubsplaner Verbindungen von {word} nach {word} mit maximal null Stopps sucht',
   async function (originCity, destinationCity) {
     await runConnectionSearch(this, originCity, destinationCity, 0);
+  },
+);
+
+When(
+  'der Urlaubsplaner Verbindungen von {word} nach {word} mit maximal zwei Stopps sucht',
+  async function (originCity, destinationCity) {
+    await runConnectionSearch(this, originCity, destinationCity, 2);
   },
 );
 
@@ -184,8 +203,8 @@ When('der Urlaubsplaner Verbindungen mit ungueltigen Eingaben sucht', async func
       message: 'Start und Ziel muessen verschieden sein',
     },
     {
-      query: { origin: 'Berlin (BER)', destination: 'Auckland (AKL)', maxStops: '2' },
-      message: 'Maximale Stopps muessen 0 oder 1 sein',
+      query: { origin: 'Berlin (BER)', destination: 'Auckland (AKL)', maxStops: '3' },
+      message: 'Maximale Stopps muessen 0, 1 oder 2 sein',
     },
     {
       query: { origin: 'Berlin (BER)', destination: 'Unbekannt (XXX)', maxStops: '1' },
@@ -206,4 +225,19 @@ Then('lehnt die Anwendung jede Verbindungssuche mit einem Hinweis ab', function 
     assert.equal(entry.status, 422);
     assert.ok(entry.text.includes(entry.message), `Hinweis fehlt: ${entry.message}`);
   }
+});
+
+Then('enthaelt das Ergebnis eine Verbindung ueber Amsterdam und Singapur', function () {
+  const entry = this.connectionSearchResult?.twoStop.find(
+    (candidate) => candidate.firstHub.iata === 'AMS' && candidate.secondHub.iata === 'SIN',
+  );
+  assert.ok(entry, 'Zwei-Stopp-Verbindung ueber AMS und SIN fehlt');
+  assert.ok(this.connectionSearchPage.text.includes('Mit zwei Stopps'));
+  assert.ok(this.connectionSearchPage.text.includes('Amsterdam (AMS)'));
+  assert.ok(this.connectionSearchPage.text.includes('Singapore (SIN)'));
+});
+
+Then('enthaelt das Ergebnis keine Zwei-Stopp-Verbindung', function () {
+  assert.equal(this.connectionSearchResult?.twoStop.length, 0);
+  assert.equal(this.connectionSearchPage.text.includes('Mit zwei Stopps'), false);
 });

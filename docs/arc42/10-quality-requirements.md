@@ -115,3 +115,9 @@
 52. **Import aus der Suche:** Der CHC-Import zeigt die Direktziele inklusive Sydney und den Ruecklink.
 53. **Direktziel:** Die Doha-Zeile der Netzwerkseite traegt den Knopf `Netzwerk laden`.
 54. **Rekursion:** Der SYD-Import von der CHC-Seite zeigt die Ziele ab SYD inklusive Melbourne.
+
+## Zusaetzliche Szenarien (Zwei Stopps)
+
+55. **Treffer:** BER-AMS, AMS-SIN und SIN-CHC ergeben BER -> AMS -> SIN -> CHC.
+56. **Abgrenzung:** Maximal ein Stopp zeigt keine Zwei-Stopp-Tabelle.
+57. **Leer:** Ohne Verbindungen mit maximal zwei Stopps nennt die Anwendung den Grund.

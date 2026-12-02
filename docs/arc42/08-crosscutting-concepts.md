@@ -98,3 +98,7 @@ Die Stopover-Auswahl prueft je Leg aktive Segmente, Wochenmuster und Flugverbind
 ## Netzwerk-Erweiterung
 
 Die Verbindungssuche bietet bei fehlenden Treffern je einen Import-Knopf fuer Start und Ziel an. Die Netzwerkseite traegt je Direktziel einen `Netzwerk laden`-Knopf. Beide nutzen denselben Importer und dasselbe Kontingent. Ein `returnTo`-Pfad fuehrt nach dem Import zur vorherigen Suche zurueck; nur lokale Pfade beginnend mit `/` werden akzeptiert. Ohne Klick importiert die Anwendung nichts.
+
+## Zwei-Stopp-Verbindungen
+
+Eine Zwei-Stopp-Verbindung kombiniert drei Teilstrecken ueber zwei verschiedene Drehkreuze. Der kombinierte Status ist `verbunden (abgeleitet)`, wenn mindestens eine Teilstrecke nur in der Gegenrichtung gespeichert ist. Die Suche sortiert nach den beiden Drehkreuz-Codes und begrenzt die Ausgabe auf 100 Kandidaten.
