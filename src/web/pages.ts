@@ -49,8 +49,12 @@ const STYLES = `
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     font-size:16px;line-height:1.5}
   header,main,footer{max-width:960px;margin:0 auto;padding:0 var(--space-4)}
-  header{padding-top:var(--space-6);padding-bottom:var(--space-4)}
-  nav a{color:var(--color-accent);font-weight:600;text-decoration:none}
+  header{padding-top:var(--space-6);padding-bottom:var(--space-4);border-bottom:1px solid var(--color-border);margin-bottom:var(--space-4)}
+  nav{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+  nav a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:var(--space-1) var(--space-3);
+    border:1px solid var(--color-border);border-radius:999px;background:var(--color-surface);
+    color:var(--color-accent);font-weight:600;text-decoration:none;line-height:1.2;white-space:nowrap}
+  nav a:hover{background:var(--color-bg);border-color:#9a9a93}
   h1{font-size:28px;line-height:36px;margin:var(--space-4) 0 var(--space-2)}
   h2{font-size:20px;line-height:28px;margin:var(--space-8) 0 var(--space-3)}
   .lead{color:var(--color-muted);margin:0 0 var(--space-6)}
@@ -97,6 +101,8 @@ const STYLES = `
   ul.plain li{margin-bottom:var(--space-3)}
   footer{padding:var(--space-12) var(--space-4);color:var(--color-muted);font-size:14px}
   @media (max-width:719px){
+    nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    nav a{min-height:40px;padding:var(--space-2);font-size:14px;white-space:normal;text-align:center}
     .row{grid-template-columns:1fr}
     form,.card{padding:var(--space-4)}
     table,thead,tbody,tr,th,td{display:block}
