@@ -62,3 +62,7 @@ Das Monatskontingent wird bei Monatswechsel zurueckgesetzt. Der Verbrauch wird v
 ## Flugverbindungen
 
 Identitaet ist das Flughafenpaar (Start, Ziel), nicht die Airline. Eine Zeile darf eine Airline nach `;` oder `|` tragen. Ungueltige Zeilen werden einzeln gemeldet, gueltige Zeilen derselben Eingabe gespeichert. Archivierte Verbindungen zaehlen nicht fuer den Verbindungsstatus; eine erneute Eingabe reaktiviert sie.
+
+## Flughafenverzeichnis und Suche
+
+Der Import filtert `iata_code` gesetzt, `scheduled_service=yes` und `type=large_airport`. Die Datei wird atomar geschrieben; das Verzeichnis tauscht danach seine Daten im Speicher. Die Suche ist serverseitig (IATA, Stadt, Land, Limit 20, maximal 50) und die einzige Quelle fuer die Trefferlisten. Die Formularaufloesung akzeptiert `Stadt (IATA)`, einen IATA-Code oder einen exakten Stadtnamen; mehrdeutige Staedte werden abgelehnt.

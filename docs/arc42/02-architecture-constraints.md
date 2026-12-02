@@ -5,7 +5,7 @@
 | Constraint | Motivation |
 |---|---|
 | Node.js 22 LTS auf dem Host, Container auf der Node-22-LTS-Linie | Host-Runtime `v22.20.0` (2026-12-01); LTS statt kurzlebiger Hauptversion. |
-| Server-gerendertes HTML ohne clientseitiges JavaScript | Die vier Nutzeraktionen sind Formularuebermittlungen; Playwright bedient echte Formulare. |
+| Server-gerendertes HTML; JavaScript nur als progressive Enhancement | Formulare funktionieren ohne JavaScript. Die Flughafensuche nutzt ein kleines Skript fuer Trefferlisten; die Suche selbst laeuft serverseitig. |
 | Gherkin ist die ausfuehrbare Spezifikation | `verify.command` und `verify.e2e_command` fuehren `.feature`-Dateien ueber cucumber-js aus. |
 | Browser-E2E mit Playwright | Vorgegebener Standardtreiber; eine echte Browsergrenze fuer jede Nutzeraktion. |
 | Persistenz ohne Datenbankdienst im ersten Schritt | Persoenliches Werkzeug mit einem Schreiber; kein zusaetzlicher Dienst fuer wenige Plaene. |

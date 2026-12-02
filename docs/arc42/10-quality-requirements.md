@@ -48,3 +48,9 @@
 16. **Listenimport:** Zwei Zeilen erzeugen zwei Verbindungen; der Bericht nennt `2 neu`.
 17. **Teilfehler:** `BER-DOH` und `BER-XXX` speichern Doha und melden `Unbekannter Flughafen: XXX`.
 18. **Statusquelle:** Zwei aktive Flugverbindungen markieren Doha als verbunden; eine archivierte Verbindung nicht.
+
+## Zusaetzliche Szenarien (Flughafenverzeichnis)
+
+19. **Import:** Drei grosse planmaessige Flughaefen werden importiert; ein mittlerer und ein geschlossener fehlen danach.
+20. **Hub-Erhalt:** Eine CSV ohne Doha laesst Doha mit `hub=true` im Verzeichnis.
+21. **Suche:** `Test City` liefert `Test City (TST)` und fuellt das Startortfeld.

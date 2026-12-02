@@ -188,3 +188,24 @@ sequenceDiagram
     C-->>W: Bericht (neu, reaktiviert, uebersprungen, Fehler)
     W-->>U: Liste und Bericht
 ```
+
+## Flughafenimport und Suche
+
+```mermaid
+sequenceDiagram
+    actor B as Betreiber
+    participant W as WebApp
+    participant I as AirportDirectoryImporter
+    participant D as StaticHubDirectory
+
+    B->>W: POST /settings/airports
+    W->>I: import()
+    I->>I: CSV laden, filtern, mischen
+    I->>I: airports.json atomar schreiben
+    I->>D: reload()
+    I-->>W: Bericht
+    W-->>B: Bestand und Bericht
+    B->>W: GET /airports/search?q=...
+    W->>D: search(q)
+    D-->>W: Treffer
+```

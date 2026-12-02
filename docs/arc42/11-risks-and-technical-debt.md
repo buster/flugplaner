@@ -17,3 +17,6 @@
 | Verbindungsstatus kann veralten | `src/app/stopover-selector.ts` | `verbunden` sagt nichts ueber Datum, Preis oder reale Verfuegbarkeit. | Die Spalte ist eine Bestandsanzeige; der Routenvergleich prueft Datum und Anschluss, die automatische Suche aktualisiert den Bestand. |
 
 | Verbindungsliste ist ein manueller Schnappschuss | `src/domain/airport-connections.ts` | Eine eingetragene Strecke kann spaeter eingestellt sein; die Liste ist keine Live-Routendatenbank. | Die Liste ist explizit als Merkhilfe deklariert; automatische Suche und Segmente liefern die aktuelle operative Sicht. |
+
+| Import haengt von OurAirports ab | `src/app/airport-directory-importer.ts` | Ohne Netzwerk oder bei CSV-Aenderungen schlaegt der Import fehl. | Der Bericht zeigt den Fehler, der Bestand bleibt unveraendert; die 45 Fallback-Flughaefen bleiben nutzbar. |
+| Grosse Trefferlisten bei kurzen Suchbegriffen | `/airports/search` | Ein einbuchstabiger Begriff kann viele Treffer liefern. | Limit 20, maximal 50; die Trefferliste ist begrenzt und scrollbar. |

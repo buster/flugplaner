@@ -22,3 +22,6 @@
 - **Verbindungsstatus aus dem Bestand:** Die Stopover-Seite kennzeichnet einen Vorschlag als `verbunden`, wenn beide Teilstrecken (Startort -> Hub, Hub -> Ziel) als aktive Segmente vorliegen. Das ist eine Anzeige, kein Filter; konkrete Flugdaten und Datumspruefung bleiben im `Routenvergleich`.
 
 - **Leichtgewichtige Flugverbindung:** Eine direkte Strecke ohne Datum, Wochentag, Zeit oder Preis wird als eigene Liste erfasst. Ein Zeilenparser akzeptiert `BER-DOH`, `BER -> DOH` und `BER-DOH; Airline`. Der Verbindungsstatus prueft je Leg, ob ein Segment, ein Wochenflugplan oder eine Flugverbindung aktiv ist.
+
+- **UI-Import und Reload:** Der Betreiber startet den OurAirports-Import im UI; die Anwendung filtert grosse planmaessige Flughaefen mit IATA-Code, mischt sie mit dem Bestand, schreibt atomar und laedt das Verzeichnis ohne Neustart neu. Bestehende Hub-Kennzeichen bleiben.
+- **Serverseitige Flughafensuche:** Ein JSON-Endpunkt sucht in IATA, Stadt und Land; die Formulare nutzen ihn per progressive Enhancement. Die Suche bleibt der Ort fuer spaetere komplexe Filter.

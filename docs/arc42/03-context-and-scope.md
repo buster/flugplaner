@@ -44,4 +44,6 @@ flowchart LR
 | Flugdaten-Anbieter | `FlightDataProvider` mit lokalem deterministischem Zwilling | ausgehend |
 | Stopover-Verbindungsstatus | liest den aktiven Flugbestand beim Anzeigen der Vorschlaege | lesend |
 | Verbindungsliste | HTTP-Formular `/connections`, speichert in `flight-inventory.json` | eingehend |
+| Flughafenverzeichnis | OurAirports-CSV (HTTPS) oder lokale Datei, schreibt `airports.json` | eingehend |
+| Flughafensuche | HTTP GET `/airports/search` | eingehend |
 | Flugdaten-Quelle | noch nicht angebunden (spaeterer Change) | spaeter ausgehend |
