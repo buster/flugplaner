@@ -242,3 +242,27 @@ sequenceDiagram
     I-->>W: Bericht (neu, aktualisiert, Fehler)
     W-->>B: Verbindungsliste mit Flugzeit
 ```
+
+## Streckennetz importieren
+
+```mermaid
+sequenceDiagram
+    actor B as Betreiber
+    participant W as WebApp
+    participant I as RouteNetworkImporter
+    participant Q as FlightSearchService
+    participant A as AeroDataBox
+    participant S as FileFlightInventoryStore
+
+    B->>W: POST /network/import
+    W->>I: import(airport, date)
+    I->>Q: consume(1)
+    alt Key fehlt oder Kontingent 0
+        I-->>W: Fehlerbericht
+    else genug
+        I->>A: routes/daily
+        A-->>I: Routen
+        I->>S: Verbindungen upserten
+        I-->>W: Bericht und Netzwerkliste
+    end
+```

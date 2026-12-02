@@ -50,6 +50,10 @@ export interface FlightSegmentSearch {
   search(planId: string, request: SearchRequest): Promise<SearchResult>;
 }
 
+export interface ExternalRequestBudget {
+  consume(count: number): Promise<{ ok: boolean; used: number; max: number }>;
+}
+
 function statusFrom(quota: { maxPerPeriod: number; used: number; periodStart: string }): QuotaStatus {
   return {
     maxPerPeriod: quota.maxPerPeriod,
@@ -59,7 +63,7 @@ function statusFrom(quota: { maxPerPeriod: number; used: number; periodStart: st
   };
 }
 
-export class FlightSearchService implements QueryQuotaEditing, FlightSegmentSearch {
+export class FlightSearchService implements QueryQuotaEditing, FlightSegmentSearch, ExternalRequestBudget {
   constructor(
     private readonly stateStore: SearchStateStore,
     private readonly inventory: FlightInventoryStore,
@@ -72,6 +76,17 @@ export class FlightSearchService implements QueryQuotaEditing, FlightSegmentSear
     const state = await this.stateStore.load();
     state.quota = resetQuotaIfNeeded(state.quota);
     return statusFrom(state.quota);
+  }
+
+  async consume(count: number): Promise<{ ok: boolean; used: number; max: number }> {
+    const state = await this.stateStore.load();
+    state.quota = resetQuotaIfNeeded(state.quota);
+    if (state.quota.used + count > state.quota.maxPerPeriod) {
+      return { ok: false, used: state.quota.used, max: state.quota.maxPerPeriod };
+    }
+    state.quota.used += count;
+    await this.stateStore.save(state);
+    return { ok: true, used: state.quota.used, max: state.quota.maxPerPeriod };
   }
 
   async configure(maxPerPeriod: number): Promise<QuotaStatus> {

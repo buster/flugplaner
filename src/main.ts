@@ -10,6 +10,7 @@ import { FlightSearchService } from './app/flight-search-service.js';
 import { AirportConnectionService } from './app/airport-connection-service.js';
 import { AirportDirectoryImporter } from './app/airport-directory-importer.js';
 import { BerDestinationsImporter } from './app/ber-destinations-importer.js';
+import { RouteNetworkImporter } from './app/route-network-importer.js';
 import { StopoverSelector } from './app/stopover-selector.js';
 import { RouteComparer } from './domain/route-comparison.js';
 import { TravelPlanner } from './app/travel-planner.js';
@@ -54,7 +55,16 @@ async function main(): Promise<void> {
     directory,
     new DeterministicFlightDataProvider(),
   );
-  const app = createApp({ editing, selection, weekly, segments, comparer, savedRoutes, search, connections, importer, berImporter, directory });
+  const networkImporter = new RouteNetworkImporter(
+    inventory,
+    directory,
+    search,
+    process.env.AERODATABOX_API_KEY ?? '',
+    process.env.AERODATABOX_BASE_URL ?? 'https://aerodatabox.p.rapidapi.com',
+    process.env.AERODATABOX_API_HOST ?? 'aerodatabox.p.rapidapi.com',
+    process.env.AERODATABOX_FIXTURE,
+  );
+  const app = createApp({ editing, selection, weekly, segments, comparer, savedRoutes, search, connections, importer, berImporter, networkImporter, directory });
 
   const server = app.listen(port, () => {
     console.log(`flugplaner listening on http://127.0.0.1:${port}`);

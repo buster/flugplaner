@@ -161,7 +161,7 @@ function layout(title: string, body: string): string {
 <style>${raw(STYLES)}</style>
 </head>
 <body>
-<header><nav><a href="/">Flugplaner</a> <a href="/weekly-schedules">Wochenflugplaene</a> <a href="/segments">Flugsegmente</a> <a href="/connections">Verbindungen</a> <a href="/settings/airports">Flughaefen</a> <a href="/settings/quota">Kontingent</a></nav></header>
+<header><nav><a href="/">Flugplaner</a> <a href="/weekly-schedules">Wochenflugplaene</a> <a href="/segments">Flugsegmente</a> <a href="/connections">Verbindungen</a> <a href="/network">Netzwerk</a> <a href="/settings/airports">Flughaefen</a> <a href="/settings/quota">Kontingent</a></nav></header>
 <main>
 ${raw(body)}
 </main>
@@ -1130,5 +1130,57 @@ export function airportDirectoryPage(params: {
     <div class="actions"><button class="secondary" type="submit">Suchen</button></div>
   </form>
   ${raw(airportResults(params.results ?? [], params.query ?? ''))}`,
+  );
+}
+
+export function networkPage(params: {
+  airportText: string;
+  date: string;
+  connections: AirportConnection[];
+  report?: { airport: string; date: string; created: number; updated: number; skipped: number; errors: string[] };
+  error?: string;
+}): string {
+  const errorNotice = params.error
+    ? html`<div class="notice error" role="alert"><strong>Fehler:</strong> ${params.error}</div>`
+    : '';
+  const reportNotice = params.report
+    ? html`<div class="notice" role="status"><strong>Netzwerkimport ${params.report.airport} ${params.report.date}:</strong> ${params.report.created} neu, ${params.report.updated} aktualisiert, ${params.report.skipped} uebersprungen.${params.report.errors.length > 0 ? html` Fehler: ${params.report.errors.join('; ')}` : raw('')}</div>`
+    : '';
+  const rows = params.connections
+    .map(
+      (connection) => html`<tr>
+      <td data-label="Ziel">${connection.destination.city} (${connection.destination.iata})</td>
+      <td data-label="Airline">${connection.airline || '-'}</td>
+      <td data-label="Taegliche Fluege">${connection.dailyFlights === undefined ? '-' : connection.dailyFlights.toFixed(1)}</td>
+      <td data-label="Saison">${connection.season === 'summer' ? 'Sommer' : connection.season === 'winter' ? 'Winter' : '-'}</td>
+      <td data-label="Quelle">${connection.source ?? '-'}</td>
+      <td data-label="Zuletzt gesehen">${connection.lastSeen ? connection.lastSeen.slice(0, 10) : '-'}</td>
+    </tr>`,
+    )
+    .join('');
+  const list = params.connections.length === 0
+    ? html`<p class="muted">Noch keine Verbindungen fuer diesen Flughafen.</p>`
+    : html`<table>
+    <caption>Ziele ab ${params.airportText}</caption>
+    <thead><tr><th scope="col">Ziel</th><th scope="col">Airline</th><th scope="col">Taegliche Fluege</th><th scope="col">Saison</th><th scope="col">Quelle</th><th scope="col">Zuletzt gesehen</th></tr></thead>
+    <tbody>${raw(rows)}</tbody>
+  </table>`;
+  return layout(
+    'Streckennetz',
+    html`<h1>Streckennetz</h1>
+  <p class="lead">Direktziele eines Flughafens aus AeroDataBox. Ein Import verbraucht eine Anfrage aus dem Abfragekontingent.</p>
+  ${raw(errorNotice)}
+  ${raw(reportNotice)}
+  <form method="post" action="/network/import">
+    <div class="row">
+      <div class="field"><label for="airport">Flughafen</label>
+        <input id="airport" name="airport" value="${params.airportText}" data-airport-input autocomplete="off" required></div>
+      <div class="field"><label for="date">Stichtag</label>
+        <input id="date" name="date" type="date" value="${params.date}" required></div>
+    </div>
+    <div class="actions"><button class="primary" type="submit">Strecken importieren</button></div>
+  </form>
+  <p class="help">Stichtag bestimmt die Saison: April bis Oktober Sommer, sonst Winter.</p>
+  ${raw(list)}`,
   );
 }

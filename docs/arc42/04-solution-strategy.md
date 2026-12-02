@@ -29,3 +29,5 @@
 - **Vollstaendiger Flughafen-Datensatz:** Der Import uebernimmt Name, Region, Kontinent, Hoehe, Ident/ICAO, Homepage, Wikipedia, Keywords, Typ und Scheduled-Service als optionale Felder. Die Directory-Seite zeigt sie in einer serverseitigen Ergebnistabelle.
 
 - **BER-Zielliste als Verbindungsquelle:** Ein Knopf auf der Verbindungsseite laedt die feste BER-Seite, parst die Tabellen und legt BER -> Ziel mit Airline und Flugzeit an. Bestehende Strecken werden aktualisiert; unbekannte Ziele werden gemeldet.
+
+- **Streckennetz-Import:** AeroDataBox liefert Direktziele mit Airlines und durchschnittlichen taeglichen Fluegen. Der Import upsertet `Flugverbindung`en mit Quelle, Saison, Stichtag und `lastSeen`; er verbraucht eine Anfrage aus dem monatlichen Kontingent.

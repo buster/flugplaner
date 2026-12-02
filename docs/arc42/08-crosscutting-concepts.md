@@ -74,3 +74,7 @@ Gespeicherte Felder: IATA, Stadt (`municipality`), Land (`iso_country`), Koordin
 ## BER-Zeilenformat
 
 Pro Tabellenzeile werden Stadt, Flughafencodes, Airline und Flugzeit gelesen. Codes werden an Kommas/Leerzeichen getrennt, Airlines um Klammerzusaetze bereinigt, Flugzeiten `H:MM h` in Minuten umgerechnet. Unbekannte Codes erzeugen eine Fehlerzeile, die uebrigen Ziele werden gespeichert.
+
+## Streckennetz-Daten
+
+Jede AeroDataBox-Route speichert Quelle `aerodatabox`, Saison (Sommer/Winter aus dem Stichtag), `seasonDate`, `dailyFlights`, Airline(s) und `lastSeen`. Bestehende gleiche Strecken werden aktualisiert; unbekannte Ziele werden gemeldet. Ein Import verbraucht eine Anfrage aus demselben Monatskontingent wie die Suche.

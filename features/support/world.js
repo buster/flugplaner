@@ -14,6 +14,7 @@ import { FlightSearchService } from '../../dist/app/flight-search-service.js';
 import { AirportConnectionService } from '../../dist/app/airport-connection-service.js';
 import { AirportDirectoryImporter } from '../../dist/app/airport-directory-importer.js';
 import { BerDestinationsImporter } from '../../dist/app/ber-destinations-importer.js';
+import { RouteNetworkImporter } from '../../dist/app/route-network-importer.js';
 import { StopoverSelector } from '../../dist/app/stopover-selector.js';
 import { RouteComparer } from '../../dist/domain/route-comparison.js';
 import { TravelPlanner } from '../../dist/app/travel-planner.js';
@@ -105,6 +106,23 @@ export class FlugplanerWorld {
       store,
       this.directory,
       new FailingFlightDataProvider(),
+    );
+    this.networkImporter = new RouteNetworkImporter(
+      inventory,
+      this.directory,
+      this.search,
+      'test',
+      'https://example.invalid',
+      'example.invalid',
+      path.resolve('e2e/fixtures/aerodatabox-ber.json'),
+    );
+    this.noKeyImporter = new RouteNetworkImporter(
+      inventory,
+      this.directory,
+      this.search,
+      '',
+      'https://example.invalid',
+      'example.invalid',
     );
   }
 

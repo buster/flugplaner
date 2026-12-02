@@ -97,6 +97,9 @@ The Gherkin scenarios are the executable specification. Permanent scenarios live
 | `PORT` | `8080` | HTTP port |
 | `DATA_DIR` | `./data` | Directory containing `travel-plans.json` |
 | `AIRPORTS_FILE` | `./data/airports.json` | Airport and hub reference data |
+| `AERODATABOX_API_KEY` | empty | RapidAPI key for route-network imports; empty disables them |
+| `AERODATABOX_BASE_URL` | `https://aerodatabox.p.rapidapi.com` | AeroDataBox gateway |
+| `AERODATABOX_API_HOST` | `aerodatabox.p.rapidapi.com` | RapidAPI host header |
 
 `data/travel-plans.json` is written atomically and is not committed. `data/airports.json` is curated reference data and is committed.
 

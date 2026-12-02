@@ -169,6 +169,11 @@ export interface AirportConnection {
   airline: string;
   note: string;
   durationMinutes?: number;
+  source?: 'manual' | 'ber' | 'aerodatabox';
+  season?: 'summer' | 'winter' | 'unknown';
+  seasonDate?: string;
+  dailyFlights?: number;
+  lastSeen?: string;
   archived: boolean;
 }
 

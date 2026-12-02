@@ -56,6 +56,8 @@ export class BerDestinationsImporter {
           ...match,
           airline: destination.airline || match.airline,
           ...(destination.durationMinutes ? { durationMinutes: destination.durationMinutes } : {}),
+          source: 'ber',
+          lastSeen: new Date().toISOString(),
           archived: false,
         };
         await this.store.saveConnection(updated);
@@ -68,6 +70,8 @@ export class BerDestinationsImporter {
           airline: destination.airline,
           note: '',
           ...(destination.durationMinutes ? { durationMinutes: destination.durationMinutes } : {}),
+          source: 'ber',
+          lastSeen: new Date().toISOString(),
           archived: false,
         };
         await this.store.saveConnection(connection);

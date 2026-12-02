@@ -24,3 +24,5 @@
 | Externe Links koennen veralten | `data/airports.json`, Directory-Tabelle | Homepage und Wikipedia-Link stammen aus der CSV und werden nicht geprueft. | Die Tabelle zeigt sie nur an; eine Linkpruefung ist nicht Teil des Imports. |
 
 | BER-Seitenstruktur kann sich aendern | `src/domain/ber-destinations.ts` | Der Parser findet keine Ziele und meldet einen Fehler; der Bestand bleibt unveraendert. | Ein Fixture-Test deckt das Tabellenformat ab; Aenderungen der Seite erfordern eine Parser-Anpassung. |
+
+| AeroDataBox-Abdeckung und Free-Tier | `route-network-importer.ts` | Nicht jeder Flughafen hat Routendaten; der Free-Tier ist begrenzt. | Der Import meldet leere Antworten und Fehler; das Kontingent begrenzt die Kosten. |

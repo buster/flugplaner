@@ -18,6 +18,7 @@
 13. **Flugverbindungen:** Direkte Strecken zwischen Flughaefen als einfache Liste erfassen; die Stopover-Auswahl nutzt sie fuer den Verbindungsstatus.
 14. **Flughafenverzeichnis:** Die internationale Flughafenliste im UI importieren und Flughafenfelder serverseitig durchsuchen.
 15. **BER-Zielliste:** Die BER-Destinationen als Verbindungen ab Berlin mit Airline und Flugzeit importieren.
+16. **Streckennetz:** Direktziele eines Flughafens per AeroDataBox importieren und mit Airline, Frequenz und Saison anzeigen.
 
 Die ausfuehrbare Spezifikation ist `givn/specs/`; fuehrend sind `configure-travel-plan`, `select-halfway-stopovers`, `maintain-weekly-flight-schedule`, `record-flight-segment` und `compare-stopover-routes`.
 

@@ -10,7 +10,8 @@
 | Browser-E2E mit Playwright | Vorgegebener Standardtreiber; eine echte Browsergrenze fuer jede Nutzeraktion. |
 | Persistenz ohne Datenbankdienst im ersten Schritt | Persoenliches Werkzeug mit einem Schreiber; kein zusaetzlicher Dienst fuer wenige Plaene. |
 | Keine externen Dienste im Betrieb | Flugdaten kommen ueber einen gekapselten Anbieter mit lokalem deterministischem Zwilling; kein Netzwerkaufruf. |
-| Kontingent vor jedem externen Abruf | Keine Anfrage ohne geprueftes Restkontingent; 0 pausiert. |
+| Kontingent vor jedem externen Abruf | Keine Anfrage ohne geprueftes Restkontingent; 0 pausiert. Gilt fuer Suche und Streckennetz. |
+| AeroDataBox nur mit Key | Ohne `AERODATABOX_API_KEY` wird kein Streckennetz abgerufen; der Bericht nennt den Grund. |
 
 ## Organisational constraints
 

@@ -47,4 +47,6 @@ flowchart LR
 | Flughafenverzeichnis | OurAirports-CSV (HTTPS) oder lokale Datei, schreibt `airports.json` | eingehend |
 | Flughafensuche | HTTP GET `/airports/search`; Ergebnistabelle unter `/settings/airports?q=` | eingehend |
 | BER-Zielliste | HTTPS-Seite ber.berlin-airport.de, Import auf `/connections` | eingehend |
+| AeroDataBox | HTTPS RapidAPI, `/airports/iata/{code}/stats/routes/daily/{date}` | eingehend |
+| Netzwerkseite | `/network`, Import und Anzeige der Direktziele | eingehend |
 | Flugdaten-Quelle | noch nicht angebunden (spaeterer Change) | spaeter ausgehend |

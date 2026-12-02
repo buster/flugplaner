@@ -42,6 +42,8 @@ async function startServer() {
       AIRPORTS_FILE: airportsFile,
       AIRPORT_IMPORT_SOURCE: path.resolve('e2e', 'fixtures', 'airports.csv'),
       BER_DESTINATIONS_SOURCE: path.resolve('e2e', 'fixtures', 'ber-destinations.html'),
+      AERODATABOX_API_KEY: 'test',
+      AERODATABOX_FIXTURE: path.resolve('e2e', 'fixtures', 'aerodatabox-ber.json'),
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   });

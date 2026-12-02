@@ -9,6 +9,7 @@ import type { FlightSegmentSearch, QueryQuotaEditing } from '../app/flight-searc
 import type { AirportConnectionEditing } from '../app/airport-connection-service.js';
 import type { AirportDirectoryImporter } from '../app/airport-directory-importer.js';
 import type { BerDestinationsImporter } from '../app/ber-destinations-importer.js';
+import type { RouteNetworkImporter } from '../app/route-network-importer.js';
 import { resolveAirportList, resolveAirportText } from './airports.js';
 import { FAVICON_SVG } from './favicon.js';
 import { ONE_CITY_WARNING, type StopoverSelection } from '../app/stopover-selector.js';
@@ -34,6 +35,7 @@ import {
   searchPage,
   connectionsPage,
   airportDirectoryPage,
+  networkPage,
   type PlanFormValues,
 } from './pages.js';
 
@@ -48,6 +50,7 @@ export interface AppDependencies {
   connections: AirportConnectionEditing;
   importer: AirportDirectoryImporter;
   berImporter: BerDestinationsImporter;
+  networkImporter: RouteNetworkImporter;
   directory: HubDirectory;
 }
 
@@ -216,7 +219,7 @@ function segmentValuesFromBody(body: FormBody, airports: Airport[]) {
 }
 
 export function createApp(dependencies: AppDependencies): Express {
-  const { editing, selection, weekly, segments, comparer, savedRoutes, search, connections, importer, berImporter, directory } = dependencies;
+  const { editing, selection, weekly, segments, comparer, savedRoutes, search, connections, importer, berImporter, networkImporter, directory } = dependencies;
   const airports = directory.all();
   const app = express();
   app.use(express.urlencoded({ extended: true }));
@@ -877,6 +880,55 @@ export function createApp(dependencies: AppDependencies): Express {
     }));
     response.json({ airports });
   });
+
+
+  app.get(
+    '/network',
+    handle(async (request, response) => {
+      const airportText = queryText(request, 'airport');
+      const date = queryText(request, 'date') || new Date().toISOString().slice(0, 10);
+      let networkConnections: Awaited<ReturnType<typeof connectionsListFor>> = [];
+      let error: string | undefined;
+      if (airportText.trim().length > 0) {
+        try {
+          const code = resolveAirportText(directory, airportText, 'Flughafen');
+          networkConnections = await connectionsListFor(code);
+        } catch (caught) {
+          error = caught instanceof Error ? caught.message : String(caught);
+        }
+      }
+      response.type('html').send(
+        networkPage({ airportText, date, connections: networkConnections, ...(error ? { error } : {}) }),
+      );
+    }),
+  );
+
+  async function connectionsListFor(code: string) {
+    return (await connections.list()).filter(
+      (connection) => connection.origin.iata === code && !connection.archived,
+    );
+  }
+
+  app.post(
+    '/network/import',
+    handle(async (request, response) => {
+      const body = request.body as FormBody;
+      const airportText = single(body.airport);
+      const date = single(body.date) || new Date().toISOString().slice(0, 10);
+      try {
+        const code = resolveAirportText(directory, airportText, 'Flughafen');
+        const report = await networkImporter.import(code, date);
+        const networkConnections = await connectionsListFor(code);
+        response.type('html').send(networkPage({ airportText, date, connections: networkConnections, report }));
+      } catch (error) {
+        if (error instanceof ValidationError) {
+          response.status(422).type('html').send(networkPage({ airportText, date, connections: [], error: error.message }));
+          return;
+        }
+        throw error;
+      }
+    }),
+  );
 
   app.use((_request, response) => {
     response.status(404).type('html').send(errorPage('Seite nicht gefunden', 'Diese Seite existiert nicht.', '/', 'Zur Startseite'));

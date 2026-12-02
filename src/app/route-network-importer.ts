@@ -1,0 +1,151 @@
+import { randomUUID } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import type { ExternalRequestBudget } from './flight-search-service.js';
+import type { AirportConnection, FlightInventoryStore, HubDirectory } from '../domain/types.js';
+
+interface RouteRecord {
+  destination?: { iata?: string | null };
+  averageDailyFlights?: number;
+  operators?: Array<{ name?: string }>;
+}
+
+export interface RouteNetworkReport {
+  airport: string;
+  date: string;
+  created: number;
+  updated: number;
+  skipped: number;
+  errors: string[];
+}
+
+export class RouteNetworkImporter {
+  constructor(
+    private readonly store: FlightInventoryStore,
+    private readonly directory: HubDirectory,
+    private readonly budget: ExternalRequestBudget,
+    private readonly apiKey: string,
+    private readonly baseUrl = 'https://aerodatabox.p.rapidapi.com',
+    private readonly host = 'aerodatabox.p.rapidapi.com',
+    private readonly fixturePath?: string,
+  ) {}
+
+  async import(airportIata: string, dateLocal: string): Promise<RouteNetworkReport> {
+    const report: RouteNetworkReport = {
+      airport: airportIata.toUpperCase(),
+      date: dateLocal,
+      created: 0,
+      updated: 0,
+      skipped: 0,
+      errors: [],
+    };
+    const airport = this.directory.find(airportIata);
+    if (!airport) {
+      return { ...report, errors: [`Unbekannter Flughafen: ${airportIata}`] };
+    }
+    if (!this.fixturePath && !this.apiKey) {
+      return { ...report, errors: ['AERODATABOX_API_KEY ist nicht gesetzt'] };
+    }
+    const budget = await this.budget.consume(1);
+    if (!budget.ok) {
+      return { ...report, errors: ['Abfragekontingent erschoepft'] };
+    }
+
+    let payload: { routes?: RouteRecord[] };
+    try {
+      if (this.fixturePath) {
+        payload = JSON.parse(await readFile(this.fixturePath, 'utf8')) as { routes?: RouteRecord[] };
+      } else {
+        const response = await fetch(
+          `${this.baseUrl}/airports/iata/${airport.iata}/stats/routes/daily/${dateLocal}`,
+          {
+            headers: {
+              'X-RapidAPI-Key': this.apiKey,
+              'X-RapidAPI-Host': this.host,
+              accept: 'application/json',
+            },
+            signal: AbortSignal.timeout(30_000),
+          },
+        );
+        if (response.status === 204) {
+          return { ...report, errors: ['Keine Routendaten fuer diesen Flughafen und Stichtag'] };
+        }
+        if (!response.ok) {
+          return { ...report, errors: [`AeroDataBox-Fehler: HTTP ${response.status}`] };
+        }
+        payload = (await response.json()) as { routes?: RouteRecord[] };
+      }
+    } catch (error) {
+      return { ...report, errors: [`AeroDataBox-Abruf fehlgeschlagen: ${String(error)}`] };
+    }
+
+    const routes = payload.routes ?? [];
+    if (routes.length === 0) {
+      return { ...report, errors: ['Keine Routendaten fuer diesen Flughafen und Stichtag'] };
+    }
+    const month = Number(dateLocal.slice(5, 7));
+    const season = month >= 4 && month <= 10 ? 'summer' : 'winter';
+    const existing = await this.store.listConnections();
+    const now = new Date().toISOString();
+
+    for (const route of routes) {
+      const code = route.destination?.iata?.toUpperCase();
+      if (!code) {
+        report.skipped += 1;
+        continue;
+      }
+      const destination = this.directory.find(code);
+      if (!destination) {
+        report.errors.push(`Unbekannter Flughafen: ${code}`);
+        continue;
+      }
+      if (destination.iata === airport.iata) {
+        report.skipped += 1;
+        continue;
+      }
+      const airline = (route.operators ?? [])
+        .map((operator) => operator.name)
+        .filter((name): name is string => Boolean(name))
+        .join(', ');
+      const match = existing.find(
+        (connection) =>
+          connection.origin.iata === airport.iata && connection.destination.iata === destination.iata,
+      );
+      if (match) {
+        await this.store.saveConnection({
+          ...match,
+          airline: airline || match.airline,
+          source: 'aerodatabox',
+          season,
+          seasonDate: dateLocal,
+          dailyFlights: route.averageDailyFlights,
+          lastSeen: now,
+          archived: false,
+        });
+        report.updated += 1;
+      } else {
+        const connection: AirportConnection = {
+          id: randomUUID(),
+          origin: { iata: airport.iata, city: airport.city, lat: airport.lat, lon: airport.lon },
+          destination: {
+            iata: destination.iata,
+            city: destination.city,
+            lat: destination.lat,
+            lon: destination.lon,
+          },
+          airline,
+          note: '',
+          source: 'aerodatabox',
+          season,
+          seasonDate: dateLocal,
+          dailyFlights: route.averageDailyFlights,
+          lastSeen: now,
+          archived: false,
+        };
+        await this.store.saveConnection(connection);
+        existing.push(connection);
+        report.created += 1;
+      }
+    }
+    return report;
+  }
+}

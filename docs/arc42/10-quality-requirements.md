@@ -64,3 +64,9 @@
 23. **BER-Import:** Doha und Dubai erscheinen als BER-Verbindungen mit Airline und Flugzeit.
 24. **Mehrfachcodes:** Eine Zeile mit IST und SAW legt zwei Verbindungen an.
 25. **Unbekanntes Ziel:** XXX wird gemeldet, DOH derselben Seite gespeichert.
+
+## Zusaetzliche Szenarien (Streckennetz)
+
+26. **Netzwerkimport:** Berlin liefert Doha und Bangkok mit Airline, 1,4/2,0 taeglichen Fluegen und Saison Sommer.
+27. **Update:** Eine bestehende Berlin-Doha-Verbindung erhaelt Quelle `aerodatabox` und 1,4 taegliche Fluege.
+28. **Key und Kontingent:** Ohne Key oder bei Kontingent 0 wird nichts abgerufen.
