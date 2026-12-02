@@ -13,22 +13,22 @@ Owning use case: `givn/specs/search-connections/usecase.md`.
 
 - [x] **Direktverbindung wird gefunden**
   - Design constraints: aktive Strecke Start -> Ziel, Direkttreffer.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: connection-search
+  - [x] COMMIT: 8e8d10d -- Batch: connection-search
 - [x] **Abgeleitete Gegenrichtung wird gekennzeichnet**
   - Design constraints: nur Ziel -> Start gespeichert, Anzeige als `abgeleitet`.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: connection-search
+  - [x] COMMIT: 8e8d10d -- Batch: connection-search
 - [x] **Ohne Stopps erscheinen keine Ein-Stopp-Verbindungen**
   - Design constraints: maxStops 0 schliesst Ein-Stopp-Kandidaten aus.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: connection-search
+  - [x] COMMIT: 8e8d10d -- Batch: connection-search
 - [x] **Ohne Treffer nennt die Anwendung den Grund**
   - Design constraints: leere Verbindungsliste liefert den Hinweis.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: connection-search
+  - [x] COMMIT: 8e8d10d -- Batch: connection-search
 - [x] **Ungueltige Eingaben werden abgelehnt**
   - Design constraints: gleicher Start/Ziel, ungueltige Stoppzahl und unbekannter Flughafen ergeben HTTP 422.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: connection-search
+  - [x] COMMIT: 8e8d10d -- Batch: connection-search
 - [x] **Ein-Stopp-Verbindung von Berlin nach Auckland anzeigen** (E2E)
   - Design constraints: Verbindungen im UI anlegen, Suchformular ausfuellen, DXB-Zeile mit `abgeleitet` lesen.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: connection-search
+  - [x] COMMIT: 8e8d10d -- Batch: connection-search
 
 ## Result
 
