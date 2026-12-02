@@ -223,10 +223,10 @@ givn_config_version: "0.9.20"
 #     - Keep scenarios free of implementation detail.
 #     - Use the project's domain vocabulary in every scenario title.
 
+# --- User overrides preserved from previous version ---
 skills:
   targets: [opencode, agents, claude, omp, maki]
 rules: local-only
-
 addons:
   ise: true
   outline: true
@@ -235,3 +235,4 @@ addons:
   readme: true
   communication_policy: true
   arc42: true
+# ---
