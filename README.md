@@ -1,8 +1,8 @@
 # flugplaner
 
 <!-- givn:begin:coverage-badge -->
-[![Line Coverage: 83%](https://img.shields.io/badge/line%20coverage-83%25-brightgreen)](coverage/cobertura-coverage.xml)
-[![Branch Coverage: 70%](https://img.shields.io/badge/branch%20coverage-70%25-brightgreen)](coverage/cobertura-coverage.xml)
+[![Line Coverage: 84%](https://img.shields.io/badge/line%20coverage-84%25-brightgreen)](coverage/cobertura-coverage.xml)
+[![Branch Coverage: 71%](https://img.shields.io/badge/branch%20coverage-71%25-brightgreen)](coverage/cobertura-coverage.xml)
 <!-- givn:end:coverage-badge -->
 
 Persoenlicher Planer fuer Familien-Fernreisen mit mehrtaegigen Zwischenstopps. Die Webanwendung speichert einen `Reiseplan` (Startort, Reisezeitraum, Personenzahl, Zielkandidaten, Stopover-Regeln) und schlaegt fuer jeden Zielkandidaten Drehkreuze ungefaehr auf halber Strecke zur Freigabe vor.
@@ -118,8 +118,8 @@ Proprietary. All rights reserved; no license is granted.
 
 Merged report: [coverage/cobertura-coverage.xml](coverage/cobertura-coverage.xml)
 
-Line coverage: 83% (4867/5883)
-Branch coverage: 70% (762/1090)
+Line coverage: 84% (5144/6159)
+Branch coverage: 71% (825/1164)
 
 Reproduce the result:
 
