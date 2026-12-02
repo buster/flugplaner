@@ -70,7 +70,19 @@ export class RouteNetworkImporter {
           return { ...report, errors: ['Keine Routendaten fuer diesen Flughafen und Stichtag'] };
         }
         if (!response.ok) {
-          return { ...report, errors: [`AeroDataBox-Fehler: HTTP ${response.status}`] };
+          let detail = '';
+          try {
+            const text = await response.text();
+            try {
+              const parsed = JSON.parse(text) as { message?: string };
+              detail = parsed.message ? ` - ${parsed.message}` : '';
+            } catch {
+              detail = text ? ` - ${text.slice(0, 200)}` : '';
+            }
+          } catch {
+            detail = '';
+          }
+          return { ...report, errors: [`AeroDataBox-Fehler: HTTP ${response.status}${detail}`] };
         }
         payload = (await response.json()) as { routes?: RouteRecord[] };
       }
