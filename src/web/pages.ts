@@ -1571,7 +1571,7 @@ export function priceSearchPage(params: {
     : '';
   const totalNotice = params.result
     ? params.result.total !== null
-      ? html`<div class="notice" role="status"><strong>Gesamtsumme: ${priceFormat(params.result.total, params.result.currency)}</strong> <span class="tag direct">getrennte Buchungen</span><p class="help">Summe der guenstigsten Leg-Angebote; keine durchgehende Buchung und keine Anschlussgarantie.</p></div>`
+      ? html`<div class="notice" role="status"><strong>Gesamtsumme: ${priceFormat(params.result.total, params.result.currency)}</strong> <span class="tag direct">getrennte Buchungen</span><p class="help">${params.values.adults} Erwachsene, ${params.values.children} Kinder, ${params.values.carryOnBags} Handgepaeck, ${params.values.checkedBags} Aufgabegepaeck, One-Way. Summe der guenstigsten Leg-Angebote; keine durchgehende Buchung und keine Anschlussgarantie.</p></div>`
       : html`<div class="notice error" role="alert"><strong>Keine vollstaendige Preissumme:</strong> Fuer mindestens ein Leg fehlt ein Angebot.</div>`
     : '';
   const resultSections = params.result
@@ -1580,7 +1580,7 @@ export function priceSearchPage(params: {
   return layout(
     'Preissuche',
     html`<h1>Preissuche</h1>
-  <p class="lead">Getrennte One-Way-Preise je Leg ueber SerpApi und Ignav. Die Gesamtsumme ist keine durchgehende Buchung.</p>
+  <p class="lead">Getrennte One-Way-Preise je Leg fuer die eingegebenen Reisenden und Gepaeckmengen. Die Gesamtsumme ist keine durchgehende Buchung.</p>
   ${raw(errorNotice)}
   <form method="post" action="/price-search">
     <input type="hidden" name="legs" value="${params.values.legs}">

@@ -45,7 +45,7 @@ Then(
     await expect(this.page.getByRole('heading', { name: /Singapur \(SIN\) nach Christchurch \(CHC\)/ })).toBeVisible();
     await expect(this.page.getByText(/Gesamtsumme: \d+\.\d{2} EUR/)).toBeVisible();
     await expect(this.page.getByText('getrennte Buchungen')).toBeVisible();
-    await expect(this.page.getByText('SerpApi').first()).toBeVisible();
-    await expect(this.page.getByText('Ignav').first()).toBeVisible();
+    await expect(this.page.getByRole('cell', { name: /SerpApi/ }).first()).toBeVisible();
+    await expect(this.page.getByRole('cell', { name: /Ignav/ }).first()).toBeVisible();
   },
 );
