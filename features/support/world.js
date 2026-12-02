@@ -13,6 +13,7 @@ import { SavedRouteOrganizer } from '../../dist/app/saved-route-organizer.js';
 import { FlightSearchService } from '../../dist/app/flight-search-service.js';
 import { AirportConnectionService } from '../../dist/app/airport-connection-service.js';
 import { AirportDirectoryImporter } from '../../dist/app/airport-directory-importer.js';
+import { BerDestinationsImporter } from '../../dist/app/ber-destinations-importer.js';
 import { StopoverSelector } from '../../dist/app/stopover-selector.js';
 import { RouteComparer } from '../../dist/domain/route-comparison.js';
 import { TravelPlanner } from '../../dist/app/travel-planner.js';
@@ -90,6 +91,7 @@ export class FlugplanerWorld {
     this.searchState = searchStateStore;
     this.connections = new AirportConnectionService(inventory, this.directory);
     this.importer = new AirportDirectoryImporter(this.directory, this.airportsFile, 'unused');
+    this.berImporter = new BerDestinationsImporter(inventory, this.directory, 'unused');
     this.search = new FlightSearchService(
       searchStateStore,
       inventory,

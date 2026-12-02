@@ -12,6 +12,7 @@
     {"iata":"LIS","city":"Lissabon","country":"PT","lat":38.7742,"lon":-9.1342,"hub":true},
     {"iata":"PDL","city":"Ponta Delgada","country":"PT","lat":37.7412,"lon":-25.6979,"hub":true},
     {"iata":"IST","city":"Istanbul","country":"TR","lat":41.2753,"lon":28.7519,"hub":true},
+    {"iata":"SAW","city":"Istanbul","country":"TR","lat":40.8986,"lon":29.3092,"hub":false},
     {"iata":"ATH","city":"Athen","country":"GR","lat":37.9364,"lon":23.9445,"hub":false},
     {"iata":"HEL","city":"Helsinki","country":"FI","lat":60.3172,"lon":24.9633,"hub":false},
     {"iata":"CPH","city":"Kopenhagen","country":"DK","lat":55.6180,"lon":12.6508,"hub":false},

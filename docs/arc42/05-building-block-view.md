@@ -42,6 +42,7 @@ flowchart TB
 | `FileSearchStateStore` | Kontingent und Suchlaeufe atomar speichern | `SearchStateStore` |
 | `AirportConnectionService` | Verbindungsliste parsen, speichern, archivieren | `AirportConnectionEditing` |
 | `AirportDirectoryImporter` | CSV laden, filtern, mischen, schreiben, Verzeichnis neu laden | `import-airport-directory` |
+| `BerDestinationsImporter` | BER-Seite laden, parsen, Verbindungen upserten | `import-ber-destinations` |
 | `StaticHubDirectory` | Flughaefen halten, suchen, neu laden | `HubDirectory` |
 | `DeterministicFlightDataProvider` | Lokaler Zwilling der Flugdaten-Quelle | `FlightDataProvider` |
 | `main.ts` | Konfiguration lesen, Implementierungen verdrahten, Server starten | Prozesseinstieg |

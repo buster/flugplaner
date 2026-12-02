@@ -70,3 +70,7 @@ Der Import filtert `iata_code` gesetzt, `scheduled_service=yes` und `type=large_
 ## Flughafen-Datensatz
 
 Gespeicherte Felder: IATA, Stadt (`municipality`), Land (`iso_country`), Koordinaten, Name, Region (`iso_region`), Kontinent, Hoehe, `ident`, ICAO, Homepage, Wikipedia, Keywords, Typ und Scheduled-Service. Alle Zusatzfelder sind optional; bestehende Eintraege ohne sie bleiben gueltig. Links werden nur als HTTP/HTTPS gerendert.
+
+## BER-Zeilenformat
+
+Pro Tabellenzeile werden Stadt, Flughafencodes, Airline und Flugzeit gelesen. Codes werden an Kommas/Leerzeichen getrennt, Airlines um Klammerzusaetze bereinigt, Flugzeiten `H:MM h` in Minuten umgerechnet. Unbekannte Codes erzeugen eine Fehlerzeile, die uebrigen Ziele werden gespeichert.

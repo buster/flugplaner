@@ -223,3 +223,22 @@ sequenceDiagram
     D-->>W: Treffer mit Name, Region, Land, Hoehe, Links
     W-->>B: Ergebnistabelle
 ```
+
+## BER-Zielliste importieren
+
+```mermaid
+sequenceDiagram
+    actor B as Betreiber
+    participant W as WebApp
+    participant I as BerDestinationsImporter
+    participant S as FileFlightInventoryStore
+
+    B->>W: POST /connections/import-ber
+    W->>I: import()
+    I->>I: Seite laden, Tabellen parsen
+    loop Ziel
+        I->>S: Verbindung anlegen oder aktualisieren
+    end
+    I-->>W: Bericht (neu, aktualisiert, Fehler)
+    W-->>B: Verbindungsliste mit Flugzeit
+```

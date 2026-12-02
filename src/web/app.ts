@@ -8,6 +8,7 @@ import type { BookingTracking, SavedRouteEditing } from '../app/saved-route-orga
 import type { FlightSegmentSearch, QueryQuotaEditing } from '../app/flight-search-service.js';
 import type { AirportConnectionEditing } from '../app/airport-connection-service.js';
 import type { AirportDirectoryImporter } from '../app/airport-directory-importer.js';
+import type { BerDestinationsImporter } from '../app/ber-destinations-importer.js';
 import { resolveAirportList, resolveAirportText } from './airports.js';
 import { ONE_CITY_WARNING, type StopoverSelection } from '../app/stopover-selector.js';
 import {
@@ -45,6 +46,7 @@ export interface AppDependencies {
   search: QueryQuotaEditing & FlightSegmentSearch;
   connections: AirportConnectionEditing;
   importer: AirportDirectoryImporter;
+  berImporter: BerDestinationsImporter;
   directory: HubDirectory;
 }
 
@@ -213,7 +215,7 @@ function segmentValuesFromBody(body: FormBody, airports: Airport[]) {
 }
 
 export function createApp(dependencies: AppDependencies): Express {
-  const { editing, selection, weekly, segments, comparer, savedRoutes, search, connections, importer, directory } = dependencies;
+  const { editing, selection, weekly, segments, comparer, savedRoutes, search, connections, importer, berImporter, directory } = dependencies;
   const airports = directory.all();
   const app = express();
   app.use(express.urlencoded({ extended: true }));
@@ -806,6 +808,15 @@ export function createApp(dependencies: AppDependencies): Express {
       const report = await connections.importList(text);
       const list = await connections.list();
       response.type('html').send(connectionsPage({ connections: list, text, report }));
+    }),
+  );
+
+  app.post(
+    '/connections/import-ber',
+    handle(async (_request, response) => {
+      const berReport = await berImporter.import();
+      const list = await connections.list();
+      response.type('html').send(connectionsPage({ connections: list, text: '', berReport }));
     }),
   );
 

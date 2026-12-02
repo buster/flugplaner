@@ -9,6 +9,7 @@ import { SavedRouteOrganizer } from './app/saved-route-organizer.js';
 import { FlightSearchService } from './app/flight-search-service.js';
 import { AirportConnectionService } from './app/airport-connection-service.js';
 import { AirportDirectoryImporter } from './app/airport-directory-importer.js';
+import { BerDestinationsImporter } from './app/ber-destinations-importer.js';
 import { StopoverSelector } from './app/stopover-selector.js';
 import { RouteComparer } from './domain/route-comparison.js';
 import { TravelPlanner } from './app/travel-planner.js';
@@ -36,6 +37,11 @@ async function main(): Promise<void> {
   const comparer = new RouteComparer(store, inventory);
   const savedRoutes = new SavedRouteOrganizer(savedRouteStore, store, inventory);
   const connections = new AirportConnectionService(inventory, directory);
+  const berImporter = new BerDestinationsImporter(
+    inventory,
+    directory,
+    process.env.BER_DESTINATIONS_SOURCE ?? 'https://ber.berlin-airport.de/en/flying/destinations-from-ber.html',
+  );
   const importer = new AirportDirectoryImporter(
     directory,
     airportsFile,
@@ -48,7 +54,7 @@ async function main(): Promise<void> {
     directory,
     new DeterministicFlightDataProvider(),
   );
-  const app = createApp({ editing, selection, weekly, segments, comparer, savedRoutes, search, connections, importer, directory });
+  const app = createApp({ editing, selection, weekly, segments, comparer, savedRoutes, search, connections, importer, berImporter, directory });
 
   const server = app.listen(port, () => {
     console.log(`flugplaner listening on http://127.0.0.1:${port}`);

@@ -41,6 +41,7 @@ async function startServer() {
       DATA_DIR: dataDir,
       AIRPORTS_FILE: airportsFile,
       AIRPORT_IMPORT_SOURCE: path.resolve('e2e', 'fixtures', 'airports.csv'),
+      BER_DESTINATIONS_SOURCE: path.resolve('e2e', 'fixtures', 'ber-destinations.html'),
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   });

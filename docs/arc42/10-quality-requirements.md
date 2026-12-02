@@ -58,3 +58,9 @@
 ## Zusaetzliches Szenario (Flughafenfelder)
 
 22. **Feldpersistenz:** Ein Import mit Name, Region, Hoehe und Homepage speichert `Test International`, `DE-BE`, `123 ft` und `https://example.org/test`; die Directory-Suche zeigt Region und Link.
+
+## Zusaetzliche Szenarien (BER-Import)
+
+23. **BER-Import:** Doha und Dubai erscheinen als BER-Verbindungen mit Airline und Flugzeit.
+24. **Mehrfachcodes:** Eine Zeile mit IST und SAW legt zwei Verbindungen an.
+25. **Unbekanntes Ziel:** XXX wird gemeldet, DOH derselben Seite gespeichert.

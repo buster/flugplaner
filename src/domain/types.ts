@@ -168,6 +168,7 @@ export interface AirportConnection {
   destination: PlanPoint;
   airline: string;
   note: string;
+  durationMinutes?: number;
   archived: boolean;
 }
 

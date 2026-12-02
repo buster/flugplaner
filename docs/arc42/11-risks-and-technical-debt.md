@@ -22,3 +22,5 @@
 | Grosse Trefferlisten bei kurzen Suchbegriffen | `/airports/search` | Ein einbuchstabiger Begriff kann viele Treffer liefern. | Limit 20, maximal 50; die Trefferliste ist begrenzt und scrollbar. |
 
 | Externe Links koennen veralten | `data/airports.json`, Directory-Tabelle | Homepage und Wikipedia-Link stammen aus der CSV und werden nicht geprueft. | Die Tabelle zeigt sie nur an; eine Linkpruefung ist nicht Teil des Imports. |
+
+| BER-Seitenstruktur kann sich aendern | `src/domain/ber-destinations.ts` | Der Parser findet keine Ziele und meldet einen Fehler; der Bestand bleibt unveraendert. | Ein Fixture-Test deckt das Tabellenformat ab; Aenderungen der Seite erfordern eine Parser-Anpassung. |

@@ -1003,6 +1003,7 @@ export function connectionsPage(params: {
   connections: AirportConnection[];
   text: string;
   report?: { created: number; reactivated: number; skipped: number; errors: string[] };
+  berReport?: { created: number; updated: number; skipped: number; errors: string[] };
   error?: string;
 }): string {
   const errorNotice = params.error
@@ -1011,11 +1012,15 @@ export function connectionsPage(params: {
   const reportNotice = params.report
     ? html`<div class="notice" role="status"><strong>Bericht:</strong> ${params.report.created} neu, ${params.report.reactivated} reaktiviert, ${params.report.skipped} uebersprungen.${params.report.errors.length > 0 ? html` Fehler: ${params.report.errors.join('; ')}` : raw('')}</div>`
     : '';
+  const berNotice = params.berReport
+    ? html`<div class="notice" role="status"><strong>BER-Import:</strong> ${params.berReport.created} neu, ${params.berReport.updated} aktualisiert, ${params.berReport.skipped} uebersprungen.${params.berReport.errors.length > 0 ? html` Fehler: ${params.berReport.errors.join('; ')}` : raw('')}</div>`
+    : '';
   const rows = params.connections
     .map(
       (connection) => html`<tr>
       <td data-label="Strecke">${connection.origin.city} (${connection.origin.iata}) nach ${connection.destination.city} (${connection.destination.iata})</td>
       <td data-label="Airline">${connection.airline || '-'}</td>
+      <td data-label="Flugzeit">${connection.durationMinutes ? `${Math.floor(connection.durationMinutes / 60)}:${String(connection.durationMinutes % 60).padStart(2, '0')} h` : '-'}</td>
       <td data-label="Archivieren"><label><input type="checkbox" name="archive" value="${connection.id}"> archivieren</label></td>
     </tr>`,
     )
@@ -1026,7 +1031,7 @@ export function connectionsPage(params: {
       : html`<form method="post" action="/connections/archive">
     <table>
       <caption>Erfasste Flugverbindungen</caption>
-      <thead><tr><th scope="col">Strecke</th><th scope="col">Airline</th><th scope="col"></th></tr></thead>
+      <thead><tr><th scope="col">Strecke</th><th scope="col">Airline</th><th scope="col">Flugzeit</th><th scope="col"></th></tr></thead>
       <tbody>${raw(rows)}</tbody>
     </table>
     <div class="actions"><button class="secondary" type="submit">Auswahl archivieren</button></div>
@@ -1037,7 +1042,11 @@ export function connectionsPage(params: {
   <p class="lead">Direkte Strecken zwischen zwei Flughaefen, ohne Datum, Wochentag oder Preis. Eine Verbindung pro Zeile, z. B. <code>BER-DOH; Qatar Airways</code>.</p>
   ${raw(errorNotice)}
   ${raw(reportNotice)}
+  ${raw(berNotice)}
   ${raw(list)}
+  <form method="post" action="/connections/import-ber">
+    <div class="actions"><button class="secondary" type="submit">BER-Ziele importieren</button></div>
+  </form>
   <h2>Verbindungen eingeben</h2>
   <form method="post" action="/connections">
     <div class="field"><label for="connections">Verbindungen</label>
