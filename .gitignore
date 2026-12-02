@@ -16,3 +16,5 @@ coverage/e2e-cobertura.xml
 data/search-state.json
 data/import-log.json
 data/saved-routes.json
+data/price-state.json
+data/.price-state-*.tmp

@@ -176,6 +176,7 @@ function connectionSearchApp(world) {
     networkImporter: world.networkImporter,
     importLog: world.importLog,
     weeklyPatterns: world.weeklyPatterns,
+    priceSearch: world.priceSearch,
     directory: world.directory,
   });
 }

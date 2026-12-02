@@ -33,7 +33,7 @@ flowchart TB
 
 ## Structural overview
 
-One bounded context: **Flugplanung** (`flugplanung`). The `Reiseplan` is the entry aggregate; `Flugroute` is the saved route draft for a plan; `Flugsegment` is the dated flight leg; `Wochenflugplan` is the recurring weekday pattern used as a planning aid. A `Stopover-Datumspaar` is a derived, non-persisted planning view from two active `Wochenflugplan` records; it is neither a `Zielkandidat` nor a `Stopover-Freigabe`. A `ConnectionLeg` with provenance `abgeleitet` is a read-model property of a connection search, not a stored `Flugverbindung`. An `Erreichbare Stopover-Stadt` is a derived selection view from two active `Flugverbindung`en; it is not an aggregate.
+One bounded context: **Flugplanung** (`flugplanung`). The `Reiseplan` is the entry aggregate; `Flugroute` is the saved route draft for a plan; `Flugsegment` is the dated flight leg; `Wochenflugplan` is the recurring weekday pattern used as a planning aid. A `Stopover-Datumspaar` is a derived, non-persisted planning view from two active `Wochenflugplan` records; it is neither a `Zielkandidat` nor a `Stopover-Freigabe`. A `ConnectionLeg` with provenance `abgeleitet` is a read-model property of a connection search, not a stored `Flugverbindung`. An `Erreichbare Stopover-Stadt` is a derived selection view from two active `Flugverbindung`en; it is not an aggregate. A `Preisangebot` is a time-stamped read model from an external price provider; it is not a `Flugsegment` and not a booking.
 
 ```mermaid
 ---
@@ -111,6 +111,7 @@ flowchart TB
 | Wochenflugplan | informs day selection for | Flugsegment search | `givn/ideation/stopover-flight-planning/use-cases/UC-05-search-flight-segments.md` |
 | Wochenflugplan | informs date pairs for | Stopover-Datumspaar | `givn/specs/plan-stopover-patterns/usecase.md` |
 | Flugverbindung | informs | Erreichbare Stopover-Stadt | `givn/specs/select-halfway-stopovers/usecase.md` |
+| Externe Preisquelle | supplies | Preisangebot | `givn/specs/search-flight-prices/usecase.md` |
 
 ## Open modeling questions
 

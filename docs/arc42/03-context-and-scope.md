@@ -53,4 +53,7 @@ flowchart LR
 | Stopover-Daten | HTTP GET/POST `/stopover-patterns`, liest aktive Wochenmuster, schreibt nichts | eingehend |
 | Verbindungssuche | HTTP GET `/connection-search`, liest aktive Flugverbindungen, schreibt nichts | eingehend |
 | Netzwerk erweitern | POST `/network/import` aus der Verbindungssuche und je Direktziel der Netzwerkseite | eingehend |
+| SerpApi Preise | HTTPS `serpapi.com/search`, Google Flights One-Way | ausgehend |
+| Ignav Preise | HTTPS `ignav.com/api/fares/one-way` | ausgehend |
+| Preissuche | HTTP GET/POST `/price-search`, liest Route und zeigt Preise | eingehend |
 | Flugdaten-Quelle | noch nicht angebunden (spaeterer Change) | spaeter ausgehend |

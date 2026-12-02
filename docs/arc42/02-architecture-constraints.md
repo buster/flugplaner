@@ -13,6 +13,10 @@
 | Kontingent vor jedem externen Abruf | Keine Anfrage ohne geprueftes Restkontingent; 0 pausiert. Gilt fuer Suche und Streckennetz. |
 | AeroDataBox nur mit Key | Ohne `AERODATABOX_API_KEY` wird kein Streckennetz abgerufen; der Bericht nennt den Grund. |
 | FIDS maximal 12 Stunden pro Call | Eine Beispielwoche kostet 14 Calls (7 Tage, zwei 12-Stunden-Fenster). |
+| Preisanbieter nur mit Key | Ohne `SERPAPI_API_KEY` beziehungsweise `IGNAV_API_KEY` wird der Anbieter uebersprungen und der Grund genannt. |
+| Getrennte Leg-Preise in Version 1 | Jedes Leg wird als One-Way gesucht; die Summe ist keine durchgehende Buchung. |
+| Preis-Cache 12 Stunden | Identische Leg-Anfragen werden wiederverwendet; `Neu abrufen` erzwingt einen Aufruf. |
+| Getrenntes Preiskontingent | SerpApi und Ignav haben eigene Monatszaehler; ein erschoepfter Anbieter blockiert den anderen nicht. |
 
 ## Organisational constraints
 

@@ -47,6 +47,10 @@ flowchart TB
 | `WeeklyPatternImporter` | 14 FIDS-Fenster laden, Wochentage gruppieren, Wochenflugplaene upserten | `import-weekly-flight-patterns` |
 | `planStopoverPatterns` | aktive Wochenmuster kombinieren, Datumspaare und Aufenthaltstage berechnen | reine Domain-Funktion |
 | `searchConnections` | aktive Flugverbindungen zu Direkt-, Ein-Stopp- und Zwei-Stopp-Kandidaten kombinieren, Richtungsherkunft bestimmen | reine Domain-Funktion |
+| `PriceSearchService` | Legs validieren, Cache und Anbieterkontingent pruefen, Preise abrufen und summieren | `search-flight-prices` |
+| `SerpApiPriceProvider` | Google-Flights-One-Way-Abfragen und Antwortparsing | `FlightPriceProvider` |
+| `IgnavPriceProvider` | Ignav-One-Way-Abfragen und Antwortparsing | `FlightPriceProvider` |
+| `FilePriceStateStore` | Preiskontingent und Preis-Cache atomar speichern | `PriceStateStore` |
 | `StaticHubDirectory` | Flughaefen halten, suchen, neu laden | `HubDirectory` |
 | `DeterministicFlightDataProvider` | Lokaler Zwilling der Flugdaten-Quelle | `FlightDataProvider` |
 | `main.ts` | Konfiguration lesen, Implementierungen verdrahten, Server starten | Prozesseinstieg |
@@ -55,9 +59,9 @@ flowchart TB
 
 ```
 src/
-  domain/       travel-plan.ts, stopover.ts, stopover-patterns.ts, connection-search.ts, flight-inventory.ts, fids.ts, route-comparison.ts, saved-routes.ts, flight-search.ts, airport-connections.ts, airport-directory.ts, errors.ts
-  app/          travel-planner.ts, stopover-selector.ts, flight-inventory-services.ts, weekly-pattern-importer.ts, route-network-importer.ts
-  adapters/     file-travel-plan-store.ts, file-flight-inventory-store.ts, file-saved-route-store.ts, file-search-state-store.ts, deterministic-flight-data-provider.ts, static-hub-directory.ts, aerodatabox-fids-provider.ts
+  domain/       travel-plan.ts, stopover.ts, stopover-patterns.ts, connection-search.ts, price-search.ts, flight-inventory.ts, fids.ts, route-comparison.ts, saved-routes.ts, flight-search.ts, airport-connections.ts, airport-directory.ts, errors.ts
+  app/          travel-planner.ts, stopover-selector.ts, flight-inventory-services.ts, weekly-pattern-importer.ts, route-network-importer.ts, price-search-service.ts
+  adapters/     file-travel-plan-store.ts, file-flight-inventory-store.ts, file-saved-route-store.ts, file-search-state-store.ts, file-price-state-store.ts, deterministic-flight-data-provider.ts, static-hub-directory.ts, aerodatabox-fids-provider.ts, serpapi-price-provider.ts, ignav-price-provider.ts
   web/          app.ts, pages.ts, html.ts
   main.ts
 features/steps/ configure-travel-plan.steps.js, select-halfway-stopovers.steps.js

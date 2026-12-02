@@ -45,6 +45,7 @@ async function startServer() {
       AERODATABOX_API_KEY: 'test',
       AERODATABOX_FIXTURE: path.resolve('e2e', 'fixtures', 'networks'),
       AERODATABOX_FIDS_FIXTURE: path.resolve('e2e', 'fixtures', 'fids-akl.json'),
+      PRICE_FIXTURE: '1',
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   });

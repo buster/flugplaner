@@ -11,8 +11,10 @@ import type { AirportDirectoryImporter } from '../app/airport-directory-importer
 import type { BerDestinationsImporter } from '../app/ber-destinations-importer.js';
 import type { RouteNetworkImporter } from '../app/route-network-importer.js';
 import type { WeeklyPatternImporter } from '../app/weekly-pattern-importer.js';
+import type { PriceSearchService } from '../app/price-search-service.js';
 import { planStopoverPatterns } from '../domain/stopover-patterns.js';
 import { searchConnections } from '../domain/connection-search.js';
+import { parseLegsParam, type PriceLeg, type PriceProviderId, type PriceSearchInput } from '../domain/price-search.js';
 import { airportLabel, resolveAirportList, resolveAirportText } from './airports.js';
 import { FAVICON_SVG } from './favicon.js';
 import { ONE_CITY_WARNING, type StopoverSelection } from '../app/stopover-selector.js';
@@ -41,7 +43,10 @@ import {
   connectionsPage,
   connectionSearchPage,
   defaultConnectionSearchValues,
+  priceSearchPage,
+  defaultPriceSearchValues,
   airportDirectoryPage,
+  type PriceSearchFormValues,
   networkPage,
   importsPage,
   type PlanFormValues,
@@ -61,6 +66,7 @@ export interface AppDependencies {
   networkImporter: RouteNetworkImporter;
   importLog: ImportLogStore;
   weeklyPatterns: WeeklyPatternImporter;
+  priceSearch: PriceSearchService;
   directory: HubDirectory;
 }
 
@@ -160,6 +166,49 @@ function handle(handler: AsyncHandler) {
 }
 
 
+
+function datePlusDays(iso: string, days: number): string {
+  const time = Date.parse(`${iso}T00:00:00Z`) + days * 86_400_000;
+  return new Date(time).toISOString().slice(0, 10);
+}
+
+function priceValuesFromBody(body: FormBody): PriceSearchFormValues {
+  return {
+    legs: single(body.legs),
+    dates: many(body.date),
+    adults: single(body.adults) || '1',
+    children: single(body.children) || '0',
+    carryOnBags: single(body.carryOnBags) || '0',
+    checkedBags: single(body.checkedBags) || '0',
+    cabinClass: single(body.cabinClass) || 'economy',
+    providers: single(body.providers) || 'serpapi',
+    force: body.force === 'on',
+  };
+}
+
+function priceInputFromValues(values: PriceSearchFormValues): PriceSearchInput {
+  const baseLegs = parseLegsParam(values.legs);
+  const legs: PriceLeg[] = baseLegs.map((leg, index) => ({
+    ...leg,
+    date: values.dates[index] ?? '',
+  }));
+  const providers: PriceProviderId[] =
+    values.providers === 'both'
+      ? ['serpapi', 'ignav']
+      : [values.providers as PriceProviderId];
+  return {
+    legs,
+    adults: Number(values.adults),
+    children: Number(values.children),
+    carryOnBags: Number(values.carryOnBags),
+    checkedBags: Number(values.checkedBags),
+    cabinClass: values.cabinClass as PriceSearchInput['cabinClass'],
+    currency: 'EUR',
+    providers,
+    force: values.force,
+  };
+}
+
 function parseWeeklyDraft(body: FormBody, directory: HubDirectory): import('../domain/types.js').WeeklyScheduleDraft {
   return {
     airline: single(body.airline),
@@ -241,7 +290,7 @@ function segmentValuesFromBody(body: FormBody, airports: Airport[]) {
 }
 
 export function createApp(dependencies: AppDependencies): Express {
-  const { editing, selection, weekly, segments, comparer, savedRoutes, search, connections, importer, berImporter, networkImporter, importLog, weeklyPatterns, directory } = dependencies;
+  const { editing, selection, weekly, segments, comparer, savedRoutes, search, connections, importer, berImporter, networkImporter, importLog, weeklyPatterns, priceSearch, directory } = dependencies;
   const airports = directory.all();
   const app = express();
   app.use(express.urlencoded({ extended: true }));
@@ -1031,6 +1080,93 @@ export function createApp(dependencies: AppDependencies): Express {
     response.json({ airports });
   });
 
+
+
+  app.get(
+    '/price-search',
+    handle(async (request, response) => {
+      const legsText = queryText(request, 'legs');
+      let legs: PriceLeg[];
+      try {
+        legs = parseLegsParam(legsText);
+      } catch (error) {
+        if (error instanceof ValidationError) {
+          response
+            .status(422)
+            .type('html')
+            .send(
+              errorPage(
+                'Preissuche',
+                'Bitte eine Route aus der Verbindungssuche waehlen.',
+                '/connection-search',
+                'Zur Verbindungssuche',
+              ),
+            );
+          return;
+        }
+        throw error;
+      }
+      const tomorrow = datePlusDays(new Date().toISOString().slice(0, 10), 1);
+      const dates = legs.map((_, index) => datePlusDays(tomorrow, index));
+      const values = defaultPriceSearchValues(legs, dates);
+      const quota = await priceSearch.quota();
+      response.type('html').send(priceSearchPage({ values, legs, airports, quota }));
+    }),
+  );
+
+  app.post(
+    '/price-search',
+    handle(async (request, response) => {
+      const body = request.body as FormBody;
+      const values = priceValuesFromBody(body);
+      let legs: PriceLeg[];
+      try {
+        legs = parseLegsParam(values.legs).map((leg, index) => ({
+          ...leg,
+          date: values.dates[index] ?? '',
+        }));
+      } catch (error) {
+        if (error instanceof ValidationError) {
+          response
+            .status(422)
+            .type('html')
+            .send(
+              errorPage(
+                'Preissuche',
+                error.message,
+                '/connection-search',
+                'Zur Verbindungssuche',
+              ),
+            );
+          return;
+        }
+        throw error;
+      }
+      try {
+        const result = await priceSearch.search(priceInputFromValues(values));
+        const quota = await priceSearch.quota();
+        response.type('html').send(
+          priceSearchPage({
+            values,
+            legs: result.legs.map((entry) => entry.leg),
+            airports,
+            quota,
+            result,
+          }),
+        );
+      } catch (error) {
+        if (error instanceof ValidationError) {
+          const quota = await priceSearch.quota();
+          response
+            .status(422)
+            .type('html')
+            .send(priceSearchPage({ values, legs, airports, quota, error: error.message }));
+          return;
+        }
+        throw error;
+      }
+    }),
+  );
 
   app.get(
     '/connection-search',

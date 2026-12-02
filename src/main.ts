@@ -2,6 +2,7 @@ import { FileFlightInventoryStore } from './adapters/file-flight-inventory-store
 import { FileSavedRouteStore } from './adapters/file-saved-route-store.js';
 import { FileSearchStateStore } from './adapters/file-search-state-store.js';
 import { FileImportLogStore } from './adapters/file-import-log-store.js';
+import { FilePriceStateStore } from './adapters/file-price-state-store.js';
 import { DeterministicFlightDataProvider } from './adapters/deterministic-flight-data-provider.js';
 import { FileTravelPlanStore } from './adapters/file-travel-plan-store.js';
 import { StaticHubDirectory } from './adapters/static-hub-directory.js';
@@ -15,6 +16,10 @@ import { RouteNetworkImporter } from './app/route-network-importer.js';
 import { WeeklyPatternImporter } from './app/weekly-pattern-importer.js';
 import { AeroDataBoxFidsProvider, FixtureFidsProvider } from './adapters/aerodatabox-fids-provider.js';
 import { StopoverSelector } from './app/stopover-selector.js';
+import { PriceSearchService } from './app/price-search-service.js';
+import { SerpApiPriceProvider } from './adapters/serpapi-price-provider.js';
+import { IgnavPriceProvider } from './adapters/ignav-price-provider.js';
+import { FixturePriceProvider } from './adapters/fixture-price-provider.js';
 import { RouteComparer } from './domain/route-comparison.js';
 import { TravelPlanner } from './app/travel-planner.js';
 import { createApp } from './web/app.js';
@@ -68,6 +73,27 @@ async function main(): Promise<void> {
     new DeterministicFlightDataProvider(),
   );
   const weeklyPatterns = new WeeklyPatternImporter(inventory, directory, search, fidsProvider);
+  const priceProviders =
+    process.env.PRICE_FIXTURE === '1'
+      ? [
+          new FixturePriceProvider('serpapi', 'SerpApi', 500, false),
+          new FixturePriceProvider('ignav', 'Ignav', 480, true),
+        ]
+      : [
+          new SerpApiPriceProvider(process.env.SERPAPI_API_KEY ?? ''),
+          new IgnavPriceProvider(process.env.IGNAV_API_KEY ?? ''),
+        ];
+  const priceSearch = new PriceSearchService(
+    priceProviders,
+    new FilePriceStateStore(dataDir),
+    {
+      cacheHours: Number(process.env.PRICE_CACHE_TTL_HOURS ?? '12'),
+      limits: {
+        serpapi: Number(process.env.SERPAPI_MONTHLY_LIMIT ?? '250'),
+        ignav: Number(process.env.IGNAV_MONTHLY_LIMIT ?? '200'),
+      },
+    },
+  );
   const networkImporter = new RouteNetworkImporter(
     inventory,
     directory,
@@ -77,7 +103,7 @@ async function main(): Promise<void> {
     process.env.AERODATABOX_API_HOST ?? 'aerodatabox.p.rapidapi.com',
     process.env.AERODATABOX_FIXTURE,
   );
-  const app = createApp({ editing, selection, weekly, segments, comparer, savedRoutes, search, connections, importer, berImporter, networkImporter, importLog, weeklyPatterns, directory });
+  const app = createApp({ editing, selection, weekly, segments, comparer, savedRoutes, search, connections, importer, berImporter, networkImporter, importLog, weeklyPatterns, priceSearch, directory });
 
   const server = app.listen(port, () => {
     console.log(`flugplaner listening on http://127.0.0.1:${port}`);

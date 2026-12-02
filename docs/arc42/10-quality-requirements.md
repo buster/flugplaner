@@ -121,3 +121,11 @@
 55. **Treffer:** BER-AMS, AMS-SIN und SIN-CHC ergeben BER -> AMS -> SIN -> CHC.
 56. **Abgrenzung:** Maximal ein Stopp zeigt keine Zwei-Stopp-Tabelle.
 57. **Leer:** Ohne Verbindungen mit maximal zwei Stopps nennt die Anwendung den Grund.
+
+## Zusaetzliche Szenarien (Flugpreise)
+
+58. **Beide Anbieter:** Fuer jedes Leg erscheinen SerpApi- und Ignav-Angebote.
+59. **Summe:** Die Gesamtsumme ist die Summe der guenstigsten Leg-Angebote.
+60. **Cache:** Eine identische Suche innerhalb von 12 Stunden fragt den Anbieter nicht erneut ab.
+61. **Kontingent:** Ein erschoepfter Anbieter wird uebersprungen; der andere liefert weiter.
+62. **Ungueltig:** Unbekannte Route, fehlendes Datum oder ungueltige Passagierzahlen werden abgelehnt.

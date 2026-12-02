@@ -365,3 +365,30 @@ sequenceDiagram
     N-->>W: Bericht und Direktziele
     W-->>U: Netzwerkseite mit "Netzwerk laden" je Ziel
 ```
+
+## Flugpreise je Leg suchen
+
+```mermaid
+sequenceDiagram
+    actor U as Urlaubsplaner
+    participant W as WebApp
+    participant P as PriceSearchService
+    participant C as FilePriceStateStore
+    participant S as SerpApi
+    participant I as Ignav
+
+    U->>W: POST /price-search (Route, Daten, Anbieter)
+    W->>P: search(input)
+    P->>C: Kontingent und Cache lesen
+    loop je Leg und Anbieter
+        alt Cache frisch
+            C-->>P: gecachte Angebote
+        else Kontingent frei
+            P->>S: One-Way-Suche
+            S-->>P: Preise und Segmente
+            P->>C: Angebote und Verbrauch speichern
+        end
+    end
+    P-->>W: Leg-Ergebnisse, Summe, Kontingent
+    W-->>U: Preistabellen und getrennte Gesamtsumme
+```

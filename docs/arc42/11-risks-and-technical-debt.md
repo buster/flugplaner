@@ -40,3 +40,7 @@
 | Jeder Netzwerk-Klick kostet eine Anfrage | `src/app/route-network-importer.ts` | Eine unbedachte Klickfolge kann das Monatskontingent aufbrauchen. | Die Seite nennt die Kosten vor dem Knopf, der Cache verhindert frische Doppelabrufe, und die Anwendung importiert nur auf Klick. |
 
 | Kombinatorische Zwei-Stopp-Ergebnisse | `src/domain/connection-search.ts` | Bei dichten Netzen waechst die Zahl der Hub-Paare stark. | Die Ausgabe ist auf 100 Kandidaten begrenzt und nach Drehkreuz-Codes sortiert; die Suche bleibt rein lesend. |
+
+| Preisanbieter aendern Antworten oder Preise | `src/adapters/serpapi-price-provider.ts`, `src/adapters/ignav-price-provider.ts` | Ein API-Update kann das Parsing brechen; Preise sind Momentaufnahmen. | Fixture-Tests, Live-Smoke-Tests, Zeitstempel je Angebot und ein sichtbarer Anbieterfehler; Preise sind unverbindlich. |
+| Getrennte Legs sind kein durchgehendes Ticket | `src/app/price-search-service.ts` | Die Summe kann teurer sein als ein Multi-City-Tarif und bietet keine Anschlussgarantie. | Die Oberflaeche kennzeichnet `getrennte Buchungen`; durchgehende Multi-City-Tickets sind ein spaeterer Change. |
+| API-Kontingent und Kosten | `price-state.json` | SerpApi 250/Monat, Ignav danach kostenpflichtig. | Getrennte Zaehler, Standardlimit 200 fuer Ignav, Cache und explizites `Beide`. |

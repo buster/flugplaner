@@ -26,6 +26,7 @@
 21. **Nur verbundene Halbweg-Vorschlaege:** Halbweg-Drehkreuze ohne Verbindung im Bestand nicht zur Auswahl anbieten und die Anzahl der ausgeblendeten nennen.
 22. **Netzwerk erkunden:** Aus fehlenden Treffern und von jedem Direktziel aus weitere Flughafennetze per Klick laden.
 23. **Zwei Stopps suchen:** Verbindungen mit zwei Drehkreuzen und drei Teilstrecken anzeigen.
+24. **Flugpreise suchen:** Fuer eine ausgewaehlte Route getrennte Preise je Leg ueber SerpApi und Ignav abrufen, cachen und vergleichen.
 
 Die ausfuehrbare Spezifikation ist `givn/specs/`; fuehrend sind `configure-travel-plan`, `select-halfway-stopovers`, `maintain-weekly-flight-schedule`, `record-flight-segment` und `compare-stopover-routes`.
 

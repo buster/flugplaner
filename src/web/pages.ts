@@ -13,6 +13,13 @@ import { airportDisplay, airportLabel } from './airports.js';
 import type { StopoverProposal } from '../domain/stopover.js';
 import type { StopoverPatternResult } from '../domain/stopover-patterns.js';
 import type { ConnectionLeg, ConnectionSearchResult } from '../domain/connection-search.js';
+import type {
+  CabinClass,
+  PriceLeg,
+  PriceProviderId,
+  PriceQuotaStatus,
+  PriceSearchResult,
+} from '../domain/price-search.js';
 import type { StopoverProposalView, StopoverView } from '../app/stopover-selector.js';
 import type { WeeklyPatternReport } from '../app/weekly-pattern-importer.js';
 import { html, raw } from './html.js';
@@ -1308,6 +1315,7 @@ export function connectionSearchPage(params: {
       <td data-label="Saison">${seasonLabel(entry.leg.connection.season)}</td>
       <td data-label="Dauer">${durationLabel(entry.leg.connection.durationMinutes)}</td>
       <td data-label="Richtung">${raw(provenanceTag(entry.leg.provenance))}</td>
+      <td data-label="Preise"><a href="${priceSearchHref(`${entry.leg.from.iata}-${entry.leg.to.iata}`)}">Preise suchen</a></td>
     </tr>`,
     )
     .join('');
@@ -1317,6 +1325,7 @@ export function connectionSearchPage(params: {
       <td data-label="Stopp"><strong>${entry.hub.city} (${entry.hub.iata})</strong></td>
       <td data-label="1. Leg">${raw(connectionLegDetails(entry.first))}</td>
       <td data-label="2. Leg">${raw(connectionLegDetails(entry.second))}</td>
+      <td data-label="Preise"><a href="${priceSearchHref(`${entry.first.from.iata}-${entry.first.to.iata},${entry.second.from.iata}-${entry.second.to.iata}`)}">Preise suchen</a></td>
     </tr>`,
     )
     .join('');
@@ -1329,6 +1338,7 @@ export function connectionSearchPage(params: {
       <td data-label="2. Leg">${raw(connectionLegDetails(entry.second))}</td>
       <td data-label="3. Leg">${raw(connectionLegDetails(entry.third))}</td>
       <td data-label="Verbindung">${connectionStatusLabel(entry.connection)}</td>
+      <td data-label="Preise"><a href="${priceSearchHref(`${entry.first.from.iata}-${entry.first.to.iata},${entry.second.from.iata}-${entry.second.to.iata},${entry.third.from.iata}-${entry.third.to.iata}`)}">Preise suchen</a></td>
     </tr>`,
     )
     .join('');
@@ -1341,7 +1351,7 @@ export function connectionSearchPage(params: {
     ? direct.length > 0
       ? html`<h2>Direktverbindungen</h2>
     <table>
-      <thead><tr><th scope="col">Strecke</th><th scope="col">Airline</th><th scope="col">Taegliche Fluege</th><th scope="col">Saison</th><th scope="col">Dauer</th><th scope="col">Richtung</th></tr></thead>
+      <thead><tr><th scope="col">Strecke</th><th scope="col">Airline</th><th scope="col">Taegliche Fluege</th><th scope="col">Saison</th><th scope="col">Dauer</th><th scope="col">Richtung</th><th scope="col">Preise</th></tr></thead>
       <tbody>${raw(directRows)}</tbody>
     </table>`
       : html`<h2>Direktverbindungen</h2><p class="muted">Keine Direktverbindung.</p>`
@@ -1351,7 +1361,7 @@ export function connectionSearchPage(params: {
       ? oneStop.length > 0
         ? html`<h2>Mit einem Stopp</h2>
     <table>
-      <thead><tr><th scope="col">Stopp</th><th scope="col">1. Leg</th><th scope="col">2. Leg</th></tr></thead>
+      <thead><tr><th scope="col">Stopp</th><th scope="col">1. Leg</th><th scope="col">2. Leg</th><th scope="col">Preise</th></tr></thead>
       <tbody>${raw(oneStopRows)}</tbody>
     </table>`
         : html`<h2>Mit einem Stopp</h2><p class="muted">Keine Verbindung mit einem Stopp.</p>`
@@ -1361,7 +1371,7 @@ export function connectionSearchPage(params: {
       ? twoStop.length > 0
         ? html`<h2>Mit zwei Stopps</h2>
     <table>
-      <thead><tr><th scope="col">1. Stopp</th><th scope="col">2. Stopp</th><th scope="col">1. Leg</th><th scope="col">2. Leg</th><th scope="col">3. Leg</th><th scope="col">Verbindung</th></tr></thead>
+      <thead><tr><th scope="col">1. Stopp</th><th scope="col">2. Stopp</th><th scope="col">1. Leg</th><th scope="col">2. Leg</th><th scope="col">3. Leg</th><th scope="col">Verbindung</th><th scope="col">Preise</th></tr></thead>
       <tbody>${raw(twoStopRows)}</tbody>
     </table>`
         : html`<h2>Mit zwei Stopps</h2><p class="muted">Keine Verbindung mit zwei Stopps.</p>`
@@ -1429,6 +1439,177 @@ export function connectionSearchPage(params: {
   ${raw(directList)}
   ${raw(oneStopList)}
   ${raw(twoStopList)}`,
+  );
+}
+
+export interface PriceSearchFormValues {
+  legs: string;
+  dates: string[];
+  adults: string;
+  children: string;
+  carryOnBags: string;
+  checkedBags: string;
+  cabinClass: string;
+  providers: string;
+  force: boolean;
+}
+
+export function defaultPriceSearchValues(legs: PriceLeg[], dates: string[]): PriceSearchFormValues {
+  return {
+    legs: legs.map((leg) => `${leg.originIata}-${leg.destinationIata}`).join(','),
+    dates: legs.map((_, index) => dates[index] ?? ''),
+    adults: '1',
+    children: '0',
+    carryOnBags: '0',
+    checkedBags: '0',
+    cabinClass: 'economy',
+    providers: 'serpapi',
+    force: false,
+  };
+}
+
+const PRICE_PROVIDER_LABELS: Record<PriceProviderId, string> = {
+  serpapi: 'SerpApi',
+  ignav: 'Ignav',
+};
+
+function priceProviderLabel(provider: PriceProviderId): string {
+  return PRICE_PROVIDER_LABELS[provider] ?? provider;
+}
+
+function priceFormat(amount: number, currency: string): string {
+  return `${amount.toFixed(2)} ${currency}`;
+}
+
+function localDateTime(value: string): string {
+  if (!value) {
+    return '-';
+  }
+  const normalized = value.replace(' ', 'T');
+  const [date, time] = normalized.split('T');
+  return `${formatDate(date ?? '')} ${time ?? ''}`.trim();
+}
+
+function priceOfferAirlines(offer: PriceSearchResult['legs'][number]['offers'][number]): string {
+  const airlines = [...new Set(offer.segments.map((segment) => segment.airline).filter(Boolean))];
+  return airlines.length > 0 ? airlines.join(', ') : '-';
+}
+
+function priceOfferFlights(offer: PriceSearchResult['legs'][number]['offers'][number]): string {
+  const flights = offer.segments.map((segment) => segment.flightNumber).filter(Boolean);
+  return flights.length > 0 ? flights.join(', ') : '-';
+}
+
+function priceSearchHref(legs: string): string {
+  return `/price-search?legs=${encodeURIComponent(legs)}`;
+}
+
+function priceLegResultSection(
+  legResult: PriceSearchResult['legs'][number],
+  airports: Airport[],
+): string {
+  const rows = legResult.offers
+    .map(
+      (offer, index) => html`<tr>
+      <td data-label="Anbieter">${priceProviderLabel(offer.provider)}${index === 0 ? raw(html` <span class="tag direct">guenstigste</span>`) : raw('')}</td>
+      <td data-label="Preis"><strong>${priceFormat(offer.priceAmount, offer.currency)}</strong></td>
+      <td data-label="Airline">${priceOfferAirlines(offer)}</td>
+      <td data-label="Abflug">${offer.segments[0] ? localDateTime(offer.segments[0].departureLocal) : '-'}</td>
+      <td data-label="Ankunft">${offer.segments.length > 0 ? localDateTime(offer.segments[offer.segments.length - 1]?.arrivalLocal ?? '') : '-'}</td>
+      <td data-label="Dauer">${durationLabel(offer.durationMinutes)}</td>
+      <td data-label="Stopps">${offer.stops}</td>
+      <td data-label="Segmente">${priceOfferFlights(offer)}</td>
+    </tr>`,
+    )
+    .join('');
+  const errorNotice = legResult.errors.length > 0
+    ? html`<div class="notice error" role="alert">${legResult.errors.join('; ')}</div>`
+    : '';
+  const table = legResult.offers.length > 0
+    ? html`<table>
+    <thead><tr><th scope="col">Anbieter</th><th scope="col">Preis</th><th scope="col">Airline</th><th scope="col">Abflug</th><th scope="col">Ankunft</th><th scope="col">Dauer</th><th scope="col">Stopps</th><th scope="col">Segmente</th></tr></thead>
+    <tbody>${raw(rows)}</tbody>
+  </table>`
+    : html`<p class="muted">Keine Angebote fuer dieses Leg.</p>`;
+  return html`<section>
+  <h2>${airportLabel(airports, legResult.leg.originIata)} nach ${airportLabel(airports, legResult.leg.destinationIata)} am ${formatDate(legResult.leg.date)}</h2>
+  ${legResult.cached ? html`<p class="help">Dieses Leg kommt aus dem Cache.</p>` : raw('')}
+  ${raw(errorNotice)}
+  ${raw(table)}
+</section>`;
+}
+
+export function priceSearchPage(params: {
+  values: PriceSearchFormValues;
+  legs: PriceLeg[];
+  airports: Airport[];
+  quota?: Record<PriceProviderId, PriceQuotaStatus>;
+  result?: PriceSearchResult;
+  error?: string;
+}): string {
+  const errorNotice = params.error
+    ? html`<div class="notice error" role="alert"><strong>Fehler:</strong> ${params.error}</div>`
+    : '';
+  const route = params.legs
+    .map(
+      (leg, index) =>
+        html`<li>Leg ${index + 1}: ${airportLabel(params.airports, leg.originIata)} nach ${airportLabel(params.airports, leg.destinationIata)}</li>`,
+    )
+    .join('');
+  const dateFields = params.legs
+    .map(
+      (leg, index) => html`<div class="field"><label for="priceDate${index}">Datum Leg ${index + 1}</label>
+        <input id="priceDate${index}" name="date" type="date" value="${params.values.dates[index] ?? leg.date}" required>
+        <span class="help">${airportLabel(params.airports, leg.originIata)} nach ${airportLabel(params.airports, leg.destinationIata)}</span></div>`,
+    )
+    .join('');
+  const quotaLine = params.quota
+    ? html`<p class="help">Kontingent: SerpApi ${params.quota.serpapi.used}/${params.quota.serpapi.max}, Ignav ${params.quota.ignav.used}/${params.quota.ignav.max}. Standard ist SerpApi; "Beide" kostet zwei Anfragen je Leg.</p>`
+    : '';
+  const summary = params.result
+    ? html`<p class="muted">${params.result.requestedCount} neue Anbieter-Abfragen, ${params.result.cachedCount} Legs aus dem Cache.</p>`
+    : '';
+  const totalNotice = params.result
+    ? params.result.total !== null
+      ? html`<div class="notice" role="status"><strong>Gesamtsumme: ${priceFormat(params.result.total, params.result.currency)}</strong> <span class="tag direct">getrennte Buchungen</span><p class="help">Summe der guenstigsten Leg-Angebote; keine durchgehende Buchung und keine Anschlussgarantie.</p></div>`
+      : html`<div class="notice error" role="alert"><strong>Keine vollstaendige Preissumme:</strong> Fuer mindestens ein Leg fehlt ein Angebot.</div>`
+    : '';
+  const resultSections = params.result
+    ? html`${raw(summary)}${raw(totalNotice)}${raw(params.result.legs.map((legResult) => priceLegResultSection(legResult, params.airports)).join(''))}`
+    : '';
+  return layout(
+    'Preissuche',
+    html`<h1>Preissuche</h1>
+  <p class="lead">Getrennte One-Way-Preise je Leg ueber SerpApi und Ignav. Die Gesamtsumme ist keine durchgehende Buchung.</p>
+  ${raw(errorNotice)}
+  <form method="post" action="/price-search">
+    <input type="hidden" name="legs" value="${params.values.legs}">
+    <ul class="plain">${raw(route)}</ul>
+    <div class="row">${raw(dateFields)}</div>
+    <div class="row">
+      <div class="field"><label for="priceAdults">Erwachsene</label><input id="priceAdults" name="adults" type="number" min="1" max="9" value="${params.values.adults}" required></div>
+      <div class="field"><label for="priceChildren">Kinder</label><input id="priceChildren" name="children" type="number" min="0" max="8" value="${params.values.children}" required></div>
+      <div class="field"><label for="priceCarryOn">Handgepaeck</label><input id="priceCarryOn" name="carryOnBags" type="number" min="0" max="9" value="${params.values.carryOnBags}" required></div>
+      <div class="field"><label for="priceChecked">Aufgabegepaeck</label><input id="priceChecked" name="checkedBags" type="number" min="0" max="9" value="${params.values.checkedBags}" required></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="priceCabin">Kabinenklasse</label><select id="priceCabin" name="cabinClass">
+        <option value="economy" ${params.values.cabinClass === 'economy' ? raw('selected') : raw('')}>Economy</option>
+        <option value="premium_economy" ${params.values.cabinClass === 'premium_economy' ? raw('selected') : raw('')}>Premium Economy</option>
+        <option value="business" ${params.values.cabinClass === 'business' ? raw('selected') : raw('')}>Business</option>
+        <option value="first" ${params.values.cabinClass === 'first' ? raw('selected') : raw('')}>First</option>
+      </select></div>
+      <div class="field"><label for="priceProvider">Anbieter</label><select id="priceProvider" name="providers">
+        <option value="serpapi" ${params.values.providers === 'serpapi' ? raw('selected') : raw('')}>SerpApi</option>
+        <option value="ignav" ${params.values.providers === 'ignav' ? raw('selected') : raw('')}>Ignav</option>
+        <option value="both" ${params.values.providers === 'both' ? raw('selected') : raw('')}>Beide</option>
+      </select></div>
+    </div>
+    <div class="field"><span class="check"><input id="priceForce" name="force" type="checkbox" ${params.values.force ? raw('checked') : raw('')}> <label for="priceForce">Neu abrufen (Cache ignorieren)</label></span></div>
+    <div class="actions"><button class="primary" type="submit">Preise suchen</button></div>
+  </form>
+  ${raw(quotaLine)}
+  ${raw(resultSections)}`,
   );
 }
 

@@ -102,3 +102,7 @@ Die Verbindungssuche bietet bei fehlenden Treffern je einen Import-Knopf fuer St
 ## Zwei-Stopp-Verbindungen
 
 Eine Zwei-Stopp-Verbindung kombiniert drei Teilstrecken ueber zwei verschiedene Drehkreuze. Der kombinierte Status ist `verbunden (abgeleitet)`, wenn mindestens eine Teilstrecke nur in der Gegenrichtung gespeichert ist. Die Suche sortiert nach den beiden Drehkreuz-Codes und begrenzt die Ausgabe auf 100 Kandidaten.
+
+## Preisabfragen, Cache und Kontingent
+
+Jedes Leg wird als One-Way bei SerpApi und/oder Ignav abgefragt. Der Cache-Schluessel enthaelt Anbieter, Strecke, Datum, Passagiere, Gepaeck, Kabine und Waehrung; Eintraege gelten 12 Stunden. Jeder Anbieter hat einen eigenen Monatszaehler. SerpApi zaehlt nur erfolgreiche Suchen; Ignav nur HTTP-200-Antworten. Fehlgeschlagene Aufrufe geben das Kontingent zurueck. Die Summe der guenstigsten Leg-Angebote ist keine durchgehende Buchung.

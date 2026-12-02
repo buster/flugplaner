@@ -18,6 +18,9 @@ import { BerDestinationsImporter } from '../../dist/app/ber-destinations-importe
 import { RouteNetworkImporter } from '../../dist/app/route-network-importer.js';
 import { WeeklyPatternImporter } from '../../dist/app/weekly-pattern-importer.js';
 import { FixtureFidsProvider } from '../../dist/adapters/aerodatabox-fids-provider.js';
+import { FilePriceStateStore } from '../../dist/adapters/file-price-state-store.js';
+import { FixturePriceProvider } from '../../dist/adapters/fixture-price-provider.js';
+import { PriceSearchService } from '../../dist/app/price-search-service.js';
 import { StopoverSelector } from '../../dist/app/stopover-selector.js';
 import { RouteComparer } from '../../dist/domain/route-comparison.js';
 import { TravelPlanner } from '../../dist/app/travel-planner.js';
@@ -128,6 +131,18 @@ export class FlugplanerWorld {
       this.directory,
       this.search,
       this.fidsProvider,
+    );
+    this.priceStateStore = new FilePriceStateStore(this.dataDir);
+    this.priceSearch = new PriceSearchService(
+      [
+        new FixturePriceProvider('serpapi', 'SerpApi', 500, false),
+        new FixturePriceProvider('ignav', 'Ignav', 480, true),
+      ],
+      this.priceStateStore,
+      {
+        cacheHours: 12,
+        limits: { serpapi: 250, ignav: 200 },
+      },
     );
     this.noKeyImporter = new RouteNetworkImporter(
       inventory,

@@ -9,6 +9,11 @@ services:
       AERODATABOX_API_KEY: "${RAPID_API_KEY:-}"
       AERODATABOX_BASE_URL: "${AERODATABOX_BASE_URL:-https://aerodatabox.p.rapidapi.com}"
       AERODATABOX_API_HOST: "${AERODATABOX_API_HOST:-aerodatabox.p.rapidapi.com}"
+      SERPAPI_API_KEY: "${SERPAPI_API_KEY:-}"
+      IGNAV_API_KEY: "${IGNAV_API_KEY:-}"
+      SERPAPI_MONTHLY_LIMIT: "${SERPAPI_MONTHLY_LIMIT:-250}"
+      IGNAV_MONTHLY_LIMIT: "${IGNAV_MONTHLY_LIMIT:-200}"
+      PRICE_CACHE_TTL_HOURS: "${PRICE_CACHE_TTL_HOURS:-12}"
     ports:
       - "8080:8080"
     volumes:
