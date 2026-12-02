@@ -13,13 +13,13 @@ Owning use case: `givn/specs/select-halfway-stopovers/usecase.md`.
 
 - [x] **Halbweg-Stopovers fuer einen Zielkandidaten anzeigen** (E2E, geaendert)
   - Design constraints: Doha/Dubai mit Verbindungen anlegen, verbundene Vorschlaege anzeigen, Nairobi ausblenden, Hinweis nennen.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: connected-stopover-list
+  - [x] COMMIT: 791edad -- Batch: connected-stopover-list
 - [x] **Stopover-Staedte fuer Bangkok freigeben** (E2E, geaendert)
   - Design constraints: Verbindungen anlegen, Doha/Dubai auswaehlen und speichern.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: connected-stopover-list
+  - [x] COMMIT: 791edad -- Batch: connected-stopover-list
 - [x] **Nicht verbundene Halbweg-Vorschlaege werden nicht angeboten**
   - Design constraints: Seite zeigt JFK, nicht Nairobi, und den Hinweis auf ausgeblendete Vorschlaege.
-  - [x] COMMIT: IMPLEMENTATION -- Batch: connected-stopover-list
+  - [x] COMMIT: 791edad -- Batch: connected-stopover-list
 
 ## Result
 
